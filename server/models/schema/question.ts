@@ -1,0 +1,20 @@
+import mongoose, { Schema } from 'mongoose'
+
+const QuestionSchema = new mongoose.Schema(
+    {
+      title: { type: String },
+      text: { type: String },
+      asked_by: { type: Schema.Types.ObjectId, ref: 'User' },
+      views: { type: Number, default: 0 },
+      likes: { type: Number, default: 0 },
+      answers: [
+        { type: Schema.Types.ObjectId, ref: 'Answer' }
+      ],
+      tags: [
+        { type: Schema.Types.ObjectId, ref: 'Tag' }
+      ]
+    },
+    { collection: 'Question' }
+)
+
+export default QuestionSchema
