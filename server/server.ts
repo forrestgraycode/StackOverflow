@@ -1,5 +1,9 @@
 import express, { Request, Response } from 'express';
 import mongoose from 'mongoose';
+import answerController from './controller/answer'
+import questionController from './controller/question'
+import tagController from './controller/tag'
+import userController from './controller/user'
 
 import { MONGO_URL, port } from './config';
 
@@ -12,6 +16,11 @@ app.get('/', (_: Request, res: Response) => {
     res.send('Fake SO Server Dummy Endpoint');
     res.end();
 });
+
+app.use('/question', questionController);
+app.use('/answer', answerController);
+app.use('/tag', tagController);
+app.use('/user', userController);
 
 const server = app.listen(port, () => {
     console.log(`Server starts at http://localhost:${port}`);
