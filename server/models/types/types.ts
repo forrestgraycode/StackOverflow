@@ -46,6 +46,19 @@ export interface IQuestion {
 }
 
 /**
+ * @typedef IUser
+ * @property {string} username - The user's username
+ * @property {string} email - The user's email
+ * @property {string} password - The user's password
+ */
+export interface IUser {
+    _id?: string,
+    username: string,
+    email: string,
+    password: string
+}
+
+/**
  * @typedef HTTP Request parameter for adding an answer
  * @property {string} qid.required - Question ID
  * @property {IAnswer} ans.required - Answer
