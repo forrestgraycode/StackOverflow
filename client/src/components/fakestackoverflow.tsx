@@ -1,0 +1,267 @@
+import { useState, useEffect, useRef } from "react";
+import Header from "./header";
+import Main from "./main/mainView";
+import HomePageClass from "./main/routing/home";
+import TagPageClass from "./main/routing/tag";
+import AnswerPageClass from "./main/routing/answer";
+import NewQuestionPageClass from "./main/routing/newQuestion";
+import NewAnswerPageClass from "./main/routing/newAnswer";
+
+/**
+ * The main component for the Fake StackOverflow app
+ * defines the search state and the main title state
+ * @returns FakeStackOverflow component
+ */
+const FakeStackOverflow = () => {
+  const [search, setSearch] = useState<string>(""); //the search in the search bar
+  const [mainTitle, setMainTitle] = useState<string>("All Questions"); //title on top
+  const [title] = useState("Home"); //title on top
+  const [questionOrder, setQuestionOrder] = useState("newest"); //the questions' order
+  const [qid, setQid] = useState(""); //the qid of the question
+
+  // To track if search was changed by user interaction
+  const isUserTriggeredSearch = useRef(false);
+
+  /**
+   * Handler Function to set the search string and the main title of the page
+   * @param search 
+   * @param title 
+   */
+  const setQuestionPage = (
+    newSearch: string = search,
+    newTitle: string = mainTitle
+  ): void => {
+    setSearch(newSearch);
+    setMainTitle(newTitle);
+    isUserTriggeredSearch.current = true; // Mark search as user-triggered
+    setPageInstance(
+      new HomePageClass({
+        search: newSearch,
+        title: newTitle,
+        setQuestionPage,
+        questionOrder,
+        setQuestionOrder,
+        qid,
+        handleQuestions,
+        handleTags,
+        handleAnswer,
+        clickTag,
+        handleNewQuestion,
+        handleNewAnswer,
+      })
+    );
+  };
+
+  /**
+   * Handler function to set the page instance to the HomePageClass
+   * that renders all questions
+   */
+  const handleQuestions = () => {
+    setQuestionPage();
+    setPageInstance(
+      new HomePageClass({
+        search,
+        title,
+        setQuestionPage,
+        questionOrder,
+        setQuestionOrder,
+        qid,
+        handleQuestions,
+        handleTags,
+        handleAnswer,
+        clickTag,
+        handleNewQuestion,
+        handleNewAnswer,
+      })
+    );
+  };
+
+  /**
+   * Handler function to set the page instance to the TagPageClass
+   * that renders all tags and their questions count
+   */
+  const handleTags = () => {
+    setPageInstance(
+      new TagPageClass({
+        search,
+        title,
+        setQuestionPage,
+        questionOrder,
+        setQuestionOrder,
+        qid,
+        handleQuestions,
+        handleTags,
+        handleAnswer,
+        clickTag,
+        handleNewQuestion,
+        handleNewAnswer,
+      })
+    );
+  };
+
+  /**
+   * Handler function to set the page instance to the AnswerPageClass
+   * that renders the answers of a question
+   * @param qid 
+   */
+  const handleAnswer = (qid: string) => {
+    setQid(qid);
+    setPageInstance(
+      new AnswerPageClass({
+        search,
+        title,
+        setQuestionPage,
+        questionOrder,
+        setQuestionOrder,
+        qid,
+        handleQuestions,
+        handleTags,
+        handleAnswer,
+        clickTag,
+        handleNewQuestion,
+        handleNewAnswer,
+      })
+    );
+  };
+
+  /**
+   * Handler function to set the page instance to the HomePageClass
+   * that renders all questions with a specific tag
+   * @param tname 
+   */
+  const clickTag = (tname: string) => {
+    setQuestionPage("[" + tname + "]", tname);
+    setPageInstance(
+      new HomePageClass({
+        search,
+        title,
+        setQuestionPage,
+        questionOrder,
+        setQuestionOrder,
+        qid,
+        handleQuestions,
+        handleTags,
+        handleAnswer,
+        clickTag,
+        handleNewQuestion,
+        handleNewAnswer,
+      })
+    );
+  };
+
+  /**
+   * Handler function to set the page instance to the NewQuestionPageClass
+   * that renders the form to add a new question
+   */
+  const handleNewQuestion = () => {
+    setPageInstance(
+      new NewQuestionPageClass({
+        search,
+        title,
+        setQuestionPage,
+        questionOrder,
+        setQuestionOrder,
+        qid,
+        handleQuestions,
+        handleTags,
+        handleAnswer,
+        clickTag,
+        handleNewQuestion,
+        handleNewAnswer,
+      })
+    );
+  };
+
+  /**
+   * Handler function to set the page instance to the NewAnswerPageClass
+   * that renders the form to add a new answer
+   */
+  const handleNewAnswer = () => {
+    console.log("handleNewAnswer");
+    console.log(qid);
+    setPageInstance(
+      new NewAnswerPageClass({
+        search,
+        title,
+        setQuestionPage,
+        questionOrder,
+        setQuestionOrder,
+        qid,
+        handleQuestions,
+        handleTags,
+        handleAnswer,
+        clickTag,
+        handleNewQuestion,
+        handleNewAnswer,
+      })
+    );
+  };
+
+  // Initialize the page instance with the HomePageClass
+  const [pageInstance, setPageInstance] = useState(
+    () =>
+      new HomePageClass({
+        search,
+        title,
+        setQuestionPage,
+        questionOrder,
+        setQuestionOrder,
+        qid,
+        handleQuestions,
+        handleTags,
+        handleAnswer,
+        clickTag,
+        handleNewQuestion,
+        handleNewAnswer,
+      })
+  );
+
+  // When the search is updated, we update useEffect
+  useEffect(() => {
+    if (isUserTriggeredSearch.current) {
+      isUserTriggeredSearch.current = false; // Reset the flag
+      setPageInstance(
+        new HomePageClass({
+          search,
+          title,
+          setQuestionPage,
+          questionOrder,
+          setQuestionOrder,
+          qid,
+          handleQuestions,
+          handleTags,
+          handleAnswer,
+          clickTag,
+          handleNewQuestion,
+          handleNewAnswer,
+        })
+      );
+    }
+  }, []);
+
+  // Renders Main and Header and sets up pageInstance's default values
+  pageInstance.search = search;
+  pageInstance.questionOrder = questionOrder;
+  pageInstance.qid = qid;
+  return (
+    <>
+      <Header search={search} setQuestionPage={setQuestionPage} />
+      <Main
+        search={search}
+        title={title}
+        setQuestionPage={setQuestionPage}
+        pageInstance={pageInstance}
+        handleQuestions={handleQuestions}
+        handleTags={handleTags}
+        handleAnswer={handleAnswer}
+        clickTag={clickTag}
+        handleNewQuestion={handleNewQuestion}
+        handleNewAnswer={handleNewAnswer}
+        questionOrder={questionOrder}
+        setQuestionOrder={setQuestionOrder}
+      />
+    </>
+  );
+};
+
+export default FakeStackOverflow;
