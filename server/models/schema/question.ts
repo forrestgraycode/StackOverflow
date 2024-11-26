@@ -12,6 +12,9 @@ const QuestionSchema = new mongoose.Schema(
       ],
       tags: [
         { type: Schema.Types.ObjectId, ref: 'Tag' }
+      ],
+      comments: [
+        { type: Schema.Types.ObjectId, ref: 'Comment'}
       ]
     },
     { collection: 'Question' }

@@ -53,3 +53,10 @@ export interface IQuestion {
     ask_date_time: Date
     views: number
 }
+
+export interface IComment {
+    _id?: string,
+    text: string,
+    commenter: IUser,
+    posted_date: Date
+}
