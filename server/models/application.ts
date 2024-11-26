@@ -1,11 +1,216 @@
 import Answers from '../models/answers'
-import { IAnswer} from '../models/types/types'
+import { IAnswer, IQuestion, ITag } from '../models/types/types'
+import Questions from './questions'
+import Tags from '../models/tags'
+import Tag from '../models/tags'
 
 /**
  * @file application.ts
  * @description This file has the server side code for doing things like adding tags, getting questions, etc
  */
+export type SortOrder = 'active' | 'newest' | 'unanswered'
 export type ErrorWrapped<T> = { error: string } | T
+
+/**
+ * A function to add a tag to the database
+ * @param tname the tag name
+ * @returns the id of an existing tag or the id of the newly added tag
+ */
+const addTag = async (tname: string) => {
+  try {
+    const tagIsExist = await Tags.findOne({name: tname}).exec();
+
+    if(tagIsExist){
+      return tagIsExist._id.toString();
+    }
+
+    const newTag = new Tag({name: tname});
+    const savedTag = await newTag.save();
+
+    return savedTag._id.toString();
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * retrieve questions based on a specified order
+ * @param order the order to sort the questions
+ * @returns list of questions sorted by the specified order
+ */
+const getQuestionsByOrder = async (order: SortOrder) => {
+  try {
+
+    // Fetch questions without sorting in MongoDB
+    const questions = await Questions.find({})
+    .populate({
+      path: 'tags',
+      select: '_id name' // Only include _id and name fields for tags
+    })
+    .populate({
+      path: 'answers',
+      select: 'ans_date_time' // Only include ans_date_time for answers
+    })
+    .lean(); // Use lean() for better performance if needed
+  
+
+    if(order === 'newest'){
+      return questions.sort((a,b) => b.ask_date_time.getTime() - a.ask_date_time.getTime());
+    } 
+    else if (order === 'active') {
+      return questions.sort((a, b) => {
+        // sort by time of last answer (most recent first)
+        //latest time that is present. method to get most recent
+        let indexA = new Date(0).getTime();
+        for(const aRecent of a.answers){
+          if(aRecent.ans_date_time.getTime() > indexA){
+            indexA = aRecent.ans_date_time.getTime();;
+          }
+        }
+        let indexB = new Date(0).getTime();
+        for(const bRecent of b.answers){
+          if(bRecent.ans_date_time.getTime() > indexB){
+            indexB = bRecent.ans_date_time.getTime();;
+          }
+        }
+
+        const lastAnswerTimeA = a.answers.length > 0 ? indexA : new Date(0).getTime();
+        const lastAnswerTimeB = b.answers.length > 0 ? indexB : new Date(0).getTime();
+
+        if (lastAnswerTimeB !== lastAnswerTimeA) {
+          return lastAnswerTimeB - lastAnswerTimeA;
+        }
+
+        // Finally, if both answer count and last answer times are the same, sort by creation date
+        return b.ask_date_time.getTime() - a.ask_date_time.getTime();
+      });
+    }
+    else if (order === 'unanswered'){
+      return questions.filter((q) => q.answers.length === 0).sort((a,b) => b.ask_date_time.getTime() - a.ask_date_time.getTime());
+    }
+    return [];
+  }catch{
+    return []; 
+  }
+}
+
+/**
+ * A function to filter questions based on search string
+ * @param qlist the list of questions to be filtered 
+ * @param search the filter string
+ * @returns the filtered list of questions
+ */
+const filterQuestionsBySearch = (qlist: IQuestion[] | undefined, search: string): IQuestion[] => {
+  if (!qlist) {
+    return [];
+  }
+
+  // Return all questions if search string is empty
+  if (search.trim() === "") {
+    return qlist;
+  }
+
+  // Extract enclosing brackets [] from search string
+  const tagPattern = /\[(.+?)\]/g;
+  const tags: Set<string> = new Set();
+  let match;
+
+  while ((match = tagPattern.exec(search)) !== null) {
+    tags.add(match[1]);
+  }
+  
+  // Remove tags from the search string for text-based filtering
+  const cleanedSearch = search.replace(tagPattern, '').trim();
+
+  // Filter questions by tags
+  const tagSearchResults: Set<IQuestion> = new Set();
+  if (tags.size > 0) {
+    qlist.forEach(question => {
+      if (question.tags.some(tag => tags.has(tag.name))) {
+        tagSearchResults.add(question);
+      }
+    });
+  }
+
+  // Filter questions based on the search string
+  const searchResults: Set<IQuestion> = new Set();
+  if (cleanedSearch !== "") {
+    qlist.forEach(question => {
+      if (question.title.includes(cleanedSearch) || question.text.includes(cleanedSearch)) {
+        searchResults.add(question);
+      }
+    });
+  }
+
+  // Combine the two sets into one array without duplicates
+  const combinedResults = new Set([...tagSearchResults, ...searchResults]);
+
+  return Array.from(combinedResults);
+};
+
+
+/**
+ * Function that fetches a question by id and increments the views by 1
+ * @param qid 
+ * @returns a question object with the incremented views
+ */
+const fetchAndIncrementQuestionViewsById = async (qid: string): Promise<ErrorWrapped<IQuestion | null>> => {
+  let r: IQuestion | null = null;
+  if(!qid || qid === ""){
+    return { error: 'Error when fetching and updating a question'};  }
+  try {
+    const question = await Questions.findOneAndUpdate(
+      {_id : qid},
+      {$inc: {views: 1}}
+    ).populate('answers').populate('tags');
+    r = question;
+    return r;
+  } catch {
+    return {error : "Failed incrementing and fetching"};
+  }
+}
+
+/**
+ * saves a question to the database
+ * @param q question object to save 
+ * @returns the question object saved to the database 
+ * or an object with an error message if the save failed
+ * @throws an error if the question is invalid
+ */
+const saveQuestion = async (q: IQuestion) => {
+  try {
+    if(!q || !q.title || !q.text || !q.ask_date_time) {
+      return {error: "One of the parameters is empty"}
+    }
+    
+    // Convert tag names to ObjectIds using the addTag function
+    const tagIds = (
+      await Promise.all(
+        q.tags.map(async (tag) => {
+          try {
+            const tagId = await addTag(tag.name); // Fetch or create tag concurrently
+            if (!tagId) {
+              console.error(`Failed to add or retrieve tag for: ${tag.name}`);
+            }
+            return tagId;
+          } catch (error) {
+            console.error(`Error processing tag ${tag.name}: ${error}`);
+            return null; // Handle any individual tag processing failure
+          }
+        })
+      )
+    ).filter((id) => id !== null); // Filter out any nulls from failed operations
+
+
+    // Replace tags in the question with ObjectIds
+    q.tags = tagIds as unknown as ITag[]; // Cast to match ITag array
+
+    const savedQuestion = await Questions.create(q);
+    return savedQuestion;
+  } catch {
+    return {error: "Error occured when saving the question"}
+  }
+}
 
 /**
  * saves an answer to the database
@@ -15,13 +220,107 @@ export type ErrorWrapped<T> = { error: string } | T
  * @throws an error if the answer is invalid
  */
 const saveAnswer = async (a: IAnswer): Promise<ErrorWrapped<IAnswer>> => {
-    try {
-        if(!a || !a.ans_by || !a.ans_date_time || !a.text){
-            return {error: "One of the parameters is empty"}
-        }
-        const savedAnswer = await Answers.create(a);
-        return savedAnswer;
-        } catch {
-        return {error: "Error occured when saving answer"}
-        }
+  try {
+    if(!a || !a.ans_by || !a.ans_date_time || !a.text){
+      return {error: "One of the parameters is empty"}
+    }
+    const savedAnswer = await Answers.create(a);
+    return savedAnswer;
+  } catch {
+    return {error: "Error occured when saving answer"}
+  }
+}
+
+/**
+ * retrieves tag ids from the database
+ * @param tagNames a list of tag names
+ * @returns returns a string array of tag ids
+ * or empty array if the tag ids could not be retrieved
+ */
+const getTagIds = async (tagNames: string[]) => {
+  const result: string[] = [];
+  try{
+    for (const tagname of tagNames){
+      const tag = await Tags.findOne({ name: tagname });
+      if(tag){
+        result.push(tag._id.toString());
+      }
+    }
+    return result;
+  } catch {
+    return [];
+  }
+}
+
+/**
+ * save an answer in the database, add the answer to the question, and update the question in the database
+ * @param qid the question id
+ * @param ans the answer object to be added
+ * @returns the question object with the added answer or an object with an error message if the operation failed
+ */
+const addAnswerToQuestion = async (qid: string, ans: IAnswer): Promise<ErrorWrapped<IQuestion>> => {
+  try {
+    if(!qid){
+      return {error: 'QID cannot be null'};
+    }
+  
+    const question = await Questions.findById(qid).populate('answers');
+    if(!question){
+      return {error: 'Question was not found'};
+    }
+  
+    //add answer to question's answer array
+    question.answers.push(ans);
+  
+    const updatedQuestion = await question.save();
+    return updatedQuestion;
+  }catch {
+    return {error: 'Error occured when saving'};
+  }
+  
+}
+
+/**
+ * retrieves the question count of each tag in the database
+ * @returns a map where the key is the tag name and the value is the count of questions with that tag
+ */
+const getTagCountMap = async (): Promise<ErrorWrapped<Map<string, number> | null>> => {
+  const tagCountMap = new Map<string, number>();
+  try{
+    const allTags = await Tags.find({});
+    const questionWithTags = await Questions.find({}).populate("tags");
+
+    for(const tag of allTags){
+      try {
+
+        // Add a delay during each iteration
+        await new Promise((resolve) => setTimeout(resolve, 100)); // 100 ms delay for each tag
+
+        const questionTagCount = questionWithTags.filter((question) => question.tags.some((questionTag) => 
+          {
+            return questionTag._id?.toString()  === tag._id.toString();
+          }
+        ));
+        tagCountMap.set(tag.name, questionTagCount.length);
+      }catch{
+        tagCountMap.set(tag.name, 0);
+      }
+    }
+  } catch{
+    return {error: "Error occured when getting tag count map"};
+  }
+
+  return tagCountMap;
+}
+
+export {
+  addTag,
+  getQuestionsByOrder,
+  filterQuestionsBySearch,
+  fetchAndIncrementQuestionViewsById,
+  saveQuestion,
+  getTagIds,
+  saveAnswer,
+  addAnswerToQuestion,
+  getTagCountMap
 }
