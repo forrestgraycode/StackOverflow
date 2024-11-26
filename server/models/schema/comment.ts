@@ -8,16 +8,26 @@ import mongoose from 'mongoose'
 // Define Mongoose Schema for comment
 /**
  * @typedef {Object} Comment
- * @property {string} text - The text content of the answer. This field is required.
+ * @property {string} text.required - The text content of the answer. This field is required.
  * @property {string} commenter - The username or identifier of the person who provided the comment. This field is required.
- * @property {Date} posted_date - The date and time when the answer was submitted. This field is required.
+ * @property {Date} posted_date_time - The date and time when the answer was submitted. This field is required.
  */
+//TODO: string to User
 const CommentSchema = new mongoose.Schema(
     {
-    text: { type: String },
+    text: {
+        type: String,
+        required: true,
+    },
     // commenter: { type: Schema.Types.ObjectId, ref: 'User' },
-    commenter: { type: String },
-    posted_date: { type: Date }
+    commenter: { 
+        type: String,
+        required: true, 
+    },
+    comment_date_time: { 
+        type: Date,
+        required: true,
+    }
     }
 )
 

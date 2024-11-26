@@ -7,7 +7,8 @@ import mongoose from 'mongoose';
 import Answer from './models/answers';
 import Question from './models/questions';
 import Tag from './models/tags';
-import { ITag, IAnswer, IQuestion } from './models/types/types'
+import Comment from './models/comment'
+import { ITag, IAnswer, IQuestion, IComment } from './models/types/types'
 import {
   Q1_DESC, Q1_TXT,
   Q2_DESC, Q2_TXT,
@@ -16,7 +17,8 @@ import {
   A1_TXT, A2_TXT,
   A3_TXT, A4_TXT,
   A5_TXT, A6_TXT,
-  A7_TXT, A8_TXT
+  A7_TXT, A8_TXT,
+  C1_TXT
 } from './data/posts_strings';
 
 const userArgs = process.argv.slice(2);
@@ -54,6 +56,11 @@ function questionCreate(title: string, text: string, tags: ITag[], answers: IAns
   return qstn.save();
 }
 
+function commentCreate(text: string, commenter: string, comment_date_time: Date): Promise<IComment> {
+  const comment = new Comment({ text, commenter, comment_date_time});
+  return comment.save();
+}
+
 const populate = async () => {
   try {
     const t1 = await tagCreate('react');
@@ -71,6 +78,8 @@ const populate = async () => {
     const a6 = await answerCreate(A6_TXT, 'abhi3241', new Date('2023-02-19T18:20:59'));
     const a7 = await answerCreate(A7_TXT, 'mackson3332', new Date('2023-02-22T17:19:00'));
     const a8 = await answerCreate(A8_TXT, 'ihba001', new Date('2023-03-22T21:17:53'));
+
+    const c1 = await commentCreate(C1_TXT, 'desporous', new Date('2023-11-20T03:24:42'));
 
     await questionCreate(Q1_DESC, Q1_TXT, [t1, t2], [a1, a2], 'Joji John', new Date('2022-01-20T03:00:00'), 10);
     await questionCreate(Q2_DESC, Q2_TXT, [t3, t4, t2], [a3, a4, a5], 'saltyPeter', new Date('2023-01-10T11:24:30'), 121);

@@ -139,9 +139,9 @@ export interface QuestionAPIResponse extends Response {
 /**
  * @typedef IComment - Interface for a Comment
  * @property {string} id - id for comment
- * @property {string} text - text for the comment
- * @property {string} comment - user name for the commenter
- * @property {string} Date - date for the comment when it got posted
+ * @property {string} text.required - text for the comment
+ * @property {string} commenter.required - user name for the commenter
+ * @property {string} Date.required - date for the comment when it got posted
  */
 //TODO: change the commenter to IUser once it's been implemented
 export interface IComment {
@@ -149,5 +149,5 @@ export interface IComment {
     text: string,
     // commenter: IUser,
     commenter: string,
-    posted_date: Date
+    comment_date_time: Date
 }
