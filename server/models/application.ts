@@ -2,6 +2,12 @@ import Answers from '../models/answers'
 import { IAnswer} from '../models/types/types'
 
 /**
+ * @file application.ts
+ * @description This file has the server side code for doing things like adding tags, getting questions, etc
+ */
+export type ErrorWrapped<T> = { error: string } | T
+
+/**
  * saves an answer to the database
  * @param a answer object to save
  * @returns the answer object saved to the database

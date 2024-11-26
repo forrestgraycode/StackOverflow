@@ -1,3 +1,4 @@
+import { Request, Response } from 'express';
 
 /**
  * @typedef IUser - Interface for a User
@@ -52,6 +53,32 @@ export interface IQuestion {
     asked_by: IUser
     ask_date_time: Date
     views: number
+}
+
+/**
+ * @typedef HTTP Request parameter for adding an answer
+ * @property {string} qid.required - Question ID
+ * @property {IAnswer} ans.required - Answer
+ */
+export interface AddAnswerRequest extends Request {
+    body: {
+        qid: string;
+        ans: IAnswer;
+    };
+}
+
+/**
+ * @typedef HTTP Response for adding an answer
+ * @property {string} ans_by - Answered by
+ * @property {string} ans_date_time - Date and time of the answer
+ * @property {string} text - Text of the answer
+ * @property {string} _id - Unique identifier of the answer
+ */
+export interface AddAnswerResponse extends Response {
+    ans_by: string;
+    ans_date_time: string;
+    text: string;
+    _id: string;
 }
 
 export interface IComment {
