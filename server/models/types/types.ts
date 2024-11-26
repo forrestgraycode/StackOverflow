@@ -123,5 +123,18 @@ export interface QuestionAPIResponse extends Response {
     views: number;
 }
 
-
-
+/**
+ * @typedef IComment - Interface for a Comment
+ * @property {string} id - id for comment
+ * @property {string} text - text for the comment
+ * @property {string} comment - user name for the commenter
+ * @property {string} Date - date for the comment when it got posted
+ */
+//TODO: change the commenter to IUser once it's been implemented
+export interface IComment {
+    _id?: string,
+    text: string,
+    // commenter: IUser,
+    commenter: string,
+    posted_date: Date
+}
