@@ -29,12 +29,10 @@ const Header = ({ search, setQuestionPage, handleLoginUser }: HeaderProps) => {
     <header id="header" className="bg-light py-3 shadow-sm">
       <div className="container">
         <div className="row align-items-center">
-          {/* Logo/Brand */}
           <div className="col-3">
             <div className="text-start fw-bold fs-4">Fake Stack Overflow</div>
           </div>
 
-          {/* Search Bar */}
           <div className="col-6">
             <input
               id="searchBar"
@@ -47,7 +45,6 @@ const Header = ({ search, setQuestionPage, handleLoginUser }: HeaderProps) => {
             />
           </div>
 
-          {/* Login/Logout Button */}
           <div className="col-3 text-end">
             {user ? (
               <button

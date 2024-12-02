@@ -341,7 +341,6 @@ const loginUser = async (
   try {
     // Find the user by username
     const user = await User.findOne({ username: username }).exec();
-    console.log(user);
     if (!user) {
       throw new Error("User not found");
     }

@@ -10,7 +10,6 @@ export const useLoginUser = () => {
   const { user, handleLoginUser } = useAuth();
 
   const handleLogin = async (setPage: () => void) => {
-    console.log("executed");
     let isValid = true;
 
     if (!username) {
