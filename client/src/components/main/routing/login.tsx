@@ -1,10 +1,15 @@
-import React, { ChangeEvent } from "react";
+import React, { ChangeEvent, Dispatch, SetStateAction } from "react";
 import PageClass, { PageClassProps } from ".";
 import LoginPageView from "../loginPage/loginPageView";
+import HomePageClass from "./home";
+
+interface LoginPageProps extends PageClassProps {
+  setPageInstance: Dispatch<SetStateAction<PageClass>>;
+}
 
 export default class LoginPageClass extends PageClass {
-
-  constructor(props: PageClassProps) {
+  setPageInstance: Dispatch<SetStateAction<PageClass>>;
+  constructor(props: LoginPageProps) {
     super({
       search: props.search,
       title: props.title,
@@ -19,9 +24,29 @@ export default class LoginPageClass extends PageClass {
       handleNewQuestion: props.handleNewQuestion,
       handleNewAnswer: props.handleNewAnswer,
     });
+    this.setPageInstance = props.setPageInstance;
   }
 
+  handleSuccessfulLogin = () => {
+    this.setPageInstance(
+      new HomePageClass({
+        search: this.search,
+        title: this.title,
+        setQuestionPage: this.setQuestionPage,
+        questionOrder: this.questionOrder,
+        setQuestionOrder: this.setQuestionOrder,
+        qid: this.qid,
+        handleQuestions: this.handleQuestions,
+        handleTags: this.handleTags,
+        handleAnswer: this.handleAnswer,
+        clickTag: this.clickTag,
+        handleNewQuestion: this.handleNewQuestion,
+        handleNewAnswer: this.handleNewAnswer,
+      })
+    );
+  };
+
   getContent(): React.ReactNode {
-    return <LoginPageView />
+    return <LoginPageView handleSuccessfulLogin={this.handleSuccessfulLogin} />;
   }
 }

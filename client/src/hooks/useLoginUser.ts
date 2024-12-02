@@ -9,7 +9,7 @@ export const useLoginUser = () => {
   const [passwordErr, setPasswordErr] = useState<string>("");
   const { user, handleLoginUser } = useAuth();
 
-  const handleLogin = async () => {
+  const handleLogin = async (setPage: () => void) => {
     console.log("executed");
     let isValid = true;
 
@@ -39,6 +39,7 @@ export const useLoginUser = () => {
         return
       }
       handleLoginUser(await response);
+      setPage();
     } catch (err: any) {
         console.error("Error logging in user: ", err.message);
     }
