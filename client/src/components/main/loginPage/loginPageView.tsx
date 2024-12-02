@@ -1,10 +1,14 @@
 import { useLoginUser } from "../../../hooks/useLoginUser";
-import { ChangeEvent } from "react";
 import 'bootstrap/dist/css/bootstrap.min.css';
 import './loginPageView.css';
 
-const LoginPageView: React.FC = () => {
+interface LoginPageViewProps {
+    handleSuccessfulLogin: () => void
+  }
+
+const LoginPageView: React.FC<LoginPageViewProps> = (props: LoginPageViewProps) => {
     const { username, handleSetUsername, password, handleSetPassword, usernameErr, passwordErr, handleLogin } = useLoginUser();
+    const  { handleSuccessfulLogin } = props;
   return (
     <div className="container mt-5">
       <div className="row justify-content-center">
@@ -15,7 +19,7 @@ const LoginPageView: React.FC = () => {
               <form
                 onSubmit={(e) => {
                     e.preventDefault();
-                    handleLogin();
+                    handleLogin(handleSuccessfulLogin);
                 }}
               >
                 <div className="mb-3">

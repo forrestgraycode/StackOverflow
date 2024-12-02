@@ -11,3 +11,41 @@
     font-size: 32px;
     font-weight: 800;
 }
+
+.button {
+    display: inline-block;
+    font-weight: 400;
+    color: #fff;
+    text-align: center;
+    vertical-align: middle;
+    user-select: none;
+    background-color: #dc3545;
+    border: 1px solid #dc3545;
+    padding: 0.375rem 0.75rem;
+    font-size: 1rem;
+    line-height: 1.5;
+    border-radius: 0.25rem;
+    transition: color 0.15s ease-in-out, background-color 0.15s ease-in-out,
+      border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+  }
+  
+  .logoutButton {
+    background-color: #dc3545;
+    border-color: #dc3545;
+  }
+  
+  .logoutButton:hover {
+    background-color: #c82333;
+    border-color: #bd2130;
+  }
+  
+  .logoutButton:focus {
+    outline: none;
+    box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.5);
+  }
+  
+  .logoutButton:active {
+    background-color: #bd2130;
+    border-color: #b21f2d;
+  }
+  

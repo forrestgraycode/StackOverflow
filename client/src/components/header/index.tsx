@@ -1,6 +1,8 @@
 import "./index.css";
+import "bootstrap/dist/css/bootstrap.min.css";
 import { useState, ChangeEvent, KeyboardEvent } from "react";
 import { QuestionsPageQueryFuntionType } from "../../types/functionTypes";
+import { useAuth } from "../../tool/AuthContext";
 
 interface HeaderProps {
   search: string;
@@ -10,6 +12,7 @@ interface HeaderProps {
 
 const Header = ({ search, setQuestionPage, handleLoginUser }: HeaderProps) => {
   const [val, setVal] = useState<string>(search);
+  const { user, handleLogoutUser } = useAuth();
 
   const handleInputChange = (e: ChangeEvent<HTMLInputElement>) => {
     setVal(e.target.value);
@@ -44,15 +47,25 @@ const Header = ({ search, setQuestionPage, handleLoginUser }: HeaderProps) => {
             />
           </div>
 
-          {/* Login Button */}
+          {/* Login/Logout Button */}
           <div className="col-3 text-end">
-            <button
-              type="button"
-              className="btn btn-primary"
-              onClick={handleLoginUser}
-            >
-              Login
-            </button>
+            {user ? (
+              <button
+                type="button"
+                className="button logoutButton"
+                onClick={handleLogoutUser}
+              >
+                Logout
+              </button>
+            ) : (
+              <button
+                type="button"
+                className="btn btn-primary text-white"
+                onClick={handleLoginUser}
+              >
+                Login
+              </button>
+            )}
           </div>
         </div>
       </div>
