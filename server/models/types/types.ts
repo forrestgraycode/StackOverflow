@@ -151,3 +151,22 @@ export interface IComment {
     commenter: string,
     comment_date_time: Date
 }
+
+/**
+ * @typedef IUser - Interface for a User
+ * @property {string} id - id for a user
+ * @property {string} username - username for a user
+ * @property {string} password - password for a user
+ * @property {IQuestion[]} questions - questions created by the user
+ * @property {IQuestion[]} liked_questions - questions liked by the user
+ * @property {IComment[]} comments - comments created by the user
+ */
+export interface IUser {
+    _id?: string,
+    username: string,
+    email: string,
+    password: string,
+    questions: IQuestion[],
+    liked_questions: IQuestion[],
+    comments: IComment[]
+}

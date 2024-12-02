@@ -1,4 +1,4 @@
-import mongoose from 'mongoose'
+import mongoose from "mongoose";
 /**
  * @file CommentSchema.js
  * @description This file defines the Mongoose schema for storing comment documents in the MongoDB collection.
@@ -14,22 +14,22 @@ import mongoose from 'mongoose'
  */
 //TODO: string to User
 const CommentSchema = new mongoose.Schema(
-    {
+  {
     text: {
-        type: String,
-        required: true,
+      type: String,
+      required: true,
     },
     // commenter: { type: Schema.Types.ObjectId, ref: 'User' },
-    commenter: { 
-        type: String,
-        required: true, 
+    commenter: {
+      type: String,
+      required: true,
     },
-    comment_date_time: { 
-        type: Date,
-        required: true,
-    }
-    }
-)
+    comment_date_time: {
+      type: Date,
+      required: true,
+    },
+  },
+  { collection: "Comment" }
+);
 
 export default CommentSchema;
-

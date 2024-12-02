@@ -5,9 +5,10 @@ import { QuestionsPageQueryFuntionType } from "../../types/functionTypes";
 interface HeaderProps {
   search: string;
   setQuestionPage: QuestionsPageQueryFuntionType;
+  handleLoginUser: () => void;
 }
 
-const Header = ({ search, setQuestionPage }: HeaderProps) => {
+const Header = ({ search, setQuestionPage, handleLoginUser }: HeaderProps) => {
   const [val, setVal] = useState<string>(search);
 
   const handleInputChange = (e: ChangeEvent<HTMLInputElement>) => {
@@ -22,18 +23,40 @@ const Header = ({ search, setQuestionPage }: HeaderProps) => {
   };
 
   return (
-    <div id="header" className="header">
-      <div></div>
-      <div className="title">Fake Stack Overflow</div>
-      <input
-        id="searchBar"
-        placeholder="Search ..."
-        type="text"
-        value={val}
-        onChange={handleInputChange}
-        onKeyDown={handleKeyDown}
-      />
-    </div>
+    <header id="header" className="bg-light py-3 shadow-sm">
+      <div className="container">
+        <div className="row align-items-center">
+          {/* Logo/Brand */}
+          <div className="col-3">
+            <div className="text-start fw-bold fs-4">Fake Stack Overflow</div>
+          </div>
+
+          {/* Search Bar */}
+          <div className="col-6">
+            <input
+              id="searchBar"
+              className="form-control"
+              placeholder="Search ..."
+              type="text"
+              value={val}
+              onChange={handleInputChange}
+              onKeyDown={handleKeyDown}
+            />
+          </div>
+
+          {/* Login Button */}
+          <div className="col-3 text-end">
+            <button
+              type="button"
+              className="btn btn-primary"
+              onClick={handleLoginUser}
+            >
+              Login
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
   );
 };
 

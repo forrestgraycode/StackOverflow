@@ -35,10 +35,12 @@ app.get('/', (req, res) => {
 import answerController from './controller/answer';
 import questionController from './controller/question';
 import tagController from './controller/tag';
+import userController from './controller/user';
 
 app.use('/question', questionController);
 app.use('/tag', tagController);
 app.use('/answer', answerController);
+app.use('/user', userController);
 
 
 // Start the server and assign it to the 'server' variable

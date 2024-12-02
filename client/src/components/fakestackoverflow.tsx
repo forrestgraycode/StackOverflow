@@ -6,6 +6,7 @@ import TagPageClass from "./main/routing/tag";
 import AnswerPageClass from "./main/routing/answer";
 import NewQuestionPageClass from "./main/routing/newQuestion";
 import NewAnswerPageClass from "./main/routing/newAnswer";
+import LoginPageClass from "./main/routing/login";
 
 /**
  * The main component for the Fake StackOverflow app
@@ -24,8 +25,8 @@ const FakeStackOverflow = () => {
 
   /**
    * Handler Function to set the search string and the main title of the page
-   * @param search 
-   * @param title 
+   * @param search
+   * @param title
    */
   const setQuestionPage = (
     newSearch: string = search,
@@ -102,7 +103,7 @@ const FakeStackOverflow = () => {
   /**
    * Handler function to set the page instance to the AnswerPageClass
    * that renders the answers of a question
-   * @param qid 
+   * @param qid
    */
   const handleAnswer = (qid: string) => {
     setQid(qid);
@@ -127,7 +128,7 @@ const FakeStackOverflow = () => {
   /**
    * Handler function to set the page instance to the HomePageClass
    * that renders all questions with a specific tag
-   * @param tname 
+   * @param tname
    */
   const clickTag = (tname: string) => {
     setQuestionPage("[" + tname + "]", tname);
@@ -197,6 +198,26 @@ const FakeStackOverflow = () => {
     );
   };
 
+  const handleLoginUser = () => {
+    console.log("handleLoginUser");
+    setPageInstance(
+      new LoginPageClass({
+        search,
+        title,
+        setQuestionPage,
+        questionOrder,
+        setQuestionOrder,
+        qid,
+        handleQuestions,
+        handleTags,
+        handleAnswer,
+        clickTag,
+        handleNewQuestion,
+        handleNewAnswer,
+      })
+    );
+  };
+
   // Initialize the page instance with the HomePageClass
   const [pageInstance, setPageInstance] = useState(
     () =>
@@ -245,7 +266,7 @@ const FakeStackOverflow = () => {
   pageInstance.qid = qid;
   return (
     <>
-      <Header search={search} setQuestionPage={setQuestionPage} />
+      <Header search={search} setQuestionPage={setQuestionPage} handleLoginUser={handleLoginUser} />
       <Main
         search={search}
         title={title}
