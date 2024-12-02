@@ -2,6 +2,7 @@ import "./questionPageView.css";
 import QuestionHeader from "./header/headerView";
 import Question from "./question/questionView";
 import { useQuestionPage } from "../../../hooks/useQuestionPage";
+import { useAuth } from "../../../tool/AuthContext";
 import {
   ClickTagFunctionType,
   VoidFunctionType,
@@ -37,7 +38,8 @@ const QuestionPage = ({
   handleNewQuestion,
 }: QuestionPageProps) => {
   const { qlist } = useQuestionPage({ order, search });
-
+  const { user } = useAuth();
+  console.log('Question page: ', user);
   return (
     <>
       <QuestionHeader

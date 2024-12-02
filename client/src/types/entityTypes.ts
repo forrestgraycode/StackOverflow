@@ -54,6 +54,42 @@ interface TagResponseType {
   qcnt: number;
 }
 
+interface Answer {
+  _id?: string
+  text: string
+  ans_by: string
+  ans_date_time: Date
+}
+
+interface IQuestion {
+  _id?: string
+  title: string
+  text: string
+  tags: Tag[]
+  answers: Answer[]
+  asked_by?: string
+  ask_date_time: Date
+  views: number
+}
+
+interface Comment {
+  _id?: string,
+  text: string,
+  // commenter: IUser,
+  commenter: string,
+  comment_date_time: Date
+}
+
+interface User {
+  _id?: string,
+  username: string,
+  email: string,
+  password: string,
+  questions: IQuestion[],
+  liked_questions: IQuestion[],
+  comments: Comment[]
+}
+
 export type {
   AnswerType,
   QuestionType,
@@ -62,4 +98,5 @@ export type {
   AnswerResponseType,
   QuestionResponseType,
   TagResponseType,
+  User
 };

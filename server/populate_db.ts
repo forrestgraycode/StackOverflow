@@ -8,7 +8,8 @@ import Answer from './models/answers';
 import Question from './models/questions';
 import Tag from './models/tags';
 import Comment from './models/comment'
-import { ITag, IAnswer, IQuestion, IComment } from './models/types/types'
+import User from './models/users';
+import { ITag, IAnswer, IQuestion, IComment, IUser } from './models/types/types'
 import {
   Q1_DESC, Q1_TXT,
   Q2_DESC, Q2_TXT,
@@ -61,6 +62,12 @@ function commentCreate(text: string, commenter: string, comment_date_time: Date)
   return comment.save();
 }
 
+function userCreate(username: string, email: string, password: string, questions: IQuestion[], liked_questions: IQuestion[], comments: IComment[]): Promise<IUser> {
+  const userDetail: IUser = { username, email, password, questions, liked_questions, comments};
+  const user = new User(userDetail);
+  return user.save();
+}
+
 const populate = async () => {
   try {
     const t1 = await tagCreate('react');
@@ -85,6 +92,9 @@ const populate = async () => {
     await questionCreate(Q2_DESC, Q2_TXT, [t3, t4, t2], [a3, a4, a5], 'saltyPeter', new Date('2023-01-10T11:24:30'), 121);
     await questionCreate(Q3_DESC, Q3_TXT, [t5, t6], [a6, a7], 'monkeyABC', new Date('2023-02-18T01:02:15'), 200);
     await questionCreate(Q4_DESC, Q4_TXT, [t3, t4, t5], [a8], 'elephantCDE', new Date('2023-03-10T14:28:01'), 103);
+
+    await userCreate("User1", "User1@gmail.com", "123456", [], [], []);
+    await userCreate("User2", "User2@gmail.com", "123456", [], [], []);
 
     console.log('done');
   } catch (err) {

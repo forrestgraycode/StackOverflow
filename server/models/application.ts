@@ -1,15 +1,16 @@
-import Answers from '../models/answers'
-import { IAnswer, IQuestion, ITag } from '../models/types/types'
-import Questions from './questions'
-import Tags from '../models/tags'
-import Tag from '../models/tags'
+import Answers from "../models/answers";
+import { IAnswer, IQuestion, ITag, IUser } from "../models/types/types";
+import Questions from "./questions";
+import Tags from "../models/tags";
+import Tag from "../models/tags";
+import User from "./users";
 
 /**
  * @file application.ts
  * @description This file has the server side code for doing things like adding tags, getting questions, etc
  */
-export type SortOrder = 'active' | 'newest' | 'unanswered'
-export type ErrorWrapped<T> = { error: string } | T
+export type SortOrder = "active" | "newest" | "unanswered";
+export type ErrorWrapped<T> = { error: string } | T;
 
 /**
  * A function to add a tag to the database
@@ -18,20 +19,20 @@ export type ErrorWrapped<T> = { error: string } | T
  */
 const addTag = async (tname: string) => {
   try {
-    const tagIsExist = await Tags.findOne({name: tname}).exec();
+    const tagIsExist = await Tags.findOne({ name: tname }).exec();
 
-    if(tagIsExist){
+    if (tagIsExist) {
       return tagIsExist._id.toString();
     }
 
-    const newTag = new Tag({name: tname});
+    const newTag = new Tag({ name: tname });
     const savedTag = await newTag.save();
 
     return savedTag._id.toString();
   } catch {
     return null;
   }
-}
+};
 
 /**
  * retrieve questions based on a specified order
@@ -40,42 +41,43 @@ const addTag = async (tname: string) => {
  */
 const getQuestionsByOrder = async (order: SortOrder) => {
   try {
-
     // Fetch questions without sorting in MongoDB
     const questions = await Questions.find({})
-    .populate({
-      path: 'tags',
-      select: '_id name' // Only include _id and name fields for tags
-    })
-    .populate({
-      path: 'answers',
-      select: 'ans_date_time' // Only include ans_date_time for answers
-    })
-    .lean(); // Use lean() for better performance if needed
-  
+      .populate({
+        path: "tags",
+        select: "_id name", // Only include _id and name fields for tags
+      })
+      .populate({
+        path: "answers",
+        select: "ans_date_time", // Only include ans_date_time for answers
+      })
+      .lean(); // Use lean() for better performance if needed
 
-    if(order === 'newest'){
-      return questions.sort((a,b) => b.ask_date_time.getTime() - a.ask_date_time.getTime());
-    } 
-    else if (order === 'active') {
+    if (order === "newest") {
+      return questions.sort(
+        (a, b) => b.ask_date_time.getTime() - a.ask_date_time.getTime()
+      );
+    } else if (order === "active") {
       return questions.sort((a, b) => {
         // sort by time of last answer (most recent first)
         //latest time that is present. method to get most recent
         let indexA = new Date(0).getTime();
-        for(const aRecent of a.answers){
-          if(aRecent.ans_date_time.getTime() > indexA){
-            indexA = aRecent.ans_date_time.getTime();;
+        for (const aRecent of a.answers) {
+          if (aRecent.ans_date_time.getTime() > indexA) {
+            indexA = aRecent.ans_date_time.getTime();
           }
         }
         let indexB = new Date(0).getTime();
-        for(const bRecent of b.answers){
-          if(bRecent.ans_date_time.getTime() > indexB){
-            indexB = bRecent.ans_date_time.getTime();;
+        for (const bRecent of b.answers) {
+          if (bRecent.ans_date_time.getTime() > indexB) {
+            indexB = bRecent.ans_date_time.getTime();
           }
         }
 
-        const lastAnswerTimeA = a.answers.length > 0 ? indexA : new Date(0).getTime();
-        const lastAnswerTimeB = b.answers.length > 0 ? indexB : new Date(0).getTime();
+        const lastAnswerTimeA =
+          a.answers.length > 0 ? indexA : new Date(0).getTime();
+        const lastAnswerTimeB =
+          b.answers.length > 0 ? indexB : new Date(0).getTime();
 
         if (lastAnswerTimeB !== lastAnswerTimeA) {
           return lastAnswerTimeB - lastAnswerTimeA;
@@ -84,23 +86,27 @@ const getQuestionsByOrder = async (order: SortOrder) => {
         // Finally, if both answer count and last answer times are the same, sort by creation date
         return b.ask_date_time.getTime() - a.ask_date_time.getTime();
       });
-    }
-    else if (order === 'unanswered'){
-      return questions.filter((q) => q.answers.length === 0).sort((a,b) => b.ask_date_time.getTime() - a.ask_date_time.getTime());
+    } else if (order === "unanswered") {
+      return questions
+        .filter((q) => q.answers.length === 0)
+        .sort((a, b) => b.ask_date_time.getTime() - a.ask_date_time.getTime());
     }
     return [];
-  }catch{
-    return []; 
+  } catch {
+    return [];
   }
-}
+};
 
 /**
  * A function to filter questions based on search string
- * @param qlist the list of questions to be filtered 
+ * @param qlist the list of questions to be filtered
  * @param search the filter string
  * @returns the filtered list of questions
  */
-const filterQuestionsBySearch = (qlist: IQuestion[] | undefined, search: string): IQuestion[] => {
+const filterQuestionsBySearch = (
+  qlist: IQuestion[] | undefined,
+  search: string
+): IQuestion[] => {
   if (!qlist) {
     return [];
   }
@@ -118,15 +124,15 @@ const filterQuestionsBySearch = (qlist: IQuestion[] | undefined, search: string)
   while ((match = tagPattern.exec(search)) !== null) {
     tags.add(match[1]);
   }
-  
+
   // Remove tags from the search string for text-based filtering
-  const cleanedSearch = search.replace(tagPattern, '').trim();
+  const cleanedSearch = search.replace(tagPattern, "").trim();
 
   // Filter questions by tags
   const tagSearchResults: Set<IQuestion> = new Set();
   if (tags.size > 0) {
-    qlist.forEach(question => {
-      if (question.tags.some(tag => tags.has(tag.name))) {
+    qlist.forEach((question) => {
+      if (question.tags.some((tag) => tags.has(tag.name))) {
         tagSearchResults.add(question);
       }
     });
@@ -135,8 +141,11 @@ const filterQuestionsBySearch = (qlist: IQuestion[] | undefined, search: string)
   // Filter questions based on the search string
   const searchResults: Set<IQuestion> = new Set();
   if (cleanedSearch !== "") {
-    qlist.forEach(question => {
-      if (question.title.includes(cleanedSearch) || question.text.includes(cleanedSearch)) {
+    qlist.forEach((question) => {
+      if (
+        question.title.includes(cleanedSearch) ||
+        question.text.includes(cleanedSearch)
+      ) {
         searchResults.add(question);
       }
     });
@@ -148,41 +157,45 @@ const filterQuestionsBySearch = (qlist: IQuestion[] | undefined, search: string)
   return Array.from(combinedResults);
 };
 
-
 /**
  * Function that fetches a question by id and increments the views by 1
- * @param qid 
+ * @param qid
  * @returns a question object with the incremented views
  */
-const fetchAndIncrementQuestionViewsById = async (qid: string): Promise<ErrorWrapped<IQuestion | null>> => {
+const fetchAndIncrementQuestionViewsById = async (
+  qid: string
+): Promise<ErrorWrapped<IQuestion | null>> => {
   let r: IQuestion | null = null;
-  if(!qid || qid === ""){
-    return { error: 'Error when fetching and updating a question'};  }
+  if (!qid || qid === "") {
+    return { error: "Error when fetching and updating a question" };
+  }
   try {
     const question = await Questions.findOneAndUpdate(
-      {_id : qid},
-      {$inc: {views: 1}}
-    ).populate('answers').populate('tags');
+      { _id: qid },
+      { $inc: { views: 1 } }
+    )
+      .populate("answers")
+      .populate("tags");
     r = question;
     return r;
   } catch {
-    return {error : "Failed incrementing and fetching"};
+    return { error: "Failed incrementing and fetching" };
   }
-}
+};
 
 /**
  * saves a question to the database
- * @param q question object to save 
- * @returns the question object saved to the database 
+ * @param q question object to save
+ * @returns the question object saved to the database
  * or an object with an error message if the save failed
  * @throws an error if the question is invalid
  */
 const saveQuestion = async (q: IQuestion) => {
   try {
-    if(!q || !q.title || !q.text || !q.ask_date_time) {
-      return {error: "One of the parameters is empty"}
+    if (!q || !q.title || !q.text || !q.ask_date_time) {
+      return { error: "One of the parameters is empty" };
     }
-    
+
     // Convert tag names to ObjectIds using the addTag function
     const tagIds = (
       await Promise.all(
@@ -201,16 +214,15 @@ const saveQuestion = async (q: IQuestion) => {
       )
     ).filter((id) => id !== null); // Filter out any nulls from failed operations
 
-
     // Replace tags in the question with ObjectIds
     q.tags = tagIds as unknown as ITag[]; // Cast to match ITag array
 
     const savedQuestion = await Questions.create(q);
     return savedQuestion;
   } catch {
-    return {error: "Error occured when saving the question"}
+    return { error: "Error occured when saving the question" };
   }
-}
+};
 
 /**
  * saves an answer to the database
@@ -221,15 +233,15 @@ const saveQuestion = async (q: IQuestion) => {
  */
 const saveAnswer = async (a: IAnswer): Promise<ErrorWrapped<IAnswer>> => {
   try {
-    if(!a || !a.ans_by || !a.ans_date_time || !a.text){
-      return {error: "One of the parameters is empty"}
+    if (!a || !a.ans_by || !a.ans_date_time || !a.text) {
+      return { error: "One of the parameters is empty" };
     }
     const savedAnswer = await Answers.create(a);
     return savedAnswer;
   } catch {
-    return {error: "Error occured when saving answer"}
+    return { error: "Error occured when saving answer" };
   }
-}
+};
 
 /**
  * retrieves tag ids from the database
@@ -239,10 +251,10 @@ const saveAnswer = async (a: IAnswer): Promise<ErrorWrapped<IAnswer>> => {
  */
 const getTagIds = async (tagNames: string[]) => {
   const result: string[] = [];
-  try{
-    for (const tagname of tagNames){
+  try {
+    for (const tagname of tagNames) {
       const tag = await Tags.findOne({ name: tagname });
-      if(tag){
+      if (tag) {
         result.push(tag._id.toString());
       }
     }
@@ -250,7 +262,7 @@ const getTagIds = async (tagNames: string[]) => {
   } catch {
     return [];
   }
-}
+};
 
 /**
  * save an answer in the database, add the answer to the question, and update the question in the database
@@ -258,60 +270,92 @@ const getTagIds = async (tagNames: string[]) => {
  * @param ans the answer object to be added
  * @returns the question object with the added answer or an object with an error message if the operation failed
  */
-const addAnswerToQuestion = async (qid: string, ans: IAnswer): Promise<ErrorWrapped<IQuestion>> => {
+const addAnswerToQuestion = async (
+  qid: string,
+  ans: IAnswer
+): Promise<ErrorWrapped<IQuestion>> => {
   try {
-    if(!qid){
-      return {error: 'QID cannot be null'};
+    if (!qid) {
+      return { error: "QID cannot be null" };
     }
-  
-    const question = await Questions.findById(qid).populate('answers');
-    if(!question){
-      return {error: 'Question was not found'};
+
+    const question = await Questions.findById(qid).populate("answers");
+    if (!question) {
+      return { error: "Question was not found" };
     }
-  
+
     //add answer to question's answer array
     question.answers.push(ans);
-  
+
     const updatedQuestion = await question.save();
     return updatedQuestion;
-  }catch {
-    return {error: 'Error occured when saving'};
+  } catch {
+    return { error: "Error occured when saving" };
   }
-  
-}
+};
 
 /**
  * retrieves the question count of each tag in the database
  * @returns a map where the key is the tag name and the value is the count of questions with that tag
  */
-const getTagCountMap = async (): Promise<ErrorWrapped<Map<string, number> | null>> => {
+const getTagCountMap = async (): Promise<
+  ErrorWrapped<Map<string, number> | null>
+> => {
   const tagCountMap = new Map<string, number>();
-  try{
+  try {
     const allTags = await Tags.find({});
     const questionWithTags = await Questions.find({}).populate("tags");
 
-    for(const tag of allTags){
+    for (const tag of allTags) {
       try {
-
         // Add a delay during each iteration
         await new Promise((resolve) => setTimeout(resolve, 100)); // 100 ms delay for each tag
 
-        const questionTagCount = questionWithTags.filter((question) => question.tags.some((questionTag) => 
-          {
-            return questionTag._id?.toString()  === tag._id.toString();
-          }
-        ));
+        const questionTagCount = questionWithTags.filter((question) =>
+          question.tags.some((questionTag) => {
+            return questionTag._id?.toString() === tag._id.toString();
+          })
+        );
         tagCountMap.set(tag.name, questionTagCount.length);
-      }catch{
+      } catch {
         tagCountMap.set(tag.name, 0);
       }
     }
-  } catch{
-    return {error: "Error occured when getting tag count map"};
+  } catch {
+    return { error: "Error occured when getting tag count map" };
   }
 
   return tagCountMap;
-}
+};
+
+/**
+ * Logs a user into the system if the provided credentials exist in the DB
+ * @param username input username for the user
+ * @param password input password for the user
+ * @returns an IUser instance, or an error if the user is not found
+ */
+const loginUser = async (
+  username: string,
+  password: string
+): Promise<IUser | { message: string }> => {
+  try {
+    // Find the user by username
+    const user = await User.findOne({ username: username }).exec();
+    console.log(user);
+    if (!user) {
+      throw new Error("User not found");
+    }
+
+    if (user.password === password) {
+      return user;
+    }
+
+    // Return the user if the credentials are valid
+    return { message: "Error retrieving user with input credentials"};
+  } catch (err: any) {
+    throw new Error(`Error logging in: ${err.message}`);
+  }
+};
 
 export {
   addTag,
@@ -322,5 +366,6 @@ export {
   getTagIds,
   saveAnswer,
   addAnswerToQuestion,
-  getTagCountMap
-}
+  getTagCountMap,
+  loginUser,
+};
