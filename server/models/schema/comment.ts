@@ -10,7 +10,7 @@ import mongoose from "mongoose";
  * @typedef {Object} Comment
  * @property {string} text.required - The text content of the answer. This field is required.
  * @property {string} commenter - The username or identifier of the person who provided the comment. This field is required.
- * @property {Date} posted_date_time - The date and time when the answer was submitted. This field is required.
+ * @property {Date} comment_date_time - The date and time when the answer was submitted. This field is required.
  */
 //TODO: string to User
 const CommentSchema = new mongoose.Schema(

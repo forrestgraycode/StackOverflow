@@ -27,6 +27,8 @@ const A6_TXT = 'Storing content as BLOBs in databases.'
 const A7_TXT = 'Using GridFS to chunk and store content.'
 const A8_TXT = 'Store data in a SQLLite database.'
 const C1_TXT = "This is a good question! I don't have the answer to this but I just wanted to say this is awesome :)"
+const C2_TXT = "Me again. Does anyone know the answer?"
+const C3_TXT = "Nvm. I see it now!"
 
 export {
   Q1_DESC,
@@ -45,5 +47,7 @@ export {
   A6_TXT,
   A7_TXT,
   A8_TXT,
-  C1_TXT
+  C1_TXT,
+  C2_TXT,
+  C3_TXT
 }

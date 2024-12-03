@@ -1,6 +1,6 @@
 const mockingoose = require('mockingoose');
 import { addTag, getQuestionsByOrder, filterQuestionsBySearch, fetchAndIncrementQuestionViewsById, saveQuestion, getTagIds, saveAnswer, getTagCountMap } from '../models/application';
-import { IAnswer, IQuestion, ITag } from '../models/types/types';
+import { IAnswer, IQuestion, ITag, IComment } from '../models/types/types';
 import Questions from '../models/questions';
 import Tags from '../models/tags';
 
@@ -51,6 +51,28 @@ const _ans4: IAnswer = {
   ans_date_time: new Date('2023-11-19T09:24:00')
 };
 
+const _c1: IComment = {
+  _id: '674e2a290600f8aefd1421ff',
+  text: 'c1',
+  commenter: 'desporous',
+  comment_date_time: new Date('2023-11-18T09:24:00')
+};
+
+const _c2: IComment = {
+  _id: '674e2a290600f8aefd142201',
+  text: 'c2',
+  commenter: 'ans_by1',
+  comment_date_time: new Date('2023-11-21T09:24:00')
+};
+
+const _c3: IComment = {
+  _id: '674e2a290600f8aefd142203',
+  text: 'c3',
+  commenter: 'desporoux',
+  comment_date_time: new Date('2023-11-18T09:25:00')
+};
+
+
 const _questions: IQuestion[] = [
   {
     _id: '65e9b58910afe6e94fc6e6dc',
@@ -58,6 +80,7 @@ const _questions: IQuestion[] = [
     text: 'I would like to know the best way to go about storing an array on an android phone so that even when the app/activity ended the data remains',
     tags: [_tag3, _tag2],
     answers: [_ans1, _ans2],
+    comments: [],
     ask_date_time: new Date('2023-11-16T09:24:00'),
     views: 48
   },
@@ -67,6 +90,7 @@ const _questions: IQuestion[] = [
     text: 'I am currently working on a website where, roughly 40 million documents and images should be served to its users. I need suggestions on which method is the most suitable for storing content with subject to these requirements.',
     tags: [_tag1, _tag2],
     answers: [_ans1, _ans2, _ans3],
+    comments: [],
     ask_date_time: new Date('2023-11-17T09:24:00'),
     views: 34
   },
@@ -76,6 +100,7 @@ const _questions: IQuestion[] = [
     text: 'Does something like that exist?',
     tags: [],
     answers: [],
+    comments: [],
     ask_date_time: new Date('2023-11-19T09:24:00'),
     views: 12
   },
@@ -85,6 +110,7 @@ const _questions: IQuestion[] = [
     text: 'Does something like that exist?',
     tags: [],
     answers: [],
+    comments: [],
     ask_date_time: new Date('2023-11-20T09:24:00'),
     views: 233
   },
@@ -283,6 +309,7 @@ describe('application module', () => {
       text: 'I need help understanding how to use async/await in JavaScript.',
       tags: [],
       answers: [],
+      comments: [],
       ask_date_time: new Date('2023-11-20T09:24:00'),
       asked_by: 'test',
       views: 0
