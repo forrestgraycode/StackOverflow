@@ -15,6 +15,7 @@ import mongoose from 'mongoose'
  * @property {Date} ask_date_time - The date and time when the question was submitted. This field is required.
  * @property {number} [views=0] - The number of times the question has been viewed. Defaults to 0.
  * @property {ObjectId[]} answers - Array of ObjectId references to the answers associated with this question.
+ * @property {ObjectID[]} comments - Array of ObjectId references to the comments associated with the question
  * @property {ObjectId[]} tags - Array of ObjectId references to the tags associated with this question.
  */const QuestionSchema = new mongoose.Schema({
   title: {
@@ -39,6 +40,10 @@ import mongoose from 'mongoose'
   answers:[{
     type: mongoose.Schema.Types.ObjectId,
     ref: 'Answer',
+  }],
+  comments:[{
+    type: mongoose.Schema.Types.ObjectId,
+    ref: 'Comment',
   }],
   tags:[{
     type: mongoose.Schema.Types.ObjectId,

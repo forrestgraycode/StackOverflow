@@ -39,7 +39,8 @@ export interface IQuestion {
     title: string
     text: string
     tags: ITag[]
-    answers: IAnswer[]
+    answers: IAnswer[],
+    comments: IComment[],
     asked_by?: string
     ask_date_time: Date
     views: number
@@ -121,6 +122,7 @@ export interface AddQuestionRequest extends Request {
  * @property {string} text - Text of the question
  * @property {ITag[]} tags - Tags of the question
  * @property {IAnswer[]} answers - Answers of the question
+ * @property {IComment[]} comments - Comments of the question
  * @property {string} asked_by - Asked by
  * @property {string} ask_date_time - Date and time of the question
  * @property {number} views - Views of the question
@@ -131,6 +133,7 @@ export interface QuestionAPIResponse extends Response {
     text: string;
     tags: ITag[];
     answers: IAnswer[];
+    comments: IComment[];
     asked_by: string;
     ask_date_time: string;
     views: number;

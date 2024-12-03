@@ -1,9 +1,11 @@
 import Answers from "../models/answers";
-import { IAnswer, IQuestion, ITag, IUser } from "../models/types/types";
+import { IAnswer, IQuestion, ITag, IUser, IComment } from "../models/types/types";
 import Questions from "./questions";
 import Tags from "../models/tags";
 import Tag from "../models/tags";
 import User from "./users";
+// import Comments from "../models/comments";
+const comments = require("../models/comments");
 
 /**
  * @file application.ts
@@ -51,8 +53,14 @@ const getQuestionsByOrder = async (order: SortOrder) => {
         path: "answers",
         select: "ans_date_time", // Only include ans_date_time for answers
       })
+      // .populate("comments")
+      .populate({
+        path: "comments",
+        select: "comment_date_time text commenter", // Only include required fields
+      })
       .lean(); // Use lean() for better performance if needed
 
+    console.log("debugging the questions", questions);
     if (order === "newest") {
       return questions.sort(
         (a, b) => b.ask_date_time.getTime() - a.ask_date_time.getTime()
@@ -92,7 +100,8 @@ const getQuestionsByOrder = async (order: SortOrder) => {
         .sort((a, b) => b.ask_date_time.getTime() - a.ask_date_time.getTime());
     }
     return [];
-  } catch {
+  } catch (e) {
+    console.log("catch error", e);
     return [];
   }
 };
@@ -175,6 +184,7 @@ const fetchAndIncrementQuestionViewsById = async (
       { $inc: { views: 1 } }
     )
       .populate("answers")
+      .populate("comments")
       .populate("tags");
     r = question;
     return r;
@@ -242,6 +252,26 @@ const saveAnswer = async (a: IAnswer): Promise<ErrorWrapped<IAnswer>> => {
     return { error: "Error occured when saving answer" };
   }
 };
+
+// /**
+//  * saves a comment to the database
+//  * @param a comment object to save
+//  * @returns the comment object saved to the database
+//  * or an object with an error message if the save failed
+//  * @throws an error if the comment is invalid
+//  */
+// const saveComment = async (c: IComment): Promise<ErrorWrapped<IComment>> => {
+//   try {
+//     if (!c || !c.commenter || !c.comment_date_time || !c.text) {
+//       return { error: "One of the parameters is empty" };
+//     }
+//     const savedComment = await Comments.create(c);
+//     return savedComment;
+//   } catch {
+//     return { error: "Error occured when saving comment" };
+//   }
+// };
+
 
 /**
  * retrieves tag ids from the database
