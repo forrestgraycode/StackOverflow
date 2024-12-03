@@ -20,9 +20,11 @@ export default class LoginPageClass extends PageClass {
       handleQuestions: props.handleQuestions,
       handleTags: props.handleTags,
       handleAnswer: props.handleAnswer,
+      handleComment: props.handleComment,
       clickTag: props.clickTag,
       handleNewQuestion: props.handleNewQuestion,
       handleNewAnswer: props.handleNewAnswer,
+      handleNewComment: props.handleNewComment,
     });
     this.setPageInstance = props.setPageInstance;
   }
@@ -39,9 +41,11 @@ export default class LoginPageClass extends PageClass {
         handleQuestions: this.handleQuestions,
         handleTags: this.handleTags,
         handleAnswer: this.handleAnswer,
+        handleComment: this.handleComment,
         clickTag: this.clickTag,
         handleNewQuestion: this.handleNewQuestion,
         handleNewAnswer: this.handleNewAnswer,
+        handleNewComment: this.handleNewComment,
       })
     );
   };

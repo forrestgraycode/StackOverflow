@@ -32,9 +32,11 @@ export default class NewAnswerPageClass extends PageClass {
       handleQuestions: props.handleQuestions,
       handleTags: props.handleTags,
       handleAnswer: props.handleAnswer,
+      handleComment: props.handleComment,
       clickTag: props.clickTag,
       handleNewQuestion: props.handleNewQuestion,
       handleNewAnswer: props.handleNewAnswer,
+      handleNewComment: props.handleNewComment
     });
 
     this.qid = props.qid;

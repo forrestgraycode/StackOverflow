@@ -1,5 +1,6 @@
 import { getMetaData } from "../../../tool";
 import Answer from "./answer/answerView";
+import Comment from "./comment/commentView"
 import AnswerHeader from "./header/headerView";
 import "./answerPageView.css";
 import QuestionBody from "./questionBody/questionBodyView";
@@ -10,6 +11,7 @@ interface AnswerPageProps {
   qid: string;
   handleNewQuestion: VoidFunctionType;
   handleNewAnswer: VoidFunctionType;
+  handleNewComment: VoidFunctionType;
 }
 
 // Component for the Answers page
@@ -17,6 +19,7 @@ const AnswerPage = ({
   qid,
   handleNewQuestion,
   handleNewAnswer,
+  handleNewComment
 }: AnswerPageProps) => {
   const { question } = useAnswerPage(qid);
 
@@ -45,6 +48,14 @@ const AnswerPage = ({
           meta={getMetaData(new Date(a.ans_date_time))}
         />
       ))}
+      {question.comments.map((c, idx) => (
+        <Comment
+          key={idx}
+          text={c.text}
+          commenter={c.commenter}
+          meta={getMetaData(new Date(c.comment_date_time))}
+        />
+      ))}
       <button
         className="bluebtn ansButton"
         onClick={() => {
@@ -52,6 +63,15 @@ const AnswerPage = ({
         }}
       >
         Answer Question
+      </button>
+
+      <button
+        className="bluebtn ansButton"
+        onClick={() => {
+          handleNewComment();
+        }}
+      >
+        Comment on Question
       </button>
     </>
   );

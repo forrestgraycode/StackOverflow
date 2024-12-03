@@ -11,9 +11,11 @@ interface MainProps {
   handleQuestions: () => void;
   handleTags: () => void;
   handleAnswer: (qid: string) => void;
+  handleComment: (qid:string) => void;
   clickTag: (tname: string) => void;
   handleNewQuestion: () => void;
   handleNewAnswer: () => void;
+  handleNewComment: () => void;
   questionOrder: string;
   setQuestionOrder: (order: string) => void;
 }

@@ -8,10 +8,11 @@ import { VoidFunctionType } from "../../../types/functionTypes";
  * It includes the qid, handleNewQuestion, and handleNewAnswer properties
  */
 interface AnswerPageClassProps
-  extends Omit<PageClassProps, "handleNewQuestion" | "handleNewAnswer"> {
+  extends Omit<PageClassProps, "handleNewQuestion" | "handleNewAnswer" | "handleNewComment"> {
   qid: string;
   handleNewQuestion: VoidFunctionType;
   handleNewAnswer: VoidFunctionType;
+  handleNewComment: VoidFunctionType;
 }
 
 /**
@@ -33,9 +34,11 @@ export default class AnswerPageClass extends PageClass {
       handleQuestions: props.handleQuestions,
       handleTags: props.handleTags,
       handleAnswer: props.handleAnswer,
+      handleComment: props.handleComment,
       clickTag: props.clickTag,
       handleNewQuestion: props.handleNewQuestion,
       handleNewAnswer: props.handleNewAnswer,
+      handleNewComment: props.handleNewComment,
     });
 
     this.qid = props.qid;
@@ -49,6 +52,7 @@ export default class AnswerPageClass extends PageClass {
         qid={this.qid}
         handleNewQuestion={this.handleNewQuestion}
         handleNewAnswer={this.handleNewAnswer}
+        handleNewComment={this.handleNewComment}
       />
     );
   }

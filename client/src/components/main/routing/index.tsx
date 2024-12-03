@@ -19,9 +19,11 @@ export interface PageClassProps {
   handleQuestions: VoidFunctionType;
   handleTags: VoidFunctionType;
   handleAnswer: IdFunctionType;
+  handleComment: IdFunctionType;
   clickTag: ClickTagFunctionType;
   handleNewQuestion: VoidFunctionType;
   handleNewAnswer: VoidFunctionType;
+  handleNewComment: VoidFunctionType;
 }
 
 /**
@@ -37,9 +39,11 @@ class PageClass {
   handleQuestions: VoidFunctionType;
   handleTags: VoidFunctionType;
   handleAnswer: IdFunctionType;
+  handleComment: IdFunctionType;
   clickTag: ClickTagFunctionType;
   handleNewQuestion: VoidFunctionType;
   handleNewAnswer: VoidFunctionType;
+  handleNewComment: VoidFunctionType;
 
   constructor(props: PageClassProps) {
     this.search = props.search;
@@ -51,9 +55,11 @@ class PageClass {
     this.handleQuestions = props.handleQuestions;
     this.handleTags = props.handleTags;
     this.handleAnswer = props.handleAnswer;
+    this.handleComment = props.handleComment;
     this.clickTag = props.clickTag;
     this.handleNewQuestion = props.handleNewQuestion;
     this.handleNewAnswer = props.handleNewAnswer;
+    this.handleNewComment = props.handleNewComment;
   }
 
   getContent(): React.ReactNode {
