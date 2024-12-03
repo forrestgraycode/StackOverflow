@@ -4,11 +4,12 @@ import './loginPageView.css';
 
 interface LoginPageViewProps {
     handleSuccessfulLogin: () => void
+    handleSignupView: () => void
   }
 
 const LoginPageView: React.FC<LoginPageViewProps> = (props: LoginPageViewProps) => {
     const { username, handleSetUsername, password, handleSetPassword, usernameErr, passwordErr, handleLogin } = useLoginUser();
-    const  { handleSuccessfulLogin } = props;
+    const  { handleSuccessfulLogin, handleSignupView } = props;
   return (
     <div className="container mt-5">
       <div className="row justify-content-center">
@@ -67,7 +68,7 @@ const LoginPageView: React.FC<LoginPageViewProps> = (props: LoginPageViewProps) 
               <div className="mt-3 text-center">
                 <p>
                   Dont have an account?{" "}
-                  <a href="/signup" className="text-decoration-none">
+                  <a onClick={handleSignupView} className="text-decoration-none">
                     Sign up here
                   </a>
                 </p>
