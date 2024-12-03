@@ -1,0 +1,52 @@
+import React, { Dispatch, SetStateAction } from "react";
+import PageClass, { PageClassProps } from ".";
+import HomePageClass from "./home";
+import SignupPageView from "../../signupPage/signupPageView";
+
+interface SignupPageProps extends PageClassProps {
+  setPageInstance: Dispatch<SetStateAction<PageClass>>;
+}
+
+export default class SignupPageClass extends PageClass {
+  setPageInstance: Dispatch<SetStateAction<PageClass>>;
+  constructor(props: SignupPageProps) {
+    super({
+      search: props.search,
+      title: props.title,
+      setQuestionPage: props.setQuestionPage,
+      questionOrder: props.questionOrder,
+      setQuestionOrder: props.setQuestionOrder,
+      qid: props.qid,
+      handleQuestions: props.handleQuestions,
+      handleTags: props.handleTags,
+      handleAnswer: props.handleAnswer,
+      clickTag: props.clickTag,
+      handleNewQuestion: props.handleNewQuestion,
+      handleNewAnswer: props.handleNewAnswer,
+    });
+    this.setPageInstance = props.setPageInstance;
+  }
+
+  handleSuccessfulSignup = () => {
+    this.setPageInstance(
+      new HomePageClass({
+        search: this.search,
+        title: this.title,
+        setQuestionPage: this.setQuestionPage,
+        questionOrder: this.questionOrder,
+        setQuestionOrder: this.setQuestionOrder,
+        qid: this.qid,
+        handleQuestions: this.handleQuestions,
+        handleTags: this.handleTags,
+        handleAnswer: this.handleAnswer,
+        clickTag: this.clickTag,
+        handleNewQuestion: this.handleNewQuestion,
+        handleNewAnswer: this.handleNewAnswer,
+      })
+    );
+  };
+
+  getContent(): React.ReactNode {
+    return < SignupPageView handleSuccessfulSignup={this.handleSuccessfulSignup} />
+  }
+}

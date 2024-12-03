@@ -1,5 +1,11 @@
 import Answers from "../models/answers";
-import { IAnswer, IQuestion, ITag, IUser, IComment } from "../models/types/types";
+import {
+  IAnswer,
+  IQuestion,
+  ITag,
+  IUser,
+  IComment,
+} from "../models/types/types";
 import Questions from "./questions";
 import Tags from "../models/tags";
 import Tag from "../models/tags";
@@ -272,7 +278,6 @@ const saveComment = async (c: IComment): Promise<ErrorWrapped<IComment>> => {
   }
 };
 
-
 /**
  * retrieves tag ids from the database
  * @param tagNames a list of tag names
@@ -323,7 +328,6 @@ const addAnswerToQuestion = async (
     return { error: "Error occured when saving" };
   }
 };
-
 
 /**
  * save an comment in the database, add the comment to the question, and update the question in the database
@@ -400,7 +404,6 @@ const loginUser = async (
   password: string
 ): Promise<IUser | { message: string }> => {
   try {
-    // Find the user by username
     const user = await User.findOne({ username: username }).exec();
     if (!user) {
       throw new Error("User not found");
@@ -410,10 +413,43 @@ const loginUser = async (
       return user;
     }
 
-    // Return the user if the credentials are valid
-    return { message: "Error retrieving user with input credentials"};
+    return { message: "Error retrieving user with input credentials" };
   } catch (err: any) {
     throw new Error(`Error logging in: ${err.message}`);
+  }
+};
+
+const registerUser = async (
+  username: string,
+  password: string,
+  email: string
+): Promise<IUser | { message: string }> => {
+  try {
+    const existingUser = await User.findOne({
+      $or: [{ username: username }, { email: email }],
+    }).exec();
+    if (existingUser) {
+      throw new Error("Error with credentials already exists in the system");
+    }
+
+    const newUser: IUser = {
+      username,
+      email,
+      password,
+      questions: [],
+      liked_questions: [],
+      comments: [],
+    };
+    const userResponse: IUser = await User.create(newUser);
+    
+    if (userResponse) {
+      return userResponse;
+    }
+
+    return { message: "Error saving new user into the database" };
+  } catch (err: any) {
+    console.error(`Error registering new user: `, err.message);
+    return { message: `Error registering new user: ${err.message}` };
   }
 };
 
@@ -430,4 +466,5 @@ export {
   addCommentToQuestion,
   getTagCountMap,
   loginUser,
+  registerUser
 };

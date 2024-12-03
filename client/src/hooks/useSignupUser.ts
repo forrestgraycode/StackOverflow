@@ -1,0 +1,89 @@
+import { useState } from "react";
+import { useAuth } from "../tool/AuthContext";
+import { signUpUser } from "../services/userService";
+
+export const useSignupUser = () => {
+  const { user, handleLoginUser } = useAuth();
+  const [username, setUsername] = useState<string>("");
+  const [email, setEmail] = useState<string>("");
+  const [passwordOne, setPasswordOne] = useState<string>("");
+  const [passwordTwo, setPasswordTwo] = useState<string>("");
+  const [usernameErr, setUsernameErr] = useState<string>("");
+  const [emailErr, setEmailErr] = useState<string>("");
+  const [passwordOneErr, setPasswordOneErr] = useState<string>("");
+  const [passwordTwoErr, setPasswordTwoErr] = useState<string>("");
+
+  const handleSignup = async (setPage: () => void) => {
+    let isValid = true;
+
+    if (!username) {
+      setUsernameErr("Username cannot be empty");
+      isValid = false;
+    } else {
+      setUsernameErr("");
+    }
+
+    if (!email) {
+      setEmailErr("Email cannot be empty");
+      isValid = false;
+    } else {
+      setEmailErr("");
+    }
+
+    if (!passwordOne) {
+      setPasswordOneErr("Password cannot be empty");
+      isValid = false;
+    } else if (passwordOne !== passwordTwo) {
+      setPasswordOneErr("Passwords do not match");
+    } else {
+      setPasswordOneErr("");
+    }
+
+    if (!passwordTwo) {
+      setPasswordTwoErr("Password confirm cannot be empty");
+      isValid = false;
+    } else if (passwordOne && passwordOne !== passwordTwo) {
+      setPasswordTwoErr("Passwords do not match");
+      isValid = false;
+    } else {
+      setPasswordTwoErr("");
+    }
+
+    if (!isValid) {
+      return;
+    }
+
+    try {
+      const response = await signUpUser(username, email, passwordOne);
+
+      if (response.newUser?.message) {
+        setUsernameErr("User with credentials already exists. Try again.");
+        return;
+      }
+      handleLoginUser(response.newUser);
+      setPage();
+    } catch (err: any) {
+      console.error("Error creating new user: ", err.message);
+    }
+  };
+
+  return {
+    username,
+    setUsername,
+    email,
+    setEmail,
+    passwordOne,
+    setPasswordOne,
+    passwordTwo,
+    setPasswordTwo,
+    usernameErr,
+    setUsernameErr,
+    emailErr,
+    setEmailErr,
+    passwordOneErr,
+    setPasswordOneErr,
+    passwordTwoErr,
+    setPasswordTwoErr,
+    handleSignup,
+  };
+};
