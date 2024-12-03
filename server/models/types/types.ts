@@ -72,6 +72,18 @@ export interface AddAnswerRequest extends Request {
 }
 
 /**
+ * @typedef HTTP Request parameter for adding an comment
+ * @property {string} qid.required - Question ID
+ * @property {IComment} comment.required - Comment
+ */
+export interface AddCommentRequest extends Request {
+    body: {
+        qid: string;
+        comment: IComment;
+    };
+}
+
+/**
  * @typedef HTTP Response for adding an answer
  * @property {string} ans_by - Answered by
  * @property {string} ans_date_time - Date and time of the answer
@@ -81,6 +93,20 @@ export interface AddAnswerRequest extends Request {
 export interface AddAnswerResponse extends Response {
     ans_by: string;
     ans_date_time: string;
+    text: string;
+    _id: string;
+}
+
+/**
+ * @typedef HTTP Response for adding a comment
+ * @property {string} commenter - Answered by
+ * @property {string} comment_date_time - Date and time of the answer
+ * @property {string} text - Text of the answer
+ * @property {string} _id - Unique identifier of the answer
+ */
+export interface AddCommentResponse extends Response {
+    commenter: string;
+    comment_date_time: string;
     text: string;
     _id: string;
 }

@@ -4,8 +4,8 @@ import Questions from "./questions";
 import Tags from "../models/tags";
 import Tag from "../models/tags";
 import User from "./users";
-// import Comments from "../models/comments";
-const comments = require("../models/comments");
+import Comments from "../models/comments";
+// const comments = require("../models/comments");
 
 /**
  * @file application.ts
@@ -253,24 +253,24 @@ const saveAnswer = async (a: IAnswer): Promise<ErrorWrapped<IAnswer>> => {
   }
 };
 
-// /**
-//  * saves a comment to the database
-//  * @param a comment object to save
-//  * @returns the comment object saved to the database
-//  * or an object with an error message if the save failed
-//  * @throws an error if the comment is invalid
-//  */
-// const saveComment = async (c: IComment): Promise<ErrorWrapped<IComment>> => {
-//   try {
-//     if (!c || !c.commenter || !c.comment_date_time || !c.text) {
-//       return { error: "One of the parameters is empty" };
-//     }
-//     const savedComment = await Comments.create(c);
-//     return savedComment;
-//   } catch {
-//     return { error: "Error occured when saving comment" };
-//   }
-// };
+/**
+ * saves a comment to the database
+ * @param a comment object to save
+ * @returns the comment object saved to the database
+ * or an object with an error message if the save failed
+ * @throws an error if the comment is invalid
+ */
+const saveComment = async (c: IComment): Promise<ErrorWrapped<IComment>> => {
+  try {
+    if (!c || !c.commenter || !c.comment_date_time || !c.text) {
+      return { error: "One of the parameters is empty" };
+    }
+    const savedComment = await Comments.create(c);
+    return savedComment;
+  } catch {
+    return { error: "Error occured when saving comment" };
+  }
+};
 
 
 /**
@@ -316,6 +316,37 @@ const addAnswerToQuestion = async (
 
     //add answer to question's answer array
     question.answers.push(ans);
+
+    const updatedQuestion = await question.save();
+    return updatedQuestion;
+  } catch {
+    return { error: "Error occured when saving" };
+  }
+};
+
+
+/**
+ * save an comment in the database, add the comment to the question, and update the question in the database
+ * @param qid the question id
+ * @param ans the comment object to be added
+ * @returns the question object with the added comment or an object with an error message if the operation failed
+ */
+const addCommentToQuestion = async (
+  qid: string,
+  comment: IComment
+): Promise<ErrorWrapped<IQuestion>> => {
+  try {
+    if (!qid) {
+      return { error: "QID cannot be null" };
+    }
+
+    const question = await Questions.findById(qid).populate("comment");
+    if (!question) {
+      return { error: "Question was not found" };
+    }
+
+    //add answer to question's answer array
+    question.comments.push(comment);
 
     const updatedQuestion = await question.save();
     return updatedQuestion;
@@ -394,7 +425,9 @@ export {
   saveQuestion,
   getTagIds,
   saveAnswer,
+  saveComment,
   addAnswerToQuestion,
+  addCommentToQuestion,
   getTagCountMap,
   loginUser,
 };
