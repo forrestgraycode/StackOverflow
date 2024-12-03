@@ -120,54 +120,54 @@ const filterQuestionsBySearch = (
   qlist: IQuestion[] | undefined,
   search: string
 ): IQuestion[] => {
-    if (!qlist) {
-      return [];
-    }
-  
-    // Return all questions if search string is empty
-    if (search.trim() === "") {
-      return qlist;
-    }
-  
-    // Extract enclosing brackets [] from search string
-    const tagPattern = /\[(.+?)\]/g;
-    const tags: Set<string> = new Set();
-    let match;
-  
-    while ((match = tagPattern.exec(search)) !== null) {
-      tags.add(match[1]);
-    }
-  
-    // Remove tags from the search string for text-based filtering
-    const cleanedSearch = search.replace(tagPattern, "").trim();
-  
-    // Filter questions by tags
-    const tagSearchResults: Set<IQuestion> = new Set();
-    if (tags.size > 0) {
-      qlist.forEach((question) => {
-        if (question.tags.some((tag) => tags.has(tag.name))) {
-          tagSearchResults.add(question);
-        }
-      });
-    }
-  
-    // Filter questions based on the search string
-    const searchResults: Set<IQuestion> = new Set();
-    if (cleanedSearch !== "") {
-      qlist.forEach((question) => {
-        if (
-          question.title.includes(cleanedSearch) ||
-          question.text.includes(cleanedSearch)
-        ) {
-          searchResults.add(question);
-        }
-      });
-    }
-  
-    // Combine the two sets into one array without duplicates
-    const combinedResults = new Set([...tagSearchResults, ...searchResults]);
-  
-    return Array.from(combinedResults);
+  if (!qlist) {
+    return [];
+  }
+
+  // Return all questions if search string is empty
+  if (search.trim() === "") {
+    return qlist;
+  }
+
+  // Extract enclosing brackets [] from search string
+  const tagPattern = /\[(.+?)\]/g;
+  const tags: Set<string> = new Set();
+  let match;
+
+  while ((match = tagPattern.exec(search)) !== null) {
+    tags.add(match[1]);
+  }
+
+  // Remove tags from the search string for text-based filtering
+  const cleanedSearch = search.replace(tagPattern, "").trim();
+
+  // Filter questions by tags
+  const tagSearchResults: Set<IQuestion> = new Set();
+  if (tags.size > 0) {
+    qlist.forEach((question) => {
+      if (question.tags.some((tag) => tags.has(tag.name))) {
+        tagSearchResults.add(question);
+      }
+    });
+  }
+
+  // Filter questions based on the search string
+  const searchResults: Set<IQuestion> = new Set();
+  if (cleanedSearch !== "") {
+    qlist.forEach((question) => {
+      if (
+        question.title.includes(cleanedSearch) ||
+        question.text.includes(cleanedSearch)
+      ) {
+        searchResults.add(question);
+      }
+    });
+  }
+
+  // Combine the two sets into one array without duplicates
+  const combinedResults = new Set([...tagSearchResults, ...searchResults]);
+
+  return Array.from(combinedResults);
 };
 
 /**
