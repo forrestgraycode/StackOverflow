@@ -23,6 +23,8 @@ export default class SignupPageClass extends PageClass {
       clickTag: props.clickTag,
       handleNewQuestion: props.handleNewQuestion,
       handleNewAnswer: props.handleNewAnswer,
+      handleNewComment: props.handleNewComment,
+      handleComment: props.handleComment
     });
     this.setPageInstance = props.setPageInstance;
   }
@@ -39,9 +41,11 @@ export default class SignupPageClass extends PageClass {
         handleQuestions: this.handleQuestions,
         handleTags: this.handleTags,
         handleAnswer: this.handleAnswer,
+        handleComment: this.handleComment,
         clickTag: this.clickTag,
         handleNewQuestion: this.handleNewQuestion,
         handleNewAnswer: this.handleNewAnswer,
+        handleNewComment: this.handleNewComment,
       })
     );
   };

@@ -63,9 +63,11 @@ export default class LoginPageClass extends PageClass {
             handleQuestions: this.handleQuestions,
             handleTags: this.handleTags,
             handleAnswer: this.handleAnswer,
+            handleComment: this.handleComment,
             clickTag: this.clickTag,
             handleNewQuestion: this.handleNewQuestion,
             handleNewAnswer: this.handleNewAnswer,
+            handleNewComment: this.handleNewComment,
             setPageInstance: this.setPageInstance
           })
     )
