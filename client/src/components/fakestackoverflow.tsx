@@ -6,6 +6,7 @@ import TagPageClass from "./main/routing/tag";
 import AnswerPageClass from "./main/routing/answer";
 import NewQuestionPageClass from "./main/routing/newQuestion";
 import NewAnswerPageClass from "./main/routing/newAnswer";
+import NewCommentPageClass from "./main/routing/newComment";
 import LoginPageClass from "./main/routing/login";
 
 /**
@@ -46,9 +47,11 @@ const FakeStackOverflow = () => {
         handleQuestions,
         handleTags,
         handleAnswer,
+        handleComment,
         clickTag,
         handleNewQuestion,
         handleNewAnswer,
+        handleNewComment,
       })
     );
   };
@@ -70,9 +73,11 @@ const FakeStackOverflow = () => {
         handleQuestions,
         handleTags,
         handleAnswer,
+        handleComment,
         clickTag,
         handleNewQuestion,
         handleNewAnswer,
+        handleNewComment,
       })
     );
   };
@@ -93,9 +98,11 @@ const FakeStackOverflow = () => {
         handleQuestions,
         handleTags,
         handleAnswer,
+        handleComment,
         clickTag,
         handleNewQuestion,
         handleNewAnswer,
+        handleNewComment,
       })
     );
   };
@@ -118,9 +125,38 @@ const FakeStackOverflow = () => {
         handleQuestions,
         handleTags,
         handleAnswer,
+        handleComment,
         clickTag,
         handleNewQuestion,
         handleNewAnswer,
+        handleNewComment,
+      })
+    );
+  };
+
+  /**
+   * Handler function to set the page instance to the CommentPageClass
+   * that renders the comments of a question
+   * @param qid
+   */
+  const handleComment = (qid: string) => {
+    setQid(qid);
+    setPageInstance(
+      new AnswerPageClass({
+        search,
+        title,
+        setQuestionPage,
+        questionOrder,
+        setQuestionOrder,
+        qid,
+        handleQuestions,
+        handleTags,
+        handleAnswer,
+        handleComment,
+        clickTag,
+        handleNewQuestion,
+        handleNewAnswer,
+        handleNewComment,
       })
     );
   };
@@ -143,9 +179,11 @@ const FakeStackOverflow = () => {
         handleQuestions,
         handleTags,
         handleAnswer,
+        handleComment,
         clickTag,
         handleNewQuestion,
         handleNewAnswer,
+        handleNewComment,
       })
     );
   };
@@ -166,9 +204,11 @@ const FakeStackOverflow = () => {
         handleQuestions,
         handleTags,
         handleAnswer,
+        handleComment,
         clickTag,
         handleNewQuestion,
         handleNewAnswer,
+        handleNewComment,
       })
     );
   };
@@ -191,9 +231,38 @@ const FakeStackOverflow = () => {
         handleQuestions,
         handleTags,
         handleAnswer,
+        handleComment,
         clickTag,
         handleNewQuestion,
         handleNewAnswer,
+        handleNewComment,
+      })
+    );
+  };
+
+  /**
+   * Handler function to set the page instance to the NewCommentPageClass
+   * that renders the form to add a new comment
+   */
+  const handleNewComment = () => {
+    console.log("handleNewComment");
+    console.log(qid);
+    setPageInstance(
+      new NewCommentPageClass({
+        search,
+        title,
+        setQuestionPage,
+        questionOrder,
+        setQuestionOrder,
+        qid,
+        handleQuestions,
+        handleTags,
+        handleAnswer,
+        handleComment,
+        clickTag,
+        handleNewQuestion,
+        handleNewAnswer,
+        handleNewComment,
       })
     );
   };
@@ -211,9 +280,11 @@ const FakeStackOverflow = () => {
         handleQuestions,
         handleTags,
         handleAnswer,
+        handleComment,
         clickTag,
         handleNewQuestion,
         handleNewAnswer,
+        handleNewComment,
         setPageInstance
       })
     );
@@ -232,9 +303,11 @@ const FakeStackOverflow = () => {
         handleQuestions,
         handleTags,
         handleAnswer,
+        handleComment,
         clickTag,
         handleNewQuestion,
         handleNewAnswer,
+        handleNewComment,
       })
   );
 
@@ -253,9 +326,11 @@ const FakeStackOverflow = () => {
           handleQuestions,
           handleTags,
           handleAnswer,
+          handleComment,
           clickTag,
           handleNewQuestion,
           handleNewAnswer,
+          handleNewComment,
         })
       );
     }
@@ -276,9 +351,11 @@ const FakeStackOverflow = () => {
         handleQuestions={handleQuestions}
         handleTags={handleTags}
         handleAnswer={handleAnswer}
+        handleComment={handleComment}
         clickTag={clickTag}
         handleNewQuestion={handleNewQuestion}
         handleNewAnswer={handleNewAnswer}
+        handleNewComment={handleNewComment}
         questionOrder={questionOrder}
         setQuestionOrder={setQuestionOrder}
       />

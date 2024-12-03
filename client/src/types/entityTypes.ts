@@ -5,9 +5,23 @@ interface AnswerType {
   ans_by: string;
   ans_date_time: Date;
 }
+
 interface AnswerResponseType {
   ans_by: string;
   ans_date_time: string;
+  text: string;
+  _id: string;
+}
+
+interface CommentType {
+  text: string;
+  commenter: string;
+  comment_date_time: Date;
+}
+
+interface CommentResponseType {
+  commenter: string;
+  comment_date_time: string;
   text: string;
   _id: string;
 }
@@ -23,6 +37,7 @@ interface QuestionType {
 interface QuestionResponseType {
   _id: string;
   answers: AnswerType[];
+  comments: CommentType[];
   views: number;
   title: string;
   tags: { name: string }[];
@@ -36,6 +51,11 @@ interface Question {
     text: string;
     ans_by: string;
     ans_date_time: string;
+  }[];
+  comments: {
+    text: string;
+    commenter: string;
+    comment_date_time: string;
   }[];
   title: string;
   views: number;
@@ -67,6 +87,7 @@ interface IQuestion {
   text: string
   tags: Tag[]
   answers: Answer[]
+  comments: Comment[]
   asked_by?: string
   ask_date_time: Date
   views: number
@@ -93,9 +114,11 @@ interface User {
 export type {
   AnswerType,
   QuestionType,
+  CommentType,
   Question,
   Tag,
   AnswerResponseType,
+  CommentResponseType,
   QuestionResponseType,
   TagResponseType,
   User
