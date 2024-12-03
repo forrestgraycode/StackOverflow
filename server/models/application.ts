@@ -105,8 +105,9 @@ const getQuestionsByOrder = async (order: SortOrder) => {
         .sort((a, b) => b.ask_date_time.getTime() - a.ask_date_time.getTime());
     }
     return [];
-  } catch {
-    return { error: "Error occured when retrieving questions" };
+  } catch (err: any) {
+    console.error("Error retrieving questions by order: ", err.message);
+    return [];
   }
 };
 
@@ -439,7 +440,7 @@ const registerUser = async (
       comments: [],
     };
     const userResponse: IUser = await User.create(newUser);
-    
+
     if (userResponse) {
       return userResponse;
     }
