@@ -44,6 +44,7 @@ export interface IQuestion {
     asked_by?: string
     ask_date_time: Date
     views: number
+    votes: number
 }
 
 /**
@@ -134,6 +135,19 @@ export interface GetQuestionByIdRequest extends Request {
 }
 
 /**
+ * @typedef HTTP Request parameter for updating question's vote count by question id
+ * @property {string} qid - Question ID
+ */
+export interface UpdateQuestionVoteRequest extends Request {
+    params: {
+        qid: string;
+    };
+    body: {
+        votes: number;
+    };
+}
+
+/**
  * @typedef HTTP Request for adding a new question
  * @property {IQuestion} body.required - Question
  */
@@ -152,6 +166,7 @@ export interface AddQuestionRequest extends Request {
  * @property {string} asked_by - Asked by
  * @property {string} ask_date_time - Date and time of the question
  * @property {number} views - Views of the question
+ * @property {number} votes - Votes on a question
  */
 export interface QuestionAPIResponse extends Response {
     _id: string;
@@ -163,7 +178,9 @@ export interface QuestionAPIResponse extends Response {
     asked_by: string;
     ask_date_time: string;
     views: number;
+    votes: number;
 }
+
 
 /**
  * @typedef IComment - Interface for a Comment

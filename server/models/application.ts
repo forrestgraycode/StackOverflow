@@ -105,9 +105,8 @@ const getQuestionsByOrder = async (order: SortOrder) => {
         .sort((a, b) => b.ask_date_time.getTime() - a.ask_date_time.getTime());
     }
     return [];
-  } catch (err: any) {
-    console.error("Error retrieving questions by order: ", err.message);
-    return [];
+  } catch {
+    return {error: "Error retrieving questions by order"};
   }
 };
 
@@ -188,6 +187,36 @@ const fetchAndIncrementQuestionViewsById = async (
       { _id: qid },
       { $inc: { views: 1 } }
     )
+      .populate("answers")
+      .populate("comments")
+      .populate("tags");
+    r = question;
+    return r;
+  } catch {
+    return { error: "Failed incrementing and fetching" };
+  }
+};
+
+
+/**
+ * Function that fetches a question by id and changes the votes
+ * @param qid
+ * @returns a question object with the changed votes
+ */
+const fetchAndChangeVote = async (
+  qid: string,
+  votes: number
+): Promise<ErrorWrapped<IQuestion | null>> => {
+  let r: IQuestion | null = null;
+  if (!qid || qid === "") {
+    return { error: "Error when fetching and updating a question" };
+  }
+  try {
+    const question = await Questions.findOneAndUpdate(
+      { _id: qid },
+      { $set: { votes } }, // Only update the votes field
+      { new: true } //TODO: might not need this
+      )
       .populate("answers")
       .populate("comments")
       .populate("tags");
@@ -465,5 +494,6 @@ export {
   addCommentToQuestion,
   getTagCountMap,
   loginUser,
-  registerUser
+  registerUser,
+  fetchAndChangeVote
 };

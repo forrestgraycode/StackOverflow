@@ -14,6 +14,7 @@ import mongoose from 'mongoose'
  * @property {string} [asked_by] - The username or identifier of the person who asked the question. This field is optional.
  * @property {Date} ask_date_time - The date and time when the question was submitted. This field is required.
  * @property {number} [views=0] - The number of times the question has been viewed. Defaults to 0.
+ * @property {number} [votes=0] - The number of votes on a question. Defaults to 0.
  * @property {ObjectId[]} answers - Array of ObjectId references to the answers associated with this question.
  * @property {ObjectID[]} comments - Array of ObjectId references to the comments associated with the question
  * @property {ObjectId[]} tags - Array of ObjectId references to the tags associated with this question.
@@ -34,6 +35,10 @@ import mongoose from 'mongoose'
     required: true,
   },
   views: {
+    type: Number,
+    default: 0,
+  },
+  votes: {
     type: Number,
     default: 0,
   },
