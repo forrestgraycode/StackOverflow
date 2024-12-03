@@ -130,7 +130,6 @@ router.get('/getQuestionById/:qid', async(req: express.Request, res: express.Res
  */
 const getQuestionsByFilter = async (req: GetQuestionsByFilterRequest, res: QuestionAPIResponse) => {
   const {order, search} = req.query as {order: SortOrder, search: string};
-  console.log("these are the comments" , res.comments);
   try {
     const qlist = await getQuestionsByOrder(order);
     const questionsSearched = filterQuestionsBySearch(qlist, search);
