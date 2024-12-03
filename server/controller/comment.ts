@@ -41,7 +41,7 @@ const handleSaveComment = async (comment: IComment) => {
 };
 
 
-// Function to handle adding answer to question
+// Function to handle adding comment to question
 const handleAddCommentToQuestion = async (qid: string, comment: IComment) => {
     const questionUpdated = await addCommentToQuestion(qid, comment);
     if ('error' in questionUpdated) {
@@ -66,7 +66,6 @@ const addComment = async (req: AddCommentRequest, res:AddCommentResponse) => {
 
     // Destructure the required data
     const { qid, comment } = req.body;
-
     // Save the answer and handle potential database errors
     const savedComment = await handleSaveComment(comment);
 

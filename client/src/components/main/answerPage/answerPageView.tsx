@@ -62,7 +62,7 @@ const AnswerPage = ({
           handleNewAnswer();
         }}
       >
-        Answer Question
+        Add Answer
       </button>
 
       <button
@@ -71,7 +71,7 @@ const AnswerPage = ({
           handleNewComment();
         }}
       >
-        Comment on Question
+        Add Comment
       </button>
     </>
   );

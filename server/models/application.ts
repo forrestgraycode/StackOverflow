@@ -32,7 +32,7 @@ const addTag = async (tname: string) => {
 
     return savedTag._id.toString();
   } catch {
-    return null;
+    return {error: "Error when adding tag"};
   }
 };
 
@@ -60,7 +60,6 @@ const getQuestionsByOrder = async (order: SortOrder) => {
       })
       .lean(); // Use lean() for better performance if needed
 
-    console.log("debugging the questions", questions);
     if (order === "newest") {
       return questions.sort(
         (a, b) => b.ask_date_time.getTime() - a.ask_date_time.getTime()
@@ -100,9 +99,8 @@ const getQuestionsByOrder = async (order: SortOrder) => {
         .sort((a, b) => b.ask_date_time.getTime() - a.ask_date_time.getTime());
     }
     return [];
-  } catch (e) {
-    console.log("catch error", e);
-    return [];
+  } catch {
+    return { error: "Error occured when retrieving questions" };
   }
 };
 
@@ -290,7 +288,7 @@ const getTagIds = async (tagNames: string[]) => {
     }
     return result;
   } catch {
-    return [];
+    return {error: "Error when getting tag IDs"};
   }
 };
 
@@ -339,13 +337,13 @@ const addCommentToQuestion = async (
     if (!qid) {
       return { error: "QID cannot be null" };
     }
-
-    const question = await Questions.findById(qid).populate("comment");
+    
+    const question = await Questions.findById(qid).populate("comments");
     if (!question) {
       return { error: "Question was not found" };
     }
 
-    //add answer to question's answer array
+    //add answer to question's comments array
     question.comments.push(comment);
 
     const updatedQuestion = await question.save();
