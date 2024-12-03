@@ -35,7 +35,9 @@ const AnswerPage = ({
         handleNewQuestion={handleNewQuestion}
       />
       <QuestionBody
+        qid={question._id}
         views={question.views}
+        votes={question.votes}
         text={question.text}
         askby={question.asked_by}
         meta={getMetaData(new Date(question.ask_date_time))}

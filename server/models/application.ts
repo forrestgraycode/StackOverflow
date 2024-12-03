@@ -105,9 +105,8 @@ const getQuestionsByOrder = async (order: SortOrder) => {
         .sort((a, b) => b.ask_date_time.getTime() - a.ask_date_time.getTime());
     }
     return [];
-  } catch (err: any) {
-    console.error("Error retrieving questions by order: ", err.message);
-    return [];
+  } catch {
+    return {error: "Error retrieving questions by order"};
   }
 };
 
@@ -121,54 +120,54 @@ const filterQuestionsBySearch = (
   qlist: IQuestion[] | undefined,
   search: string
 ): IQuestion[] => {
-  if (!qlist) {
-    return [];
-  }
-
-  // Return all questions if search string is empty
-  if (search.trim() === "") {
-    return qlist;
-  }
-
-  // Extract enclosing brackets [] from search string
-  const tagPattern = /\[(.+?)\]/g;
-  const tags: Set<string> = new Set();
-  let match;
-
-  while ((match = tagPattern.exec(search)) !== null) {
-    tags.add(match[1]);
-  }
-
-  // Remove tags from the search string for text-based filtering
-  const cleanedSearch = search.replace(tagPattern, "").trim();
-
-  // Filter questions by tags
-  const tagSearchResults: Set<IQuestion> = new Set();
-  if (tags.size > 0) {
-    qlist.forEach((question) => {
-      if (question.tags.some((tag) => tags.has(tag.name))) {
-        tagSearchResults.add(question);
-      }
-    });
-  }
-
-  // Filter questions based on the search string
-  const searchResults: Set<IQuestion> = new Set();
-  if (cleanedSearch !== "") {
-    qlist.forEach((question) => {
-      if (
-        question.title.includes(cleanedSearch) ||
-        question.text.includes(cleanedSearch)
-      ) {
-        searchResults.add(question);
-      }
-    });
-  }
-
-  // Combine the two sets into one array without duplicates
-  const combinedResults = new Set([...tagSearchResults, ...searchResults]);
-
-  return Array.from(combinedResults);
+    if (!qlist) {
+      return [];
+    }
+  
+    // Return all questions if search string is empty
+    if (search.trim() === "") {
+      return qlist;
+    }
+  
+    // Extract enclosing brackets [] from search string
+    const tagPattern = /\[(.+?)\]/g;
+    const tags: Set<string> = new Set();
+    let match;
+  
+    while ((match = tagPattern.exec(search)) !== null) {
+      tags.add(match[1]);
+    }
+  
+    // Remove tags from the search string for text-based filtering
+    const cleanedSearch = search.replace(tagPattern, "").trim();
+  
+    // Filter questions by tags
+    const tagSearchResults: Set<IQuestion> = new Set();
+    if (tags.size > 0) {
+      qlist.forEach((question) => {
+        if (question.tags.some((tag) => tags.has(tag.name))) {
+          tagSearchResults.add(question);
+        }
+      });
+    }
+  
+    // Filter questions based on the search string
+    const searchResults: Set<IQuestion> = new Set();
+    if (cleanedSearch !== "") {
+      qlist.forEach((question) => {
+        if (
+          question.title.includes(cleanedSearch) ||
+          question.text.includes(cleanedSearch)
+        ) {
+          searchResults.add(question);
+        }
+      });
+    }
+  
+    // Combine the two sets into one array without duplicates
+    const combinedResults = new Set([...tagSearchResults, ...searchResults]);
+  
+    return Array.from(combinedResults);
 };
 
 /**
@@ -188,6 +187,36 @@ const fetchAndIncrementQuestionViewsById = async (
       { _id: qid },
       { $inc: { views: 1 } }
     )
+      .populate("answers")
+      .populate("comments")
+      .populate("tags");
+    r = question;
+    return r;
+  } catch {
+    return { error: "Failed incrementing and fetching" };
+  }
+};
+
+
+/**
+ * Function that fetches a question by id and changes the votes
+ * @param qid
+ * @returns a question object with the changed votes
+ */
+const fetchAndChangeVote = async (
+  qid: string,
+  votes: number
+): Promise<ErrorWrapped<IQuestion | null>> => {
+  let r: IQuestion | null = null;
+  if (!qid || qid === "") {
+    return { error: "Error when fetching and updating a question" };
+  }
+  try {
+    const question = await Questions.findOneAndUpdate(
+      { _id: qid },
+      { $set: { votes } }, // Only update the votes field
+      { new: true } //TODO: might not need this
+      )
       .populate("answers")
       .populate("comments")
       .populate("tags");
@@ -465,5 +494,6 @@ export {
   addCommentToQuestion,
   getTagCountMap,
   loginUser,
-  registerUser
+  registerUser,
+  fetchAndChangeVote
 };

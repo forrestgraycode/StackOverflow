@@ -14,6 +14,7 @@ interface QuestionProps {
     _id: string;
     answers: AnswerType[];
     views: number;
+    votes: number;
     title: string;
     tags: Tag[];
     asked_by: string;
@@ -40,6 +41,7 @@ const Question = ({ q, clickTag, handleAnswer }: QuestionProps) => {
       <div className="postStats">
         <div>{q.answers.length || 0} answers</div>
         <div>{q.views} views</div>
+        <div>{q.votes} votes</div>
       </div>
       <div className="question_mid">
         <div className="postTitle">{q.title}</div>

@@ -49,8 +49,8 @@ function answerCreate(text: string, ans_by: string, ans_date_time: Date): Promis
   return answer.save();
 }
 
-function questionCreate(title: string, text: string, tags: ITag[], answers: IAnswer[], comments: IComment[], asked_by: string, ask_date_time: Date, views: number): Promise<IQuestion> {
-  const qstnDetail: IQuestion = { title, text, tags, answers, comments, asked_by, ask_date_time, views };
+function questionCreate(title: string, text: string, tags: ITag[], answers: IAnswer[], comments: IComment[], asked_by: string, ask_date_time: Date, views: number, votes: number): Promise<IQuestion> {
+  const qstnDetail: IQuestion = { title, text, tags, answers, comments, asked_by, ask_date_time, views, votes};
   if (ask_date_time) qstnDetail.ask_date_time = ask_date_time;
   if (views) qstnDetail.views = views;
 
@@ -91,10 +91,10 @@ const populate = async () => {
     const c2 = await commentCreate(C2_TXT, 'desporous', new Date('2023-11-20T03:24:42'));
     const c3 = await commentCreate(C3_TXT, 'desporous', new Date('2023-11-20T03:24:42'));
 
-    await questionCreate(Q1_DESC, Q1_TXT, [t1, t2], [a1, a2], [], 'Joji John', new Date('2022-01-20T03:00:00'), 10);
-    await questionCreate(Q2_DESC, Q2_TXT, [t3, t4, t2], [a3, a4, a5],[],  'saltyPeter', new Date('2023-01-10T11:24:30'), 121);
-    await questionCreate(Q3_DESC, Q3_TXT, [t5, t6], [a6, a7], [], 'monkeyABC', new Date('2023-02-18T01:02:15'), 200);
-    await questionCreate(Q4_DESC, Q4_TXT, [t3, t4, t5], [a8], [c1, c2, c3], 'elephantCDE', new Date('2023-03-10T14:28:01'), 103);
+    await questionCreate(Q1_DESC, Q1_TXT, [t1, t2], [a1, a2], [], 'Joji John', new Date('2022-01-20T03:00:00'), 10, 0);
+    await questionCreate(Q2_DESC, Q2_TXT, [t3, t4, t2], [a3, a4, a5],[],  'saltyPeter', new Date('2023-01-10T11:24:30'), 121, 3);
+    await questionCreate(Q3_DESC, Q3_TXT, [t5, t6], [a6, a7], [], 'monkeyABC', new Date('2023-02-18T01:02:15'), 200, -1);
+    await questionCreate(Q4_DESC, Q4_TXT, [t3, t4, t5], [a8], [c1, c2, c3], 'elephantCDE', new Date('2023-03-10T14:28:01'), 103, 0);
 
     await userCreate("User1", "User1@gmail.com", "123456", [], [], []);
     await userCreate("User2", "User2@gmail.com", "123456", [], [], []);

@@ -39,6 +39,7 @@ interface QuestionResponseType {
   answers: AnswerType[];
   comments: CommentType[];
   views: number;
+  votes: number;
   title: string;
   tags: { name: string }[];
   asked_by: string;
@@ -59,6 +60,7 @@ interface Question {
   }[];
   title: string;
   views: number;
+  votes: number; 
   text: string;
   asked_by: string;
   ask_date_time: string;
@@ -91,6 +93,7 @@ interface IQuestion {
   asked_by?: string
   ask_date_time: Date
   views: number
+  votes: number
 }
 
 interface Comment {
