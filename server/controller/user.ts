@@ -25,10 +25,33 @@ router.post("/login", async (req, res) => {
   try {
     const user = await loginUser(username, password);
 
-    return res.status(200).json({ user });
+    if ("_id" in user && "username" in user) {
+      req.session.user = { _id: user._id, username: user.username };
+      return res.status(200).json({ user: req.session.user });
+    }
+    return res.status(404).json({ message: "User not found" });
   } catch (err: any) {
-    return res.status(404).json({ message: err.message });
+    return res.status(500).json({ message: err.message });
   }
+});
+
+router.post("/logout", async (req, res) => {
+  if (!req.session) {
+    return res.status(400).json({ message: "No user session found" });
+  }
+
+  req.session.destroy((err) => {
+    if (err) {
+      console.error("Error removing user session: ", err);
+      return res
+        .status(500)
+        .json({ message: "Failed to logout. Please try again. " });
+    }
+
+    res.clearCookie("connect.sid");
+
+    return res.status(200).json({ message: "Logout successful" });
+  });
 });
 
 /**
@@ -38,18 +61,28 @@ router.post("/login", async (req, res) => {
  * @returns the newly created user, or an error if creation fails
  */
 router.post("/signup", async (req, res) => {
-    const { username, email, password } = req.body;
+  const { username, email, password } = req.body;
 
-    if (!username || !password || !email) {
-        return res.status(404).json({ message: "Username, email and password are required"});
-    }
+  if (!username || !password || !email) {
+    return res
+      .status(404)
+      .json({ message: "Username, email and password are required" });
+  }
 
-    try {
-        const newUser = await registerUser(username, password, email);
-        return res.status(200).json({ newUser });
-    } catch (err: any) {
-        return res.status(404).json({ message: err.message });
-    }
+  try {
+    const newUser = await registerUser(username, password, email);
+    return res.status(200).json({ newUser });
+  } catch (err: any) {
+    return res.status(404).json({ message: err.message });
+  }
+});
+
+router.get("/session", (req, res) => {
+  if (req.session.user) {
+    return res.status(200).json({ user: req.session.user });
+  } else {
+    return res.status(401).json({ message: "No active session" });
+  }
 });
 
 export default router;
