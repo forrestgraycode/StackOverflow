@@ -13,20 +13,18 @@ jobs:
   run-jest-tests:
     runs-on: self-hosted
     steps:
-      # Step 1: Checkout the repository
+      # Checkout the repository
       - name: Checkout Repository
         uses: actions/checkout@v3
 
-      # Step 2: Set the working directory (adjust if necessary)
-      - name: Change to Project Directory
-        run: cd ./final-project-caroline-forrest
+      # Debug repository structure
+      - name: Debug Repository Structure
+        run: ls -R
 
-      # Step 3: Install Dependencies
+      # Install Dependencies
       - name: Install Dependencies
         run: npm install
-        working-directory: ./final-project-caroline-forrest
 
-      # Step 4: Run Tests
+      # Run Tests
       - name: Run Tests
         run: npm run test
-        working-directory: ./final-project-caroline-forrest
