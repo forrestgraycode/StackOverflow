@@ -7,6 +7,7 @@ const loginUser = async (username: string, password: string) => {
   try {
     const response = await api.post(`${USER_API_URL}/login`, user);
     if (response.status >= 200 && response.status < 300) {
+      console.log(response);
       return response.data.user;
     } else {
       console.error("Login failed with status:", response.status);
@@ -15,6 +16,20 @@ const loginUser = async (username: string, password: string) => {
   } catch (error: any) {
     console.error("Error logging in:", error.response?.data || error.message);
     return { message: error.message };
+  }
+};
+
+const logoutUser = async () => {
+  try {
+    const response = await api.post(`${USER_API_URL}/logout`);
+    if (response.status >= 200 && response.status < 300) {
+      return response;
+    } else {
+      console.error("Logout fialed with status: ", response.status);
+      return { message: "Logout failed" };
+    }
+  } catch (err: any) {
+    console.error("Error logging out: ", err.message);
   }
 };
 
@@ -28,7 +43,7 @@ const signUpUser = async (
     const response = await api.post(`${USER_API_URL}/signup`, user);
     console.log("Sign up response: ", response);
     if (response.status >= 200 && response.status < 300) {
-      return { newUser: response.data.newUser};
+      return { newUser: response.data.newUser };
     } else {
       console.error("Signup failed with status: ", response.status);
       return { message: "Signup failed." };
@@ -42,4 +57,19 @@ const signUpUser = async (
   }
 };
 
-export { loginUser, signUpUser };
+const checkForUserSession = async () => {
+  try {
+    const response = await api.get(`${USER_API_URL}/session`);
+    if (response.status >= 200 && response.status < 300) {
+      return { user: response.data.user as { _id?: string; username: string } };
+    } else {
+      console.error("Error checking for user session: ", response.status);
+      return null;
+    }
+  } catch (error: any) {
+    console.error("Error checking for user: ", error.message);
+    return null;
+  }
+};
+
+export { loginUser, logoutUser, signUpUser, checkForUserSession };

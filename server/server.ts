@@ -1,15 +1,36 @@
 import cors from 'cors';
 import mongoose from 'mongoose';
 import express, { type Express } from 'express';
+import session from "express-session";
 import { Server } from 'http'; // Import the Server type from Node.js
 
 const MONGO_URL: string = 'mongodb://127.0.0.1:27017/fake_so';
 const CLIENT_URL: string = 'http://localhost:3000';
 const port: number = 8000;
 
+declare module 'express-session' {
+  interface SessionData {
+    user?: { _id?: string, username: string};
+    sensitive?: string;
+  }
+}
+
 mongoose.connect(MONGO_URL);
 
 const app: Express = express();
+const secret: string = process.argv[2];
+
+app.use(
+  session({
+    secret: `${secret}`,
+    resave: false,
+    saveUninitialized: false,
+    cookie: {
+      httpOnly: true,
+      maxAge: 1000 * 60 * 60 * 24,
+    },
+  })
+)
 
 /**
  * Middleware to allow cross-origin requests
@@ -37,6 +58,7 @@ import questionController from './controller/question';
 import tagController from './controller/tag';
 import userController from './controller/user';
 import commentControler from './controller/comment';
+import { IUser } from './models/types/types';
 
 app.use('/question', questionController);
 app.use('/tag', tagController);
