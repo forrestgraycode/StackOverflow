@@ -1,4 +1,4 @@
-name: CI Tutorial
+name: Run tests
 
 on:
   push:
@@ -13,26 +13,17 @@ jobs:
   run-jest-tests:
     runs-on: self-hosted
     steps:
-      # Step 1: Checkout the repository
       - name: Checkout Repository
         uses: actions/checkout@v3
 
-      # Step 2: Install Backend Dependencies
       - name: Install Backend Dependencies
         run: npm install
         working-directory: ./server
 
-      # Step 3: Install Frontend Dependencies
       - name: Install Frontend Dependencies
         run: npm install
         working-directory: ./client
 
-      # Step 4: Run Backend Tests
       - name: Run Backend Tests
         run: npm run test
         working-directory: ./server
-
-      # Step 5: Optional - Build Frontend (if required)
-      - name: Build Frontend
-        run: npm run build
-        working-directory: ./client

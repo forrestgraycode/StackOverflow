@@ -1,0 +1,25 @@
+name: Prepare Database
+
+on:
+  pull_request:
+    branches:
+      - deploy
+
+jobs: 
+  setup-database:
+    runs-on: self-hosted
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v3
+
+      - name: Install Backend Dependencies
+        run: npm install
+        working-directory: ./server
+
+      - name: Delete Old Database
+        run: npm run remove-sample-data -- "mongodb://127.0.0.1:27017/fake_so"
+        working-directory: ./server
+
+      - name: Insert into Database
+        run: npm run insert-sample-data -- "mongodb://127.0.0.1:27017/fake_so"
+        working-directory: ./server
