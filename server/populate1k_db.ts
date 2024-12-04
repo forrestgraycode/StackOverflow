@@ -1,7 +1,7 @@
 // Run this script to test your schema
 // Start the mongoDB service as a background process before running the script
 // Pass the URL of your mongoDB instance as the first argument (e.g., mongodb://127.0.0.1:27017/fake_so)
-
+//TODO: configure this to have same types as populate_db.ts
 import mongoose from 'mongoose';
 
 import Answer from './models/answers';
