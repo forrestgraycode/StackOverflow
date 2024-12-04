@@ -29,10 +29,10 @@
   },
   "scripts": {
     "start": "ts-node server.ts",
-    "test": "jest",
+    "test2": "jest",
     "populate_db": "ts-node populate_db.ts",
     "remove_db": "ts-node remove_db.ts",
-    "test2": "npx jest tests/", 
+    "test": "npx jest tests/", 
     "insert-sample-data": "npx ts-node populate_db.ts",
     "remove-sample-data": "npx ts-node remove_db.ts"
   
