@@ -24,6 +24,20 @@ const getQuestionsByFilter = async (
   }
 };
 
+// Function to update votes to a question by id
+const updateQuestionVotes = async (qid: string, votes: number): Promise<QuestionResponseType> => {
+  try {
+    const res = await api.put(`${QUESTION_API_URL}/updateVotes/${qid}`, { votes });
+    if (res.status !== 200) {
+      throw new Error("Error when updating question's votes by id");
+    }
+    return res.data;
+  } catch (error) {
+    console.error(`Error updating votes for a quesiton ${qid}:`, error);
+    throw error;
+  }
+};
+
 // Function to get question by id
 const getQuestionById = async (qid: string): Promise<QuestionResponseType> => {
   try {
@@ -53,4 +67,4 @@ const addQuestion = async (q: QuestionType): Promise<QuestionResponseType> => {
   }
 };
 
-export { getQuestionsByFilter, getQuestionById, addQuestion };
+export { getQuestionsByFilter, getQuestionById, addQuestion, updateQuestionVotes };

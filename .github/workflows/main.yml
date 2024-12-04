@@ -1,0 +1,25 @@
+name: Run tests
+
+on:
+  push:
+    branches:
+      - main
+
+  pull_request:
+    branches:
+      - deploy
+
+jobs:
+  run-jest-tests:
+    runs-on: self-hosted
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v3
+
+      - name: Install Backend Dependencies
+        run: npm install
+        working-directory: ./server
+
+      - name: Run Backend Tests
+        run: npm run test
+        working-directory: ./server
