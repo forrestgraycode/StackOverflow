@@ -8,6 +8,7 @@ import NewQuestionPageClass from "./main/routing/newQuestion";
 import NewAnswerPageClass from "./main/routing/newAnswer";
 import NewCommentPageClass from "./main/routing/newComment";
 import LoginPageClass from "./main/routing/login";
+import UserProfilePageClass from "./main/routing/userProfile";
 
 /**
  * The main component for the Fake StackOverflow app
@@ -268,7 +269,6 @@ const FakeStackOverflow = () => {
   };
 
   const handleLoginUser = () => {
-    console.log("handleLoginUser");
     setPageInstance(
       new LoginPageClass({
         search,
@@ -285,7 +285,29 @@ const FakeStackOverflow = () => {
         handleNewQuestion,
         handleNewAnswer,
         handleNewComment,
-        setPageInstance
+        setPageInstance,
+      })
+    );
+  };
+
+  const handleUserProfile = () => {
+    setPageInstance(
+      new UserProfilePageClass({
+        search,
+        title,
+        setQuestionPage,
+        questionOrder,
+        setQuestionOrder,
+        qid,
+        handleQuestions,
+        handleTags,
+        handleAnswer,
+        handleComment,
+        clickTag,
+        handleNewQuestion,
+        handleNewAnswer,
+        handleNewComment,
+        setPageInstance,
       })
     );
   };
@@ -342,7 +364,12 @@ const FakeStackOverflow = () => {
   pageInstance.qid = qid;
   return (
     <>
-      <Header search={search} setQuestionPage={setQuestionPage} handleLoginUser={handleLoginUser} />
+      <Header
+        search={search}
+        setQuestionPage={setQuestionPage}
+        handleLoginUser={handleLoginUser}
+        handleUserProfile={handleUserProfile}
+      />
       <Main
         search={search}
         title={title}

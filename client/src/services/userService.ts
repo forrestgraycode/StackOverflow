@@ -1,3 +1,5 @@
+import { AxiosResponse } from "axios";
+import { Question } from "../types/entityTypes";
 import { api, REACT_APP_API_URL } from "./config";
 
 const USER_API_URL = `${REACT_APP_API_URL}/user`;
@@ -61,7 +63,7 @@ const checkForUserSession = async () => {
   try {
     const response = await api.get(`${USER_API_URL}/session`);
     if (response.status >= 200 && response.status < 300) {
-      return { user: response.data.user as { _id?: string; username: string } };
+      return response.data.user;
     } else {
       console.error("Error checking for user session: ", response.status);
       return null;
@@ -72,4 +74,14 @@ const checkForUserSession = async () => {
   }
 };
 
-export { loginUser, logoutUser, signUpUser, checkForUserSession };
+const getUserProfileQuestions = async (username: string): Promise<AxiosResponse<Question[]>> => {
+    try {
+        const response = await api.get(`${USER_API_URL}/getQuestions/${username}`);
+        return response;
+    } catch (err: any) {
+        console.error("Error fetching user profile questions: ", err.message);
+        return Promise.reject(err);
+    }
+}
+
+export { loginUser, logoutUser, signUpUser, checkForUserSession, getUserProfileQuestions };

@@ -2,6 +2,7 @@ import cors from 'cors';
 import mongoose from 'mongoose';
 import express, { type Express } from 'express';
 import session from "express-session";
+import rateLimit from 'express-rate-limit';
 import { Server } from 'http'; // Import the Server type from Node.js
 
 const MONGO_URL: string = 'mongodb://127.0.0.1:27017/fake_so';
@@ -15,10 +16,18 @@ declare module 'express-session' {
   }
 }
 
+const limiter = rateLimit({
+  windowMs: 60 * 60 * 1000, // 1 hour time window
+  max: 100,
+  message: "Too many requests from this IP, please try again later",
+})
+
 mongoose.connect(MONGO_URL);
 
 const app: Express = express();
 const secret: string = process.argv[2];
+
+app.use(limiter);
 
 app.use(
   session({
@@ -58,7 +67,6 @@ import questionController from './controller/question';
 import tagController from './controller/tag';
 import userController from './controller/user';
 import commentControler from './controller/comment';
-import { IUser } from './models/types/types';
 
 app.use('/question', questionController);
 app.use('/tag', tagController);
