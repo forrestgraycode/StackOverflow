@@ -5,12 +5,14 @@ import {
   ITag,
   IUser,
   IComment,
+  IUserVote,
 } from "../models/types/types";
 import Questions from "./questions";
 import Tags from "../models/tags";
 import Tag from "../models/tags";
 import User from "./users";
 import Comments from "../models/comments";
+import UserVote from "./userVotes";
 // const comments = require("../models/comments");
 
 /**
@@ -223,6 +225,23 @@ const fetchAndChangeVote = async (
     return r;
   } catch {
     return { error: "Failed incrementing and fetching" };
+  }
+};
+
+const fetchQuestionUserVote = async (
+  qid: string,
+  userId: string
+): Promise<ErrorWrapped<IUserVote | null>> => {
+  let result: IUserVote | null = null;
+  try{
+    result = await UserVote.findOne({questionId: qid, userId}).exec();
+    if(result == null) {
+      return null;
+    }
+    console.log("this is the result: ",  result);
+    return result; //if it's null that means vote was never set 
+  } catch {
+    return {error : "Failed getting the vote for this userId for this question"}
   }
 };
 
@@ -508,5 +527,6 @@ export {
   loginUser,
   registerUser,
   fetchAndChangeVote,
-  getUserProfileQuestions
+  getUserProfileQuestions,
+  fetchQuestionUserVote
 };

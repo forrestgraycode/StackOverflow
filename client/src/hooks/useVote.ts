@@ -1,5 +1,9 @@
-import { useState } from "react";
-import { updateQuestionVotes } from "../services/questionService";
+import { useState, useEffect } from "react";
+import { getQuestionUserVote } from "../services/voteService";
+import { VoteContext } from '../strategies/VoteContext';
+import { UpvoteStrategy } from '../strategies/strategies/UpvoteStrategy';
+import { DownvoteStrategy } from '../strategies/strategies/DownvoteStrategy';
+import { ClearVoteStrategy } from '../strategies/strategies/ClearVoteStrategy';
 
 /**
  * A hook to change a question's vote
@@ -7,20 +11,51 @@ import { updateQuestionVotes } from "../services/questionService";
  * @returns a question object
  */
 export const useVote = (qid: string, initialVotes: number) => {
-    const [votes, setVotes] = useState(initialVotes);
+    const [votes, setVotes] = useState(initialVotes); //total votes
+    const [userVote, setUserVote] = useState<'up' | 'down' | null>(null);
+    const voteContext = new VoteContext();
+    useEffect(() => {
+        const fetchUserVote = async () => {
+            try {
+                const response = await getQuestionUserVote(qid);
+                const vote_type = response;
+                setUserVote(vote_type); //sets the user's vote type
+                console.log("this is the user vote: " ,response);
+            } catch (error){
+                console.log("Error fetching user votes: ", error);
+            }
+        };
+        fetchUserVote();
+    }, [qid]);
+    
 
-    const changeVote = async (newVotes: number) => {
+
+    const executeVote = async (strategy: UpvoteStrategy | DownvoteStrategy | ClearVoteStrategy) => {
+        voteContext.setStrategy(strategy);
+
         try {
-            setVotes(newVotes);
-            // update the question votes
-            await updateQuestionVotes(qid, newVotes);
+            const updatedVotes = await voteContext.executeStrategy(); //testing with this first
+            // setVotes(updatedVotes); // Update total votes based on strategy result
         } catch (error) {
-            console.error("Error updating votes: ", error);
-            setVotes(initialVotes);
+            console.error("Error executing vote strategy:", error);
         }
-    }
+    };
 
-    const upvote = () => changeVote(votes + 1);
-    const downvote = () => changeVote(votes - 1);
-    return { votes, upvote, downvote };
+    const upvote = async () => {
+        const strategy =
+        userVote === 'up' ? new ClearVoteStrategy(qid) : new UpvoteStrategy(qid);
+        setUserVote(userVote === 'up' ? null : 'up');
+
+        await executeVote(strategy); 
+    };
+
+    const downvote = async () => {
+        const strategy =
+        userVote === 'down' ? new ClearVoteStrategy(qid) : new DownvoteStrategy(qid);
+        setUserVote(userVote === 'down' ? null : 'down');
+
+        await executeVote(strategy); 
+    };
+
+    return { votes, userVote, upvote, downvote };
 };
