@@ -1,4 +1,5 @@
 import express from "express";
+import { validateSessionUser } from "../utils/validateSessionUser";
 import {
   getUserProfileQuestions,
   loginUser,
@@ -89,7 +90,7 @@ router.get("/session", async (req, res) => {
   }
 });
 
-router.get("/getQuestions/:username", async (req, res) => {
+router.get("/getQuestions/:username/:id", validateSessionUser, async (req, res) => {
   const { username } = req.params;
   try {
     const questions = await getUserProfileQuestions(username);

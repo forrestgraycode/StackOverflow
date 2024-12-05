@@ -14,7 +14,7 @@ export const useUserProfileQuestions = () => {
     }
 
     try {
-      const response = await getUserProfileQuestions(user.username);
+      const response = await getUserProfileQuestions(user.username, user._id);
       if (response && response.data) {
         const questions = response.data;
         setQuestions(questions);
@@ -31,6 +31,6 @@ export const useUserProfileQuestions = () => {
   useEffect(() => {
     console.log("Questions: ", questions);
   }, [questions]);
-  
+
   return { user, questions, setQuestions };
 };
