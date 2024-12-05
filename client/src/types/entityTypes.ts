@@ -46,6 +46,10 @@ interface QuestionResponseType {
   ask_date_time: string;
   text: string;
 }
+interface QuestionVoteResponseType {
+  question: QuestionResponseType; // The updated global question data
+  userVote: 'up' | 'down' | null; // The user's specific vote type for this question
+}
 
 interface Question {
   answers: {
@@ -123,6 +127,7 @@ export type {
   AnswerResponseType,
   CommentResponseType,
   QuestionResponseType,
+  QuestionVoteResponseType,
   TagResponseType,
   User
 };

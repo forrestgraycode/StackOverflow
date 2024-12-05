@@ -7,12 +7,12 @@ interface QuestionBodyProps {
   text: string;
   askby: string;
   meta: string;
-  votes: number;
+  votes: number
 }
 
 // Component for the Question's Body
-const QuestionBody = ({ qid, views, text, askby, meta, votes: initialVotes }: QuestionBodyProps) => {
-  const { votes, upvote, downvote } = useVote(qid, initialVotes);
+const QuestionBody = ({ qid, views, text, askby, meta, votes: initialVotes}: QuestionBodyProps) => {
+  const { votes, userVote, upvote, downvote } = useVote(qid, initialVotes);
   return (
     <div id="questionBody" className="questionBody right_padding">
       <div className="bold_title answer_question_view">{views} views</div>
@@ -23,17 +23,19 @@ const QuestionBody = ({ qid, views, text, askby, meta, votes: initialVotes }: Qu
           <div className="question_votes">Votes</div>
           <div className="votes_container">
             <button
-              className="vote_button upvote"
               onClick={upvote}
+              className={`vote_button upvote ${userVote === 'up' ? 'active' : ''}`}
               aria-label="Upvote"
             >
+              ^
             </button>
             <div className="votes_number">{votes}</div>
             <button
-              className="vote_button downvote"
               onClick={downvote}
+              className={`vote_button downvote ${userVote === 'down' ? 'active' : ''}`}
               aria-label="Downvote"
             >
+              v
             </button>
           </div>
 
