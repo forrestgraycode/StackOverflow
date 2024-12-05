@@ -120,10 +120,10 @@ const populate = async () => {
       throw new Error("Invalid data: Missing _id for question");
     }
 
-    await userVoteCreate(q1._id, "hardcoded", 'up');
-    await userVoteCreate(q2._id, "hardcoded", 'down');
-    await userVoteCreate(q3._id, "hardcoded", 'up');
-    await userVoteCreate(q4._id, "hardcoded", null);
+    await userVoteCreate(q1._id, "User1", 'up');
+    await userVoteCreate(q2._id, "User1", 'down');
+    await userVoteCreate(q3._id, "User1", 'up');
+    await userVoteCreate(q4._id, "User1", null);
     await userVoteCreate(q3._id, "snoopy", 'up');
     await userVoteCreate(q2._id, "woodstock", 'down');
     await userVoteCreate(q4._id, "peanut", null);

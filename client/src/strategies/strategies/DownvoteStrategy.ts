@@ -1,4 +1,4 @@
-// import { updateUserVote } from '../../services/voteService';
+import { updateQuestionTotalVotes } from '../../services/voteService';
 import { VoteStrategy } from '../VoteStrategy';
 
 export class DownvoteStrategy implements VoteStrategy {
@@ -9,7 +9,9 @@ export class DownvoteStrategy implements VoteStrategy {
     }
 
     async execute() {
-        console.log("setting the strategy to down");
-        // await updateUserVote(this.qid, 'down'); // Call API to downvote
+        const result = await updateQuestionTotalVotes(this.qid, 'down'); // Call API to downvote
+        console.log("updating vote to down, this is the result", result);
+
+        return result;
     }
 }

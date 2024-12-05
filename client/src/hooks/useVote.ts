@@ -35,7 +35,9 @@ export const useVote = (qid: string, initialVotes: number) => {
 
         try {
             const updatedVotes = await voteContext.executeStrategy(); //testing with this first
-            // setVotes(updatedVotes); // Update total votes based on strategy result
+            console.log("this is the returned question: ", updatedVotes);
+            console.log("this is the returned question: ", updatedVotes);
+            setVotes(updatedVotes.votes); // Update total votes based on strategy result
         } catch (error) {
             console.error("Error executing vote strategy:", error);
         }

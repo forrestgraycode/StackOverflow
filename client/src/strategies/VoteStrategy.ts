@@ -1,4 +1,5 @@
-// src/strategies/VoteStrategy.ts
+import { QuestionResponseType } from "../types/entityTypes";
+
 export interface VoteStrategy {
-    execute(): Promise<void>;
+    execute(): Promise<QuestionResponseType>;
 }

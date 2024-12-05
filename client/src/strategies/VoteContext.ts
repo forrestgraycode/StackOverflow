@@ -1,4 +1,3 @@
-// src/strategies/VoteContext.ts
 import { VoteStrategy } from './VoteStrategy';
 
 export class VoteContext {
@@ -12,6 +11,8 @@ export class VoteContext {
         if (!this.strategy) {
         throw new Error('No strategy set');
         }
-        await this.strategy.execute();
+        const result = await this.strategy.execute();
+        console.log("executed strat:", result);
+        return result;
     }
 }

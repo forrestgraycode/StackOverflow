@@ -5,6 +5,7 @@ import {
   fetchAndIncrementQuestionViewsById,
   fetchQuestionUserVote,
   // fetchAndChangeVote,
+  fetchAndChangeQuestionVotes,
   saveQuestion,
   SortOrder
 } from '../models/application'
@@ -15,6 +16,7 @@ import {
   AddQuestionRequest,
   QuestionAPIResponse,
   VoteTypeResponse,
+  UpdateQuestionVoteRequest,
   // UpdateQuestionVoteRequest,
 } from '../models/types/types'
 
@@ -24,12 +26,14 @@ import {
  */
 
 const router = express.Router();
-
+// =================== ALL FUNCTIONS USE THIS ===================
 // Helper function to send error
 const sendErrorResponse = (res: express.Response, status: number, message:string) => {
   return res.status(status).json({success: false, message});
 }
 
+
+//=================== VALIDATE REQUEST PARAMS AND BODY ===================
 // Helper function for validating the request body
 const validateRequestBody = (body: AddQuestionRequest['body']): {isValid: boolean; message?: string} => {
   if(!body || !body.asked_by || !body.tags  || body.tags.length === 0 || !body.text || !body.title || !body.ask_date_time) {
@@ -38,6 +42,26 @@ const validateRequestBody = (body: AddQuestionRequest['body']): {isValid: boolea
   return {isValid: true};
 }
 
+// Helper function for validating the GET request to retrieve question
+const validateGetByIdRequest = (params: GetQuestionByIdRequest['params']): {isValid: boolean; message?: string} => {
+  if(!params.qid) {
+    return {isValid : false, message: "Invalid question body"};
+  }
+  return {isValid: true};
+}
+
+// Helper function for validating the votes body request
+const validateVoteRequestParamsBody = (
+  params: UpdateQuestionVoteRequest['params'], 
+  body: UpdateQuestionVoteRequest['body']
+): {isValid: boolean; message?: string} => {
+if(!params.qid && !body.vote_type) {
+  return {isValid : false, message: "Invalid update vote params or body"};
+}
+return {isValid: true};
+}
+
+//=================== HANDLE WITH APPLICATION / BUSINESS LOGIC ===================
 // Function to handle adding a question
 const handleAddQuestion = async (question: IQuestion) => {
   const savedQuestion = await saveQuestion(question);
@@ -48,6 +72,47 @@ const handleAddQuestion = async (question: IQuestion) => {
   return savedQuestion;
 }
 
+
+// Function to getting one specific question and increment the view
+const handleGetQuestion = async (qid: string) => {
+  const question = await fetchAndIncrementQuestionViewsById(qid);
+  if(question == null){
+    throw new Error("Question with that qid is not found in the database");
+  }
+  if(question == null || 'error' in question){
+    throw new Error(question.error);
+  }
+  return question;
+};
+
+// Function to update the vote count for a question
+const handleGetQuestionUserVote = async (qid: string, userId: string) => {
+  const questionVote = await fetchQuestionUserVote(qid, userId);
+    // Handle case where questionVote is null
+    if (!questionVote) {
+      return null; // No vote record found for this question and user. That's fine
+    }
+
+  if('error' in questionVote){
+    throw new Error(questionVote.error);
+  }
+  return questionVote.vote_type; //should be either up or down here
+};
+
+// Function to update the vote count for a question
+const handleUpdateVote = async (qid: string, userId: string, vote_type:'up' | 'down' | null) => {
+  const question = await fetchAndChangeQuestionVotes(qid, userId, vote_type);
+  if(question == null){
+    throw new Error("Question with that qid is not found in the database");
+  }
+  if(question == null || 'error' in question){
+    throw new Error(question.error);
+  }
+  return question;
+};
+
+
+//=================== MAIN FUNCTIONS TO PUT EVERYTHING TOGETHER  ===================
 /**
  * POST to add a singular Question
  * @param req the request as a AddQuestionRequest type
@@ -74,31 +139,6 @@ const addQuestion = async (req: AddQuestionRequest, res: QuestionAPIResponse) =>
   }
 }
 
-// Router to add question
-router.post('/addQuestion', (req: express.Request, res: express.Response) => addQuestion(req as AddQuestionRequest, res as QuestionAPIResponse));
-
-
-// Helper function for validating the GET request to retrieve question
-const validateGetByIdRequest = (params: GetQuestionByIdRequest['params']): {isValid: boolean; message?: string} => {
-  if(!params.qid) {
-    return {isValid : false, message: "Invalid question body"};
-  }
-  return {isValid: true};
-}
-
-// Function to getting one specific question and increment the view
-const handleGetQuestion = async (qid: string) => {
-  const question = await fetchAndIncrementQuestionViewsById(qid);
-  if(question == null){
-    throw new Error("Question with that qid is not found in the database");
-  }
-  if(question == null || 'error' in question){
-    throw new Error(question.error);
-  }
-  return question;
-};
-
-
 /**
  * GET a singular Question given an ID
  * @param req the request as a GetQuestionByIdRequest type
@@ -123,74 +163,38 @@ const getQuestionById = async (req: GetQuestionByIdRequest, res: QuestionAPIResp
   }
 }
 
+/**
+ * Updates a singular Question's vote count 
+ * @param req the request as a UpdateQuestionVoteRequest type
+ * @param res the PUT request's response
+ * @returns a response holding the specific question with the vote count
+ */
+const updateQuestionVotes = async (req: UpdateQuestionVoteRequest, res: QuestionAPIResponse) => {
+  try {
+    //TODO: change userId to request session user id
+    // Validate that the user is logged in
+    const userId = "User1"
+    // const userId = req.session?.userId;
+    // if (!userId) {
+    //   return res.status(401).send('Unauthorized: User not logged in');
+    // }
 
-// // Helper function for validating the votes body request
-// const validateVoteRequestParamsBody = (
-//   params: UpdateQuestionVoteRequest['params'], 
-//   body: UpdateQuestionVoteRequest['body']
-// ): {isValid: boolean; message?: string} => {
-// if(!params.qid && !body.votes) {
-//   return {isValid : false, message: "Invalid update vote params or body"};
-// }
-// return {isValid: true};
-// }
-
-
-// // Function to update the vote count for a question
-// const handleUpdateVote = async (qid: string, votes:number) => {
-//   const question = await fetchAndChangeVote(qid, votes);
-//   if(question == null){
-//     throw new Error("Question with that qid is not found in the database");
-//   }
-//   if(question == null || 'error' in question){
-//     throw new Error(question.error);
-//   }
-//   return question;
-// };
-
-// /**
-//  * Updates a singular Question's vote count 
-//  * @param req the request as a UpdateQuestionVoteRequest type
-//  * @param res the PUT request's response
-//  * @returns a response holding the specific question
-//  */
-// const updateQuestionVotes = async (req: UpdateQuestionVoteRequest, res: QuestionAPIResponse) => {
-//   try {
-//     // Validate the GET request body
-//     const {isValid} = validateVoteRequestParamsBody(req.params, req.body);
-//     if(!isValid) {
-//       return res.status(400).send('Failed to get question by id');
-//     }
-//     const {qid} = req.params;
-//     const {votes} = req.body;
-
-//     const question = await handleUpdateVote(qid, votes);
-  
-//     // Add a delay for testing purposes
-//     res.status(200).json(question);
-//   } catch {
-//     return sendErrorResponse(res, 500, 'Server-side error occured when getting the question by the qid');
-//   }
-// }
-
-// // Router to get question by id then update its vote count
-// router.put('/updateVotes/:qid', async(req:express.Request ,res:express.Response) => updateQuestionVotes(req as UpdateQuestionVoteRequest , res as QuestionAPIResponse));
-
-
-// Function to update the vote count for a question
-
-const handleGetQuestionUserVote = async (qid: string, userId: string) => {
-  const questionVote = await fetchQuestionUserVote(qid, userId);
-    // Handle case where questionVote is null
-    if (!questionVote) {
-      return null; // No vote record found for this question and user. That's fine
+    // Validate the GET request body
+    const {isValid} = validateVoteRequestParamsBody(req.params, req.body);
+    if(!isValid) {
+      return res.status(400).send('Failed to get question by id');
     }
+    const {qid} = req.params;
+    const {vote_type} = req.body;
 
-  if('error' in questionVote){
-    throw new Error(questionVote.error);
+    const question = await handleUpdateVote(qid, userId, vote_type);
+  
+    // Add a delay for testing purposes
+    res.status(200).json(question);
+  } catch {
+    return sendErrorResponse(res, 500, 'Server-side error occured when getting the question by the qid');
   }
-  return questionVote.vote_type; //should be either up or down here
-};
+}
 
 /**
  * Gets a singular Question's vote type for a user 
@@ -200,9 +204,10 @@ const handleGetQuestionUserVote = async (qid: string, userId: string) => {
  */
 const getQuestionUserVote = async (req: GetQuestionByIdRequest, res: VoteTypeResponse) => {
   try {
+    //TODO: change userId to request session user id
     console.log("inside the question controller");
     // Validate that the user is logged in
-    const userId = "hardcoded"
+    const userId = "User1"
     // const userId = req.session?.userId;
     // if (!userId) {
     //   return res.status(401).send('Unauthorized: User not logged in');
@@ -225,19 +230,6 @@ const getQuestionUserVote = async (req: GetQuestionByIdRequest, res: VoteTypeRes
   }
 }
 
-// Router to get question by id then update its vote count
-router.get('/vote/:qid', async(req:express.Request ,res:express.Response) => getQuestionUserVote(req as GetQuestionByIdRequest , res as VoteTypeResponse));
-
-
-// // Router to get question by id then update its vote count
-// router.put('/vote/:qid', async(req:express.Request ,res:express.Response) => updateQuestionVotes(req as UpdateQuestionVoteRequest , res as QuestionAPIResponse));
-
-
-
-// Router to get question by id
-router.get('/getQuestionById/:qid', async(req: express.Request, res: express.Response) => getQuestionById(req as GetQuestionByIdRequest, res as QuestionAPIResponse));
-
-
 /**
  * GET Questions
  * @param req the request as a GetQuestionsByFilterRequest type
@@ -259,7 +251,24 @@ const getQuestionsByFilter = async (req: GetQuestionsByFilterRequest, res: Quest
   }
 }
 
+
+// =================== ALL THE ENDPOINTS =====================
+
+// Router to add question
+router.post('/addQuestion', (req: express.Request, res: express.Response) => addQuestion(req as AddQuestionRequest, res as QuestionAPIResponse));
+
 // Router to get question by filter
 router.get('/getQuestion', async(req: express.Request, res:express.Response) => getQuestionsByFilter(req as GetQuestionsByFilterRequest, res as QuestionAPIResponse));
+
+// Router to get question by id
+router.get('/getQuestionById/:qid', async(req: express.Request, res: express.Response) => getQuestionById(req as GetQuestionByIdRequest, res as QuestionAPIResponse));
+
+// Router to get question by id and user id from session to get the vote type (e.g. up, down or null)
+router.get('/vote/:qid', async(req:express.Request ,res:express.Response) => getQuestionUserVote(req as GetQuestionByIdRequest , res as VoteTypeResponse));
+
+// Router to get question by id then update its vote count
+router.put('/vote/:qid', async(req:express.Request ,res:express.Response) => updateQuestionVotes(req as UpdateQuestionVoteRequest , res as QuestionAPIResponse));
+
+
 
 export default router
