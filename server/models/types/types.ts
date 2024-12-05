@@ -145,7 +145,7 @@ export interface GetQuestionByIdRequest extends Request {
 }
 
 /**
- * @typedef HTTP Request parameter for updating question's vote count by question id
+ * @typedef HTTP Request parameter for updating question's vote count by question id and the vote_type
  * @property {string} qid - Question ID
  */
 export interface UpdateQuestionVoteRequest extends Request {
@@ -153,7 +153,7 @@ export interface UpdateQuestionVoteRequest extends Request {
         qid: string;
     };
     body: {
-        votes: number;
+        vote_type: 'up' | 'down' | null;
     };
 }
 

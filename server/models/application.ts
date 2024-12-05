@@ -200,31 +200,74 @@ const fetchAndIncrementQuestionViewsById = async (
 };
 
 /**
- * Function that fetches a question by id and changes the votes
+ * Function that fetches a question by id for the specific userId and increments the votes by whatever vote
  * @param qid
- * @returns a question object with the changed votes
+ * @returns a question object with the incremented views
  */
-const fetchAndChangeVote = async (
+const fetchAndChangeQuestionVotes = async (
   qid: string,
-  votes: number
+  userId: string, 
+  vote_type: 'up' | 'down' | null,
 ): Promise<ErrorWrapped<IQuestion | null>> => {
   let r: IQuestion | null = null;
   if (!qid || qid === "") {
     return { error: "Error when fetching and updating a question" };
   }
   try {
+    // Fetch the user's existing vote for the question
+    let voteIncrement = 0;
+
+    const userVote = await UserVote.findOne({ questionId: qid, userId }).exec();
+    
+    if(userVote?.vote_type === 'up') {
+      if(vote_type === null) voteIncrement = -1; //clears it
+      else if (vote_type === 'down') voteIncrement = -2; // change to downvote
+    } 
+    else if(userVote?.vote_type === 'down'){
+      if(vote_type === 'up') {voteIncrement = +2;} //change to upvote
+      else if (vote_type === null) voteIncrement = +1; // clears it
+    }
+    else if(userVote?.vote_type === null){ //user never votes for it
+      if(vote_type === 'up') voteIncrement = +1; //upvote
+      else if (vote_type === 'down') voteIncrement = -1; //downvote
+    }
+    
+    // Update user's vote in UserVote collection
+    if (vote_type) {
+      if (!userVote) {
+        // If no vote exists, create a new one
+        await UserVote.create({ questionId: qid, userId, voteType: vote_type });
+      } else {
+        // Update the existing vote
+        if (userVote.vote_type === vote_type) {
+          // Clear the vote
+          userVote.vote_type = null;
+          await userVote.save();
+        } else {
+          userVote.vote_type = vote_type;
+          await userVote.save();
+        }
+      }
+    } else {
+      // Clear the user's vote if vote_type is null
+      if (userVote) {
+        userVote.vote_type = null;
+        await userVote.save();
+      }
+    }
     const question = await Questions.findOneAndUpdate(
       { _id: qid },
-      { $set: { votes } }, // Only update the votes field
-      { new: true } //TODO: might not need this
+      { $inc: { votes: voteIncrement } },    
+      { new: true } //TODO: check if we need this
     )
       .populate("answers")
       .populate("comments")
       .populate("tags");
+
     r = question;
     return r;
   } catch {
-    return { error: "Failed incrementing and fetching" };
+    return { error: "Failed updating the vote count" };
   }
 };
 
@@ -526,7 +569,7 @@ export {
   getTagCountMap,
   loginUser,
   registerUser,
-  fetchAndChangeVote,
   getUserProfileQuestions,
-  fetchQuestionUserVote
+  fetchQuestionUserVote,
+  fetchAndChangeQuestionVotes
 };

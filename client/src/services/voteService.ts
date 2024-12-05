@@ -1,5 +1,5 @@
 import { REACT_APP_API_URL, api } from "./config";
-import { QuestionVoteResponseType } from "../types/entityTypes";
+import { QuestionResponseType } from "../types/entityTypes";
 
 const QUESTION_API_URL = `${REACT_APP_API_URL}/question`;
 
@@ -13,9 +13,9 @@ const getQuestionUserVote = async(qid: string): Promise<'up' | 'down' | null> =>
 }
 
 // Function to update the total number of votes based on the user's vote type
-const updateQuestionTotalVotes = async(qid: string, voteType: 'up' | 'down' | null): Promise<  QuestionVoteResponseType> => {
+const updateQuestionTotalVotes = async(qid: string, vote_type: 'up' | 'down' | null): Promise<  QuestionResponseType> => {
     try {
-        const res = await api.put(`${QUESTION_API_URL}/vote/${qid}`, { voteType });
+        const res = await api.put(`${QUESTION_API_URL}/vote/${qid}`, { vote_type });
         if (res.status !== 200) {
         throw new Error("Error when fetching or filtering questions");
         }
