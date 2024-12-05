@@ -3,7 +3,7 @@ import { User } from "../types/entityTypes";
 import { checkForUserSession, logoutUser } from "../services/userService";
 
 interface AuthContextProps {
-  user: { user: { _id?: string, username: string } } | null | User;
+  user: { _id?: string, username: string }  | null;
   handleLoginUser: (user: User) => void;
   handleLogoutUser: () => void;
 }
@@ -11,9 +11,9 @@ interface AuthContextProps {
 const AuthContext = createContext<AuthContextProps | undefined>(undefined);
 
 export const AuthProvider = ({ children }: { children: ReactNode }) => {
-  const [user, setUser] = useState<{ user: { _id?: string, username: string } } | null | User >(null);
+  const [user, setUser] = useState<{ _id?: string, username: string } | null>(null);
 
-  const handleLoginUser = (user: User) => {
+  const handleLoginUser = (user: { _id?: string, username: string }) => {
     setUser(user);
     console.log(user);
   };

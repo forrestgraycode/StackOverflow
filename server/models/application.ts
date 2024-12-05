@@ -38,7 +38,7 @@ const addTag = async (tname: string) => {
 
     return savedTag._id.toString();
   } catch {
-    return {error: "Error when adding tag"};
+    return { error: "Error when adding tag" };
   }
 };
 
@@ -106,7 +106,7 @@ const getQuestionsByOrder = async (order: SortOrder) => {
     }
     return [];
   } catch {
-    return {error: "Error retrieving questions by order"};
+    return { error: "Error retrieving questions by order" };
   }
 };
 
@@ -197,7 +197,6 @@ const fetchAndIncrementQuestionViewsById = async (
   }
 };
 
-
 /**
  * Function that fetches a question by id and changes the votes
  * @param qid
@@ -216,7 +215,7 @@ const fetchAndChangeVote = async (
       { _id: qid },
       { $set: { votes } }, // Only update the votes field
       { new: true } //TODO: might not need this
-      )
+    )
       .populate("answers")
       .populate("comments")
       .populate("tags");
@@ -323,7 +322,7 @@ const getTagIds = async (tagNames: string[]) => {
     }
     return result;
   } catch {
-    return {error: "Error when getting tag IDs"};
+    return { error: "Error when getting tag IDs" };
   }
 };
 
@@ -371,7 +370,7 @@ const addCommentToQuestion = async (
     if (!qid) {
       return { error: "QID cannot be null" };
     }
-    
+
     const question = await Questions.findById(qid).populate("comments");
     if (!question) {
       return { error: "Question was not found" };
@@ -481,6 +480,19 @@ const registerUser = async (
   }
 };
 
+const getUserProfileQuestions = async (username: string) => {
+  try {
+    const questions: IQuestion[] = await Questions.find({ asked_by: username });
+    if (!questions) {
+      throw new Error("No questions found with input parameters");
+    }
+    return questions;
+  } catch (err: any) {
+    console.error("Error fetching questions for user profile: ", err.message);
+    return { message: `Error fetching questions for profile: ${err.message}` };
+  }
+};
+
 export {
   addTag,
   getQuestionsByOrder,
@@ -495,5 +507,6 @@ export {
   getTagCountMap,
   loginUser,
   registerUser,
-  fetchAndChangeVote
+  fetchAndChangeVote,
+  getUserProfileQuestions
 };

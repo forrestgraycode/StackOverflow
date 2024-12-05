@@ -1,5 +1,9 @@
 import express from "express";
-import { loginUser, registerUser } from "../models/application";
+import {
+  getUserProfileQuestions,
+  loginUser,
+  registerUser,
+} from "../models/application";
 
 /**
  * @file user.ts
@@ -77,11 +81,21 @@ router.post("/signup", async (req, res) => {
   }
 });
 
-router.get("/session", (req, res) => {
+router.get("/session", async (req, res) => {
   if (req.session.user) {
     return res.status(200).json({ user: req.session.user });
   } else {
     return res.status(401).json({ message: "No active session" });
+  }
+});
+
+router.get("/getQuestions/:username", async (req, res) => {
+  const { username } = req.params;
+  try {
+    const questions = await getUserProfileQuestions(username);
+    return res.status(200).json({ questions });
+  } catch (err: any) {
+    return res.status(404).json({ message: err.message });
   }
 });
 
