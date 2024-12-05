@@ -74,9 +74,9 @@ const checkForUserSession = async () => {
   }
 };
 
-const getUserProfileQuestions = async (username: string): Promise<AxiosResponse<Question[]>> => {
+const getUserProfileQuestions = async (username: string, id: string | undefined): Promise<AxiosResponse<Question[]>> => {
     try {
-        const response = await api.get(`${USER_API_URL}/getQuestions/${username}`);
+        const response = await api.get(`${USER_API_URL}/getQuestions/${username}/${id}`);
         return response;
     } catch (err: any) {
         console.error("Error fetching user profile questions: ", err.message);
