@@ -164,7 +164,7 @@ const deleteUserQuestion = async (userId: string, qid: string) => {
 const deleteUserComment = async (commentId: string) => {
   try {
     const response = await api.delete(
-      `${USER_API_URL}/deleteComment/${commentId}`
+      `${USER_API_URL}/deleteComment?id=${commentId}`
     );
     if (response.data.success) {
       return response.data;

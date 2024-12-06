@@ -7,7 +7,8 @@ import {
   loginUser,
   registerUser,
   getUserProfileComments, 
-  editUserComment
+  editUserComment,
+  deleteUserComment
 } from "../models/application";
 
 /**
@@ -252,6 +253,42 @@ router.post("/editComment", validateSessionUser, async (req, res) => {
     }
   } catch (err: any) {
     console.error("Error editing question: ", err.message);
+    return res.status(500).json({
+      success: false,
+      message: "Internal server error",
+      error: err.message,
+    });
+  }
+});
+
+
+/**
+ * DELETE request for a user's question
+ * @param req the request object
+ * @param res the DELETE request's response
+ * @returns A response object indicating success or failure of the operation
+ */
+router.delete("/deleteComment", validateSessionUser, async (req, res) => {
+  const id = req.query.id as string;
+  if (!id) {
+    return res.status(404).json({ message: "Comment ID query is required" });
+  }
+
+  try {
+    const result = await deleteUserComment(id);
+    if (result.data) {
+      return res.status(200).json({
+        success: true,
+        message: result.message,
+        data: result.data,
+      });
+    } else {
+      return res.status(404).json({
+        success: false,
+        message: result.message,
+      });
+    }
+  } catch (err: any) {
     return res.status(500).json({
       success: false,
       message: "Internal server error",
