@@ -650,6 +650,36 @@ const getUserProfileComments = async (username: string) => {
 };
 
 /**
+ * Fetches a user's liked questions for displaying on their profile page
+ * @param id The user's username to execute the DB query
+ * @returns {IQuestion[]} A list of questions queried from the database
+ */
+const getUserProfileLikedQuestions = async (userId: string) => {
+  try {
+    const voteUps = await UserVote.find(
+      {
+        userId: userId,
+        vote_type: 'up'
+      }
+    ).populate("questionId")
+    .exec();
+    
+    if (!voteUps || voteUps.length === 0) {
+      throw new Error("No liked questions found with input parameters");
+    }
+
+    //Get the populated questions
+    const likedQuestions = voteUps.map((vote) => vote.questionId)
+    console.log("These are the liked questions: ", likedQuestions);
+
+    return likedQuestions;
+  } catch (err: any){
+    console.log("Error fetching liked questions", err.message);
+    return { error: `Error fetching liked questions for profile` };
+  }
+};
+
+/**
  * Handles the editing/updating of a user's comment within the system
  * @param text {string} body text to update
  * @param id {string} comment id to use for finding the question
@@ -724,4 +754,5 @@ export {
   getUserProfileComments,
   editUserComment,
   deleteUserComment,
+  getUserProfileLikedQuestions,
 };
