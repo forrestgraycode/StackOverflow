@@ -19,40 +19,37 @@ export const useUserProfileComments = () => {
      * @returns an array comment object
      */
     useEffect(() => {
-    const fetchComments = async () => {
-        try {
-
-        if (!user) {
-            return;
-        }
-
-        const response = await getUserProfileComments(user.username, user._id);
-        if (response && response.data) {
-            const commentsData = response.data;
-            console.log(commentsData);
-            // setComments(commentsData.comments);
-            setLoading(false);
-            console.log(comments);
-        }
-    
-        } catch (error: any) {
-            console.error("Error feetching comments: ", error.message);
-        }
-    };
-    fetchComments();
+        const fetchComments = async () => {
+            try {
+            if (!user) {
+                return;
+            }
+            const response = await getUserProfileComments();
+            if (response && response.data) {
+                const commentsData = response.data;
+                console.log(commentsData);
+                setComments(commentsData.comments);
+                setLoading(false);
+                console.log(comments);
+            }
+            } catch (error: any) {
+                console.error("Error feetching comments: ", error.message);
+            }
+        };
+        fetchComments();
     }, []);
 
     
     /**
-     * Handles the deletion of a question that's executed from the user profile
-     * @param qid the id of the question to delete
+     * Handles the deletion of a comment that's executed from the user profile
+     * @param qid the id of the comment to delete
      * @param userId the id of the user for route validation on the backend
      */
-    const handleDeleteComment = async (qid: string, userId:string) => {
+    const handleDeleteComment = async (commentId: string) => {
         try {
-            const response = await deleteUserComment(userId, qid)
+            const response = await deleteUserComment(commentId)
             if (response.success) {
-                setComments(comments.filter((comment) => comment._id !== qid));
+                setComments(comments.filter((comment) => comment._id !== commentId));
             }
         } catch (err: any) {
             console.error("Error deleting question: " , err.message);

@@ -1,5 +1,5 @@
 import { AxiosResponse } from "axios";
-import { Question } from "../types/entityTypes";
+import { Question, Comment } from "../types/entityTypes";
 import { api, REACT_APP_API_URL } from "./config";
 
 const USER_API_URL = `${REACT_APP_API_URL}/user`;
@@ -123,16 +123,15 @@ const getUserProfileQuestions = async (
  * @returns {Promise} A promise containing a list of comments
  */
 const getUserProfileComments = async (
-  username: string,
-  id: string | undefined
 ): Promise<AxiosResponse<{ comments: Comment[] }>> => {
   try {
     const response = await api.get(
       `${USER_API_URL}/getComments`
     );
+    console.log("look what i've caught: ", response);
     return response;
   } catch (err: any) {
-    console.error("Error fetching user profile questions: ", err.message);
+    console.error("Error fetching user profile comments: ", err.message);
     return Promise.reject(err);
   }
 };
@@ -162,10 +161,10 @@ const deleteUserQuestion = async (userId: string, qid: string) => {
  * @param qid {string} the question's id
  * @returns {Promise} 
  */
-const deleteUserComment = async (userId: string, commentId: string) => {
+const deleteUserComment = async (commentId: string) => {
   try {
     const response = await api.delete(
-      `${USER_API_URL}/deleteComment/${userId}?id=${commentId}`
+      `${USER_API_URL}/deleteComment/${commentId}`
     );
     if (response.data.success) {
       return response.data;
@@ -186,9 +185,9 @@ const editUserQuestion = async (title: string, text: string, qid: string, userId
     }
 }
 
-const editUserComment = async (text: string, commentId: string, userId: string) => {
+const editUserComment = async (text: string, commentId: string) => {
     try {
-        const response = await api.post(`${USER_API_URL}/editComment/${userId}`, {text, commentId});
+        const response = await api.post(`${USER_API_URL}/editComment`, {text, commentId});
         if (response.data.success) {
             return response.data;
         }

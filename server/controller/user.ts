@@ -212,8 +212,8 @@ router.get(
       return res.status(401).json({ message: "Unauthorized: No user session found"});
     }
     try {
-      const questions = await getUserProfileComments(sessionUser.username);
-      return res.status(200).json({ questions });
+      const comments = await getUserProfileComments(sessionUser.username);
+      return res.status(200).json({ comments });
     } catch (err: any) {
       return res.status(404).json({ message: err.message });
     }
