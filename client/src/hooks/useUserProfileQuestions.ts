@@ -55,6 +55,7 @@ export const useUserProfileQuestions = () => {
    */
   useEffect(() => {
     fetchQuestions();
+    console.log("LET'S GET THE QUESTIONS");
   }, []);
 
   return { user, questions, setQuestions, loading, handleDeleteQuestion };

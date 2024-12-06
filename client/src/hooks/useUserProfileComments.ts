@@ -19,27 +19,31 @@ export const useUserProfileComments = () => {
      * @returns an array comment object
      */
     useEffect(() => {
-    const fetchComments = async () => {
-        try {
+        const fetchComments = async () => {
+            try {
 
-        if (!user) {
-            return;
-        }
+            if (!user) {
+                return;
+            }
+            console.log("INSIDE FETCH COMMENTS");
 
-        const response = await getUserProfileComments(user.username, user._id);
-        if (response && response.data) {
-            const commentsData = response.data;
-            console.log(commentsData);
-            // setComments(commentsData.comments);
-            setLoading(false);
-            console.log(comments);
-        }
-    
-        } catch (error: any) {
-            console.error("Error feetching comments: ", error.message);
-        }
-    };
-    fetchComments();
+            const response = await getUserProfileComments();
+            if (response && response.data) {
+                const commentsData = response.data;
+                console.log(commentsData);
+                setComments(commentsData.comments);
+                setLoading(false);
+                console.log(comments);
+            }
+            console.log("INSIDE FETCH THIS IS RESPONSE:" , response);
+        
+            } catch (error: any) {
+                console.error("Error feetching comments: ", error.message);
+            }
+        };
+        fetchComments();
+        console.log("LET'S GET THE COMMENTS");
+
     }, []);
 
     
