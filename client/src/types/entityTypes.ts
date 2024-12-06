@@ -75,6 +75,7 @@ interface Question {
   ask_date_time: string;
 }
 
+
 interface Tag {
   name: string;
 }
@@ -134,5 +135,6 @@ export type {
   QuestionResponseType,
   QuestionVoteResponseType,
   TagResponseType,
-  User
+  User,
+  Comment
 };

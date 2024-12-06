@@ -115,6 +115,28 @@ const getUserProfileQuestions = async (
   }
 };
 
+
+/**
+ * Fetches all comments created by the user to display on their user profile
+ * @param username {string} the user's username
+ * @param id {string} the user's id for route validation
+ * @returns {Promise} A promise containing a list of comments
+ */
+const getUserProfileComments = async (
+  username: string,
+  id: string | undefined
+): Promise<AxiosResponse<{ comments: Comment[] }>> => {
+  try {
+    const response = await api.get(
+      `${USER_API_URL}/getComments/${username}/${id}`
+    );
+    return response;
+  } catch (err: any) {
+    console.error("Error fetching user profile questions: ", err.message);
+    return Promise.reject(err);
+  }
+};
+
 /**
  * Deletes a question from the system
  * @param userId {string} the user's userId
@@ -134,6 +156,25 @@ const deleteUserQuestion = async (userId: string, qid: string) => {
   }
 };
 
+/**
+ * Deletes a comment from the system
+ * @param userId {string} the user's userId
+ * @param qid {string} the question's id
+ * @returns {Promise} 
+ */
+const deleteUserComment = async (userId: string, commentId: string) => {
+  try {
+    const response = await api.delete(
+      `${USER_API_URL}/deleteComment/${userId}?id=${commentId}`
+    );
+    if (response.data.success) {
+      return response.data;
+    }
+  } catch (err: any) {
+    console.error("Error deleting comment: ", err.message);
+  }
+};
+
 const editUserQuestion = async (title: string, text: string, qid: string, userId: string) => {
     try {
         const response = await api.post(`${USER_API_URL}/editQuestion/${userId}`, {title, text, qid});
@@ -145,6 +186,17 @@ const editUserQuestion = async (title: string, text: string, qid: string, userId
     }
 }
 
+const editUserComment = async (text: string, commentId: string, userId: string) => {
+    try {
+        const response = await api.post(`${USER_API_URL}/editComment/${userId}`, {text, commentId});
+        if (response.data.success) {
+            return response.data;
+        }
+    } catch (err: any) {
+        console.error("Error editing comment: ", err.message);
+    }
+}
+
 export {
   loginUser,
   logoutUser,
@@ -152,5 +204,8 @@ export {
   checkForUserSession,
   getUserProfileQuestions,
   deleteUserQuestion,
-  editUserQuestion
+  editUserQuestion,
+  getUserProfileComments,
+  deleteUserComment,
+  editUserComment,
 };
