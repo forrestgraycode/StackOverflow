@@ -8,8 +8,10 @@ import {
   registerUser,
   getUserProfileComments, 
   editUserComment,
-  deleteUserComment
+  deleteUserComment,
+  getUserProfileLikedQuestions
 } from "../models/application";
+import session from "express-session";
 
 /**
  * @file user.ts
@@ -200,10 +202,10 @@ router.post("/editQuestion/:id", validateSessionUser, async (req, res) => {
 
 
 /**
- * GET request for a user's questions
+ * GET request for a user's comments
  * @param req the request object
  * @param res the GET request's response
- * @returns the session user's questions, or an error if retrieval fails
+ * @returns the session user's comments, or an error if retrieval fails
  */
 router.get(
   "/getComments",
@@ -296,5 +298,30 @@ router.delete("/deleteComment", validateSessionUser, async (req, res) => {
     });
   }
 });
+
+
+/**
+ * GET request for a user's liked questions
+ * @param req the request object
+ * @param res the GET request's response
+ * @returns the session user's liked questions, or an error if retrieval fails
+ */
+router.get(
+  "/getLikedQuestions",
+  validateSessionUser,
+  async (req, res) => {
+    const sessionUser = req.session.user;
+    if(!sessionUser || !sessionUser._id){
+      return res.status(404).json({ message: "Comment ID query is required" });
+    }
+    try {
+      const likedQuestions = await getUserProfileLikedQuestions(sessionUser?._id);
+      return res.status(200).json({ likedQuestions });
+    } catch (err: any) {
+      return res.status(404).json({ message: err.message });
+    }
+  }
+);
+
 
 export default router;
