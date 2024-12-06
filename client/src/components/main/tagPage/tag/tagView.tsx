@@ -21,13 +21,14 @@ interface TagProps {
 const Tag = ({ t, clickTag }: TagProps) => {
   return (
     <div
-      className="tagNode"
-      onClick={() => {
-        clickTag(t.name);
-      }}
+      className="card tag-card mb-3 shadow-sm"
+      onClick={() => clickTag(t.name)}
+      style={{ cursor: "pointer", maxWidth: "18rem" }}
     >
-      <div className="tagName">{t.name}</div>
-      <div>{t.qcnt} questions</div>
+      <div className="card-body">
+        <h5 className="card-title text-primary">{t.name}</h5>
+        <p className="card-text text-muted">{t.qcnt} questions</p>
+      </div>
     </div>
   );
 };

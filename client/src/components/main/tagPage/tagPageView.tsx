@@ -29,7 +29,7 @@ const TagPage = ({ clickTag, handleNewQuestion }: TagPageProps) => {
       <div className="space_between right_padding">
         <div className="bold_title">{tlist.length} Tags</div>
         <div className="bold_title">All Tags</div>
-        <button className="bluebtn" onClick={handleNewQuestion}>
+        <button className="btn btn-primary questionBtn" onClick={handleNewQuestion}>
           Ask a Question
         </button>
       </div>
