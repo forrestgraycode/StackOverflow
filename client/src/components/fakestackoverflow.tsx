@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-import { Question } from "../types/entityTypes";
+import { Comment, Question } from "../types/entityTypes";
 import Header from "./header";
 import Main from "./main/mainView";
 import HomePageClass from "./main/routing/home";
@@ -11,6 +11,7 @@ import NewCommentPageClass from "./main/routing/newComment";
 import LoginPageClass from "./main/routing/login";
 import UserProfilePageClass from "./main/routing/userProfile";
 import EditQuestionPageClass from "./main/routing/editQuestion";
+import EditCommentPageClass from "./main/routing/editComment";
 
 /**
  * The main component for the Fake StackOverflow app
@@ -316,6 +317,30 @@ const FakeStackOverflow = () => {
     )
   }
 
+  const handleEditComment = (comment: Comment, returnToProfile: () => void) => {
+    setPageInstance(
+      new EditCommentPageClass({
+        search,
+        title,
+        setQuestionPage,
+        questionOrder,
+        setQuestionOrder,
+        qid,
+        handleQuestions,
+        handleTags,
+        handleAnswer,
+        handleComment,
+        clickTag,
+        handleNewQuestion,
+        handleNewAnswer,
+        handleNewComment,
+        setPageInstance,
+        comment,
+        returnToProfile
+      })
+    )
+  }
+
   const handleUserProfile = () => {
     setPageInstance(
       new UserProfilePageClass({
@@ -334,7 +359,8 @@ const FakeStackOverflow = () => {
         handleNewAnswer,
         handleNewComment,
         setPageInstance,
-        handleEditQuestion
+        handleEditQuestion,
+        handleEditComment
       })
     );
   };

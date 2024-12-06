@@ -1,16 +1,22 @@
 import { useUserProfileQuestions } from "../../../hooks/useUserProfileQuestions";
+import { useUserProfileComments } from "../../../hooks/useUserProfileComments";
 import QuestionCard from "./components/questionCard";
+import CommentCard from "./components/commentCard";
 import "./userProfileView.css";
-import { Question } from "../../../types/entityTypes";
+import { Question, Comment } from "../../../types/entityTypes";
 
 interface UserProfileProps {
   handleEditQuestion: (question: Question, returnToProfile: () => void) => void;
+  handleEditComment: (comment: Comment, returnToProfile: () => void) => void;
   returnToProfile: () => void;
 }
 
-const UserProfileView = ({ handleEditQuestion, returnToProfile }: UserProfileProps) => {
+const UserProfileView = ({ handleEditQuestion, handleEditComment, returnToProfile }: UserProfileProps) => {
   const { questions, user, loading, handleDeleteQuestion } =
     useUserProfileQuestions();
+
+  const { comments, loadingComments, handleDeleteComment } =
+  useUserProfileComments();
 
   return (
     <div className="container mt-4 profile">
@@ -40,6 +46,26 @@ const UserProfileView = ({ handleEditQuestion, returnToProfile }: UserProfilePro
           ))
         )}
       </div>
+
+      <div className="row">
+        {loadingComments || comments.length === 0 ? (
+          <div className="col-12">
+            <p className="text-muted text-center">No comments available.</p>
+          </div>
+        ) : (
+          comments.map((comment, index) => (
+            <CommentCard
+              key={index}
+              comment={comment}
+              handleDelete={handleDeleteComment}
+              handleEditComment={handleEditComment}
+              returnToProfile={returnToProfile}
+            />
+          ))
+        )}
+      </div>
+
+
     </div>
   );
 };
