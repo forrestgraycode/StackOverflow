@@ -24,7 +24,7 @@ export const useUserProfileComments = () => {
             if (!user) {
                 return;
             }
-            const response = await getUserProfileComments();
+            const response = await getUserProfileComments(user._id as string);
             if (response && response.data) {
                 const commentsData = response.data;
                 console.log(commentsData);

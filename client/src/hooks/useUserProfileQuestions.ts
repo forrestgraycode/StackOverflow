@@ -22,7 +22,7 @@ export const useUserProfileQuestions = () => {
     }
 
     try {
-      const response = await getUserProfileQuestions(user.username, user._id);
+      const response = await getUserProfileQuestions(user._id);
       if (response && response.data) {
         const questionsData = response.data;
         setQuestions(questionsData.questions);

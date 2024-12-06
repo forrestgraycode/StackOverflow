@@ -11,9 +11,14 @@ export const validateSessionUser = (
   
     const sessionUserId = req.session.user._id;
     const requestId = req.params.id;
+
+    if (!requestId || requestId === undefined) {
+        return res.status(403).json({message: "Forbidden: No input ID parameter to authenticate session."});
+    }
+    console.log("request Id: ", requestId, " Session Id: ", sessionUserId);
   
     if (requestId && requestId !== sessionUserId) {
-        res.status(403).json({message: "Forbidden: User does not match session user"});
+        return res.status(403).json({message: "Forbidden: User does not match session user"});
     }
     console.log("User validated");
     next();

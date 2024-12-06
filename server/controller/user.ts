@@ -109,10 +109,15 @@ router.get("/session", async (req, res) => {
  * @returns the session user's questions, or an error if retrieval fails
  */
 router.get(
-  "/getQuestions/:username/:id",
+  "/getQuestions/:id",
   validateSessionUser,
   async (req, res) => {
-    const { username } = req.params;
+
+    if (!req.session.user?.username) {
+        throw new Error("User is not logged in or username is undefined");
+      }
+
+    const username: string = req.session.user?.username;
     try {
       const questions = await getUserProfileQuestions(username);
       return res.status(200).json({ questions });
@@ -206,7 +211,7 @@ router.post("/editQuestion/:id", validateSessionUser, async (req, res) => {
  * @returns the session user's questions, or an error if retrieval fails
  */
 router.get(
-  "/getComments",
+  "/getComments/:id",
   validateSessionUser,
   async (req, res) => {
     const sessionUser = req.session.user;
@@ -252,7 +257,7 @@ router.post("/editComment", validateSessionUser, async (req, res) => {
       });
     }
   } catch (err: any) {
-    console.error("Error editing question: ", err.message);
+    console.error("Error editing comment: ", err.message);
     return res.status(500).json({
       success: false,
       message: "Internal server error",
