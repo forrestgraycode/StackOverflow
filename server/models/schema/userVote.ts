@@ -22,14 +22,9 @@ const UserVoteSchema = new mongoose.Schema(
             ref: 'Question',
             required: true,
         },
-        // userId: {
-        //     type: mongoose.Schema.Types.ObjectId,
-        //     ref: 'User',
-        //     required: true,
-        // },
-        //TODO: make this userId into User
         userId: {
-            type: String,
+            type: mongoose.Schema.Types.ObjectId,
+            ref: 'User',
             required: true,
         },
         vote_type: {
