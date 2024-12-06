@@ -52,6 +52,7 @@ interface QuestionVoteResponseType {
 }
 
 interface Question {
+  _id?: string
   answers: {
     text: string;
     ans_by: string;
@@ -61,6 +62,10 @@ interface Question {
     text: string;
     commenter: string;
     comment_date_time: string;
+  }[];
+  tags: {
+    _id: string;
+    name: string;
   }[];
   title: string;
   views: number;

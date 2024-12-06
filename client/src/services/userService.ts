@@ -4,12 +4,17 @@ import { api, REACT_APP_API_URL } from "./config";
 
 const USER_API_URL = `${REACT_APP_API_URL}/user`;
 
+/**
+ * Logs a user into the system
+ * @param username {string} the user's username
+ * @param password {string} the user's password
+ * @returns {User | {message: string}} Either the user object of an error message
+ */
 const loginUser = async (username: string, password: string) => {
   const user = { username, password };
   try {
     const response = await api.post(`${USER_API_URL}/login`, user);
     if (response.status >= 200 && response.status < 300) {
-      console.log(response);
       return response.data.user;
     } else {
       console.error("Login failed with status:", response.status);
@@ -21,6 +26,10 @@ const loginUser = async (username: string, password: string) => {
   }
 };
 
+/**
+ * Logs a user out of the system, and invalidates their user session
+ * @returns {AxiosResponse | {message: string}} Either the response from the server application or an error message
+ */
 const logoutUser = async () => {
   try {
     const response = await api.post(`${USER_API_URL}/logout`);
@@ -35,6 +44,13 @@ const logoutUser = async () => {
   }
 };
 
+/**
+ * Registers a user into the system and returns a new user object
+ * @param username {string} the user's username
+ * @param email {string} the user's email
+ * @param password {string} the user's password
+ * @returns {User | {message: "string"}} Either the new user object, or an error message if creation fails
+ */
 const signUpUser = async (
   username: string,
   email: string,
@@ -59,6 +75,10 @@ const signUpUser = async (
   }
 };
 
+/**
+ * Checks for a pre-existing user session on the application's initial render
+ * @returns {User | null} Either the session's user or null if there is no user
+ */
 const checkForUserSession = async () => {
   try {
     const response = await api.get(`${USER_API_URL}/session`);
@@ -74,14 +94,63 @@ const checkForUserSession = async () => {
   }
 };
 
-const getUserProfileQuestions = async (username: string, id: string | undefined): Promise<AxiosResponse<Question[]>> => {
+/**
+ * Fetches all questions created by the user to display on their user profile
+ * @param username {string} the user's username
+ * @param id {string} the user's id for route validation
+ * @returns {Promise} A promise containing a list of questions
+ */
+const getUserProfileQuestions = async (
+  username: string,
+  id: string | undefined
+): Promise<AxiosResponse<{ questions: Question[] }>> => {
+  try {
+    const response = await api.get(
+      `${USER_API_URL}/getQuestions/${username}/${id}`
+    );
+    return response;
+  } catch (err: any) {
+    console.error("Error fetching user profile questions: ", err.message);
+    return Promise.reject(err);
+  }
+};
+
+/**
+ * Deletes a question from the system
+ * @param userId {string} the user's userId
+ * @param qid {string} the question's id
+ * @returns {Promise} 
+ */
+const deleteUserQuestion = async (userId: string, qid: string) => {
+  try {
+    const response = await api.delete(
+      `${USER_API_URL}/deleteQuestion/${userId}?id=${qid}`
+    );
+    if (response.data.success) {
+      return response.data;
+    }
+  } catch (err: any) {
+    console.error("Error deleting question: ", err.message);
+  }
+};
+
+const editUserQuestion = async (title: string, text: string, qid: string, userId: string) => {
     try {
-        const response = await api.get(`${USER_API_URL}/getQuestions/${username}/${id}`);
-        return response;
+        const response = await api.post(`${USER_API_URL}/editQuestion/${userId}`, {title, text, qid});
+        if (response.data.success) {
+            return response.data;
+        }
     } catch (err: any) {
-        console.error("Error fetching user profile questions: ", err.message);
-        return Promise.reject(err);
+        console.error("Error editing question: ", err.message);
     }
 }
 
-export { loginUser, logoutUser, signUpUser, checkForUserSession, getUserProfileQuestions };
+export {
+  loginUser,
+  logoutUser,
+  signUpUser,
+  checkForUserSession,
+  getUserProfileQuestions,
+  deleteUserQuestion,
+  editUserQuestion
+};

@@ -2,6 +2,10 @@ import { useState } from "react";
 import { useAuth } from "../tool/AuthContext";
 import { signUpUser } from "../services/userService";
 
+/**
+ * A hook that handles the form state for signing up a user
+ * @returns An object containing the form field values, and their state setter functions
+ */
 export const useSignupUser = () => {
   const { user, handleLoginUser } = useAuth();
   const [username, setUsername] = useState<string>("");
