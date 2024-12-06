@@ -128,7 +128,7 @@ const getUserProfileComments = async (
 ): Promise<AxiosResponse<{ comments: Comment[] }>> => {
   try {
     const response = await api.get(
-      `${USER_API_URL}/getComments/${username}/${id}`
+      `${USER_API_URL}/getComments`
     );
     return response;
   } catch (err: any) {
