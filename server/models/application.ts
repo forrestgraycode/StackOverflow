@@ -649,6 +649,59 @@ const getUserProfileComments = async (username: string) => {
   }
 };
 
+/**
+ * Handles the editing/updating of a user's comment within the system
+ * @param text {string} body text to update
+ * @param id {string} comment id to use for finding the question
+ * @returns {Object} An object containing a success indicator, the updated comment, and a message
+ */
+const editUserComment = async (text: string, commentId: string) => {
+  try {
+    const updatedComment = await Comments.findByIdAndUpdate(
+      commentId,
+      { text: text },
+      { new: true }
+    );
+
+    if (!updatedComment) {
+      return { success: false, message: "Comment not found" };
+    }
+    return {
+      success: true,
+      message: "Comment updated successfully",
+      data: updatedComment,
+    };
+
+  } catch (err: any) {
+    console.error("Error updating comment: ", err.message);
+    return { message: err.message };
+  }
+};
+
+
+/**
+ * Handles the deletion of a user's comment
+ * @param qid the id of the comment to be deleted
+ */
+const deleteUserComment = async (commentId: string) => {
+  try {
+    const result = await Comments.findByIdAndDelete(commentId);
+    console.log("in application: ", result);
+    if (!result) {
+      return { success: false, message: "Comment not found" };
+    }
+    return {
+      success: true,
+      message: "Comment deleted successfully",
+      data: result,
+    };
+  } catch (error: any) {
+    console.error("Error deleting comment: ", error);
+    return { message: error.message };
+  }
+};
+
+
 export {
   addTag,
   getQuestionsByOrder,
@@ -669,4 +722,6 @@ export {
   fetchQuestionUserVote,
   fetchAndChangeQuestionVotes,
   getUserProfileComments,
+  editUserComment,
+  deleteUserComment,
 };
