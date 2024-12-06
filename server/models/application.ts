@@ -217,8 +217,7 @@ const fetchAndChangeQuestionVotes = async (
     // Fetch the user's existing vote for the question
     let voteIncrement = 0;
 
-    const userVote = await UserVote.findOne({ questionId: qid, userId }).exec();
-
+    const userVote = await UserVote.findOne({ questionId: qid, userId }).populate("vote_type").exec();
     if (userVote?.vote_type === "up") {
       if (vote_type === null) voteIncrement = -1; //clears it
       else if (vote_type === "down") voteIncrement = -2; // change to downvote
@@ -231,13 +230,24 @@ const fetchAndChangeQuestionVotes = async (
       //user never votes for it
       if (vote_type === "up") voteIncrement = +1; //upvote
       else if (vote_type === "down") voteIncrement = -1; //downvote
+      else { 
+        console.log("clear it");
+        console.log(userVote?.vote_type);
+        console.log(vote_type);
+      }
+    } else {
+      if (vote_type === "up") voteIncrement = +1; //upvote
+      else if (vote_type === "down") voteIncrement = -1; //downvote
     }
 
     // Update user's vote in UserVote collection
     if (vote_type) {
       if (!userVote) {
         // If no vote exists, create a new one
-        await UserVote.create({ questionId: qid, userId, voteType: vote_type });
+        const newUserVote = await UserVote.create({ questionId: qid, userId, vote_type: vote_type });
+        console.log("this is the new user");
+        console.log(newUserVote);
+        await newUserVote.save();
       } else {
         // Update the existing vote
         if (userVote.vote_type === vote_type) {
@@ -282,7 +292,6 @@ const fetchQuestionUserVote = async (
     if (result == null) {
       return null;
     }
-    console.log("this is the result: ", result);
     return result; //if it's null that means vote was never set
   } catch {
     return {
