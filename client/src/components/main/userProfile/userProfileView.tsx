@@ -1,7 +1,9 @@
 import { useUserProfileQuestions } from "../../../hooks/useUserProfileQuestions";
 import { useUserProfileComments } from "../../../hooks/useUserProfileComments";
+import { useUserProfileLikedQuestions } from "../../../hooks/useUserProfileLikedQuestions";
 import QuestionCard from "./components/questionCard";
 import CommentCard from "./components/commentCard";
+import VoteCard from "./components/voteCard";
 import "./userProfileView.css";
 import { Question, Comment } from "../../../types/entityTypes";
 
@@ -12,6 +14,8 @@ interface UserProfileProps {
 }
 
 const UserProfileView = ({ handleEditQuestion, handleEditComment, returnToProfile }: UserProfileProps) => {
+  const { likedQuestions, loadingLikedQuestions} = useUserProfileLikedQuestions();
+
   const { questions, user, loading, handleDeleteQuestion } =
     useUserProfileQuestions();
 
@@ -29,6 +33,7 @@ const UserProfileView = ({ handleEditQuestion, handleEditComment, returnToProfil
         </span>
       </div>
 
+      <div> Posted Questions </div>
       <div className="row">
         {loading || questions.length === 0 ? (
           <div className="col-12">
@@ -47,6 +52,7 @@ const UserProfileView = ({ handleEditQuestion, handleEditComment, returnToProfil
         )}
       </div>
 
+      <div> Comments </div>
       <div className="row">
         {loadingComments || comments.length === 0 ? (
           <div className="col-12">
@@ -64,6 +70,23 @@ const UserProfileView = ({ handleEditQuestion, handleEditComment, returnToProfil
           ))
         )}
       </div>
+
+      <div> Liked Questions </div>
+      <div className="row">
+        {loadingLikedQuestions || likedQuestions.length === 0 ? (
+          <div className="col-12">
+            <p className="text-muted text-center">No liked questions available.</p>
+          </div>
+        ) : (
+          likedQuestions.map((likedQuestion, index) => (
+            <VoteCard
+              key={index}
+              likedQuestion={likedQuestion}
+            />
+          ))
+        )}
+      </div>
+
 
 
     </div>

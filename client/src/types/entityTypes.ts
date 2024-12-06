@@ -136,5 +136,5 @@ export type {
   QuestionVoteResponseType,
   TagResponseType,
   User,
-  Comment
+  Comment,
 };

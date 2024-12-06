@@ -196,6 +196,26 @@ const editUserComment = async (text: string, commentId: string) => {
     }
 }
 
+/**
+ * Fetches all liked questions created by the user to display on their user profile
+ * @param username {string} the user's username
+ * @param id {string} the user's id for route validation
+ * @returns {Promise} A promise containing a list of liked questions
+ */
+const getUserProfileLikedQuestions = async (
+): Promise<AxiosResponse<{ likedQuestions: Question[] }>> => {
+  try {
+    const response = await api.get(
+      `${USER_API_URL}/getLikedQuestions`
+    );
+    console.log("this is what was returned ", response.data);
+    return response;
+  } catch (err: any) {
+    console.error("Error fetching user profile liked questions: ", err.message);
+    return Promise.reject(err);
+  }
+};
+
 export {
   loginUser,
   logoutUser,
@@ -207,4 +227,5 @@ export {
   getUserProfileComments,
   deleteUserComment,
   editUserComment,
+  getUserProfileLikedQuestions,
 };
