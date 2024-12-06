@@ -58,6 +58,12 @@ const handleAddCommentToQuestion = async (qid: string, comment: IComment) => {
  */
 const addComment = async (req: AddCommentRequest, res:AddCommentResponse) => {
     try {
+    const userId = req.session?.user?._id;
+    console.log("get user id:, ", userId);
+    if (!userId) {
+        return res.status(401).send('Unauthorized: User not logged in');
+    }
+
     // Validate request body
     const { isValid } = validateRequestBody(req.body);
     if (!isValid) {

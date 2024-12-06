@@ -171,13 +171,12 @@ const getQuestionById = async (req: GetQuestionByIdRequest, res: QuestionAPIResp
  */
 const updateQuestionVotes = async (req: UpdateQuestionVoteRequest, res: QuestionAPIResponse) => {
   try {
-    //TODO: change userId to request session user id
     // Validate that the user is logged in
-    const userId = "User1"
-    // const userId = req.session?.userId;
-    // if (!userId) {
-    //   return res.status(401).send('Unauthorized: User not logged in');
-    // }
+    const userId = req.session?.user?._id;
+    console.log("this is the user id from session: ", userId);
+    if (!userId) {
+      return res.status(401).send('Unauthorized: User not logged in');
+    }
 
     // Validate the GET request body
     const {isValid} = validateVoteRequestParamsBody(req.params, req.body);
@@ -204,25 +203,21 @@ const updateQuestionVotes = async (req: UpdateQuestionVoteRequest, res: Question
  */
 const getQuestionUserVote = async (req: GetQuestionByIdRequest, res: VoteTypeResponse) => {
   try {
-    //TODO: change userId to request session user id
-    console.log("inside the question controller");
     // Validate that the user is logged in
-    const userId = "User1"
-    // const userId = req.session?.userId;
-    // if (!userId) {
-    //   return res.status(401).send('Unauthorized: User not logged in');
-    // }
+    const userId = req.session?.user?._id;
+    console.log("get user id:, ", userId);
+    if (!userId) {
+      return res.status(401).send('Unauthorized: User not logged in');
+    }
 
     // Validate the GET request body
     const {isValid} = validateGetByIdRequest(req.params);
-    console.log("is valid params");
     if(!isValid) {
       return res.status(400).send('Failed to get question by id');
     }
     const {qid} = req.params;
 
     const vote_type = await handleGetQuestionUserVote(qid, userId);
-    console.log("got the question");
     // Add a delay for testing purposes
     res.status(200).json(vote_type);
   } catch {

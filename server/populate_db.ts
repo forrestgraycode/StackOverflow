@@ -99,8 +99,8 @@ const populate = async () => {
     const c3 = await commentCreate(C3_TXT, 'desporous', new Date('2023-11-20T03:24:42'));
     
     const q1 = await questionCreate(Q1_DESC, Q1_TXT, [t1, t2], [a1, a2], [], 'Joji John', new Date('2022-01-20T03:00:00'), 10, 0);
-    const q2= await questionCreate(Q2_DESC, Q2_TXT, [t3, t4, t2], [a3, a4, a5],[],  'saltyPeter', new Date('2023-01-10T11:24:30'), 121, 3);
-    const q3= await questionCreate(Q3_DESC, Q3_TXT, [t5, t6], [a6, a7], [], 'monkeyABC', new Date('2023-02-18T01:02:15'), 200, -1);
+    const q2= await questionCreate(Q2_DESC, Q2_TXT, [t3, t4, t2], [a3, a4, a5],[],  'saltyPeter', new Date('2023-01-10T11:24:30'), 121, 0);
+    const q3= await questionCreate(Q3_DESC, Q3_TXT, [t5, t6], [a6, a7], [], 'monkeyABC', new Date('2023-02-18T01:02:15'), 200, 0);
     const q4= await questionCreate(Q4_DESC, Q4_TXT, [t3, t4, t5], [a8], [c1, c2, c3], 'elephantCDE', new Date('2023-03-10T14:28:01'), 103, 0);
     
     await userCreate("User1", "User1@gmail.com", "123456", [], [], []);

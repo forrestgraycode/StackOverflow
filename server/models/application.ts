@@ -220,31 +220,52 @@ const fetchAndChangeQuestionVotes = async (
     const userVote = await UserVote.findOne({ questionId: qid, userId }).exec();
 
     if (userVote?.vote_type === "up") {
+      console.log("1st one");
       if (vote_type === null) voteIncrement = -1; //clears it
       else if (vote_type === "down") voteIncrement = -2; // change to downvote
     } else if (userVote?.vote_type === "down") {
+      console.log("2nd one ");
       if (vote_type === "up") {
         voteIncrement = +2;
       } //change to upvote
       else if (vote_type === null) voteIncrement = +1; // clears it
     } else if (userVote?.vote_type === null) {
       //user never votes for it
+      console.log("3rd one");
       if (vote_type === "up") voteIncrement = +1; //upvote
       else if (vote_type === "down") voteIncrement = -1; //downvote
+      else { 
+        console.log("clear it");
+        console.log(userVote?.vote_type);
+        console.log(vote_type);
+      }
+    } else {
+      if (vote_type === "up") voteIncrement = +1; //upvote
+      else if (vote_type === "down") voteIncrement = -1; //downvote
+      console.log("what is this conditional?=========");
+      console.log(userVote);
+      console.log(userVote?.vote_type);
+      console.log(vote_type);
+      console.log("end conditional?=========");
     }
 
     // Update user's vote in UserVote collection
     if (vote_type) {
       if (!userVote) {
+        console.log("this is the vote type makign a new uservote : ", vote_type);
         // If no vote exists, create a new one
-        await UserVote.create({ questionId: qid, userId, voteType: vote_type });
+        const newUserVote = await UserVote.create({ questionId: qid, userId, voteType: vote_type });
+        await newUserVote.save();
+        console.log("Made a new uservote");
       } else {
         // Update the existing vote
         if (userVote.vote_type === vote_type) {
           // Clear the vote
+          console.log("update existing vote to clear");
           userVote.vote_type = null;
           await userVote.save();
         } else {
+          console.log("changing vote to opposite");
           userVote.vote_type = vote_type;
           await userVote.save();
         }
@@ -252,6 +273,7 @@ const fetchAndChangeQuestionVotes = async (
     } else {
       // Clear the user's vote if vote_type is null
       if (userVote) {
+        console.log("not sure what this is ")
         userVote.vote_type = null;
         await userVote.save();
       }
@@ -282,7 +304,6 @@ const fetchQuestionUserVote = async (
     if (result == null) {
       return null;
     }
-    console.log("this is the result: ", result);
     return result; //if it's null that means vote was never set
   } catch {
     return {
