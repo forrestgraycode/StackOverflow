@@ -21,12 +21,9 @@ export const useUserProfileComments = () => {
     useEffect(() => {
         const fetchComments = async () => {
             try {
-
             if (!user) {
                 return;
             }
-            console.log("INSIDE FETCH COMMENTS");
-
             const response = await getUserProfileComments();
             if (response && response.data) {
                 const commentsData = response.data;
@@ -35,28 +32,24 @@ export const useUserProfileComments = () => {
                 setLoading(false);
                 console.log(comments);
             }
-            console.log("INSIDE FETCH THIS IS RESPONSE:" , response);
-        
             } catch (error: any) {
                 console.error("Error feetching comments: ", error.message);
             }
         };
         fetchComments();
-        console.log("LET'S GET THE COMMENTS");
-
     }, []);
 
     
     /**
-     * Handles the deletion of a question that's executed from the user profile
-     * @param qid the id of the question to delete
+     * Handles the deletion of a comment that's executed from the user profile
+     * @param qid the id of the comment to delete
      * @param userId the id of the user for route validation on the backend
      */
-    const handleDeleteComment = async (qid: string, userId:string) => {
+    const handleDeleteComment = async (commentId: string) => {
         try {
-            const response = await deleteUserComment(userId, qid)
+            const response = await deleteUserComment(commentId)
             if (response.success) {
-                setComments(comments.filter((comment) => comment._id !== qid));
+                setComments(comments.filter((comment) => comment._id !== commentId));
             }
         } catch (err: any) {
             console.error("Error deleting question: " , err.message);

@@ -15,7 +15,6 @@ const CommentCard = ({ comment, handleDelete, handleEditComment, returnToProfile
         <div className="col-12 mb-3 qCard">
         <div className="card shadow-sm">
             <div className="card-body">
-            <h4 className="card-title fw-bold">{comment._id}</h4>
             <p className="card-text">{comment.text}</p>
             
             <div className="d-flex justify-content-end">

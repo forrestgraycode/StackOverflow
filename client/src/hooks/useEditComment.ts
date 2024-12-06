@@ -38,7 +38,6 @@ export const useEditComment = (
         const commentResponse = await editUserComment(
             text,
             comment._id as string,
-            user._id as string
         );
         
         if (commentResponse.success) {

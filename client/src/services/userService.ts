@@ -161,10 +161,10 @@ const deleteUserQuestion = async (userId: string, qid: string) => {
  * @param qid {string} the question's id
  * @returns {Promise} 
  */
-const deleteUserComment = async (userId: string, commentId: string) => {
+const deleteUserComment = async (commentId: string) => {
   try {
     const response = await api.delete(
-      `${USER_API_URL}/deleteComment/${userId}?id=${commentId}`
+      `${USER_API_URL}/deleteComment/${commentId}`
     );
     if (response.data.success) {
       return response.data;
@@ -185,9 +185,9 @@ const editUserQuestion = async (title: string, text: string, qid: string, userId
     }
 }
 
-const editUserComment = async (text: string, commentId: string, userId: string) => {
+const editUserComment = async (text: string, commentId: string) => {
     try {
-        const response = await api.post(`${USER_API_URL}/editComment/${userId}`, {text, commentId});
+        const response = await api.post(`${USER_API_URL}/editComment`, {text, commentId});
         if (response.data.success) {
             return response.data;
         }
