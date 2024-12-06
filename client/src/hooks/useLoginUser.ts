@@ -2,12 +2,16 @@ import { useState, ChangeEvent } from "react";
 import { loginUser } from "../services/userService";
 import { useAuth } from "../tool/AuthContext";
 
+/**
+ * A hook to handle logging in a user
+ * @returns An object containing the user, password, error messages, and their setter functions
+ */
 export const useLoginUser = () => {
   const [username, setUsername] = useState<string>("");
   const [password, setPassword] = useState<string>("");
   const [usernameErr, setUsernameErr] = useState<string>("");
   const [passwordErr, setPasswordErr] = useState<string>("");
-  const { user, handleLoginUser } = useAuth();
+  const { handleLoginUser } = useAuth();
 
   const handleLogin = async (setPage: () => void) => {
     let isValid = true;

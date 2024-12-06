@@ -1,5 +1,6 @@
-import React, { createContext, useContext, useState, ReactNode } from "react";
+import React, { createContext, useContext, useState, ReactNode, useEffect } from "react";
 import { User } from "../types/entityTypes";
+import { checkForUserSession } from "../services/userService";
 
 interface AuthContextProps {
   user: User | null;
@@ -18,6 +19,15 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   };
 
   const handleLogoutUser = () => setUser(null);
+
+  useEffect(() => {
+    const fetchUserData = async () => {
+        const userData = await checkForUserSession();
+        setUser(userData);
+    }
+
+    fetchUserData();
+  }, [])
 
   return (
     <AuthContext.Provider value={{ user, handleLoginUser, handleLogoutUser }}>

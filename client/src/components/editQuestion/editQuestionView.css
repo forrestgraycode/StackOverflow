@@ -1,0 +1,11 @@
+.cancelBtn {
+    border: none;
+    padding-top: 7px;
+    padding-bottom: 7px;
+    padding-right: 15px;
+    padding-left: 15px;
+}
+
+.submitBtn {
+    margin-right: 5px;
+}

@@ -1,6 +1,8 @@
 import express from "express";
 import { validateSessionUser } from "../utils/validateSessionUser";
 import {
+  deleteUserQuestion,
+  editUserQuestion,
   getUserProfileQuestions,
   loginUser,
   registerUser,
@@ -82,6 +84,13 @@ router.post("/signup", async (req, res) => {
   }
 });
 
+/**
+ * GET request to check for a user session
+ * @param req the request object
+ * @param res the GET request's response
+ * @returns the session user, or an error if session retrieval fails
+ */
+
 router.get("/session", async (req, res) => {
   if (req.session.user) {
     return res.status(200).json({ user: req.session.user });
@@ -90,13 +99,99 @@ router.get("/session", async (req, res) => {
   }
 });
 
-router.get("/getQuestions/:username/:id", validateSessionUser, async (req, res) => {
-  const { username } = req.params;
+/**
+ * GET request for a user's questions
+ * @param req the request object
+ * @param res the GET request's response
+ * @returns the session user's questions, or an error if retrieval fails
+ */
+router.get(
+  "/getQuestions/:username/:id",
+  validateSessionUser,
+  async (req, res) => {
+    const { username } = req.params;
+    try {
+      const questions = await getUserProfileQuestions(username);
+      return res.status(200).json({ questions });
+    } catch (err: any) {
+      return res.status(404).json({ message: err.message });
+    }
+  }
+);
+
+/**
+ * DELETE request for a user's question
+ * @param req the request object
+ * @param res the DELETE request's response
+ * @returns A response object indicating success or failure of the operation
+ */
+router.delete("/deleteQuestion/:id", validateSessionUser, async (req, res) => {
+  const id = req.query.id as string;
+
+  if (!id) {
+    return res.status(404).json({ message: "Question ID query is required" });
+  }
+
   try {
-    const questions = await getUserProfileQuestions(username);
-    return res.status(200).json({ questions });
+    const result = await deleteUserQuestion(id);
+
+    if (result.data) {
+      return res.status(200).json({
+        success: true,
+        message: result.message,
+        data: result.data,
+      });
+    } else {
+      return res.status(404).json({
+        success: false,
+        message: result.message,
+      });
+    }
   } catch (err: any) {
-    return res.status(404).json({ message: err.message });
+    console.error("Error in deleteQuestion route:", err);
+    return res.status(500).json({
+      success: false,
+      message: "Internal server error",
+      error: err.message,
+    });
+  }
+});
+
+/**
+ * POST request to edit a user's question
+ * @param req the request object
+ * @param res the POST request's response
+ * @returns the edited question, or an error if the operation fails
+ */
+router.post("/editQuestion/:id", validateSessionUser, async (req, res) => {
+  const { title, text, qid } = req.body;
+  if (!qid || !title || !text) {
+    return res
+      .status(404)
+      .json({ message: "Title, text, and qid required for operation" });
+  }
+
+  try {
+    const result = await editUserQuestion(title, text, qid);
+    if (result.data) {
+      return res.status(200).json({
+        success: true,
+        message: result.message,
+        data: result.data,
+      });
+    } else {
+      return res.status(404).json({
+        success: false,
+        message: result.message,
+      });
+    }
+  } catch (err: any) {
+    console.error("Error editing question: ", err.message);
+    return res.status(500).json({
+      success: false,
+      message: "Internal server error",
+      error: err.message,
+    });
   }
 });
 

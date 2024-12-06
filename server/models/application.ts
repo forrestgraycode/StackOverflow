@@ -206,8 +206,8 @@ const fetchAndIncrementQuestionViewsById = async (
  */
 const fetchAndChangeQuestionVotes = async (
   qid: string,
-  userId: string, 
-  vote_type: 'up' | 'down' | null,
+  userId: string,
+  vote_type: "up" | "down" | null
 ): Promise<ErrorWrapped<IQuestion | null>> => {
   let r: IQuestion | null = null;
   if (!qid || qid === "") {
@@ -218,20 +218,21 @@ const fetchAndChangeQuestionVotes = async (
     let voteIncrement = 0;
 
     const userVote = await UserVote.findOne({ questionId: qid, userId }).exec();
-    
-    if(userVote?.vote_type === 'up') {
-      if(vote_type === null) voteIncrement = -1; //clears it
-      else if (vote_type === 'down') voteIncrement = -2; // change to downvote
-    } 
-    else if(userVote?.vote_type === 'down'){
-      if(vote_type === 'up') {voteIncrement = +2;} //change to upvote
+
+    if (userVote?.vote_type === "up") {
+      if (vote_type === null) voteIncrement = -1; //clears it
+      else if (vote_type === "down") voteIncrement = -2; // change to downvote
+    } else if (userVote?.vote_type === "down") {
+      if (vote_type === "up") {
+        voteIncrement = +2;
+      } //change to upvote
       else if (vote_type === null) voteIncrement = +1; // clears it
+    } else if (userVote?.vote_type === null) {
+      //user never votes for it
+      if (vote_type === "up") voteIncrement = +1; //upvote
+      else if (vote_type === "down") voteIncrement = -1; //downvote
     }
-    else if(userVote?.vote_type === null){ //user never votes for it
-      if(vote_type === 'up') voteIncrement = +1; //upvote
-      else if (vote_type === 'down') voteIncrement = -1; //downvote
-    }
-    
+
     // Update user's vote in UserVote collection
     if (vote_type) {
       if (!userVote) {
@@ -257,7 +258,7 @@ const fetchAndChangeQuestionVotes = async (
     }
     const question = await Questions.findOneAndUpdate(
       { _id: qid },
-      { $inc: { votes: voteIncrement } },    
+      { $inc: { votes: voteIncrement } },
       { new: true } //TODO: check if we need this
     )
       .populate("answers")
@@ -276,15 +277,17 @@ const fetchQuestionUserVote = async (
   userId: string
 ): Promise<ErrorWrapped<IUserVote | null>> => {
   let result: IUserVote | null = null;
-  try{
-    result = await UserVote.findOne({questionId: qid, userId}).exec();
-    if(result == null) {
+  try {
+    result = await UserVote.findOne({ questionId: qid, userId }).exec();
+    if (result == null) {
       return null;
     }
-    console.log("this is the result: ",  result);
-    return result; //if it's null that means vote was never set 
+    console.log("this is the result: ", result);
+    return result; //if it's null that means vote was never set
   } catch {
-    return {error : "Failed getting the vote for this userId for this question"}
+    return {
+      error: "Failed getting the vote for this userId for this question",
+    };
   }
 };
 
@@ -508,6 +511,13 @@ const loginUser = async (
   }
 };
 
+/**
+ * Registers a new user into the system and persists their information into the database
+ * @param username The new user's username
+ * @param password The new user's password
+ * @param email The new user's email
+ * @returns {IUser} The newly created user
+ */
 const registerUser = async (
   username: string,
   password: string,
@@ -541,10 +551,16 @@ const registerUser = async (
     return { message: `Error registering new user: ${err.message}` };
   }
 };
-
+/**
+ * Fetches a user's questions for displaying on their profile page
+ * @param username The user's username to execute the DB query
+ * @returns {IQuestion[]} A list of questions queried from the database
+ */
 const getUserProfileQuestions = async (username: string) => {
   try {
-    const questions: IQuestion[] = await Questions.find({ asked_by: username });
+    const questions: IQuestion[] = await Questions.find({
+      asked_by: username,
+    }).populate("tags");
     if (!questions) {
       throw new Error("No questions found with input parameters");
     }
@@ -552,6 +568,53 @@ const getUserProfileQuestions = async (username: string) => {
   } catch (err: any) {
     console.error("Error fetching questions for user profile: ", err.message);
     return { message: `Error fetching questions for profile: ${err.message}` };
+  }
+};
+
+/**
+ * Handles the deletion of a user's question
+ * @param qid the id of the question to be deleted
+ */
+const deleteUserQuestion = async (qid: string) => {
+  try {
+    const result = await Questions.findByIdAndDelete(qid);
+    if (!result) {
+      return { message: "Question not found" };
+    }
+    return { message: "Question deleted successfully", data: result };
+  } catch (error: any) {
+    console.error("Error deleting question: ", error);
+    return { message: error.message };
+  }
+};
+
+/**
+ * Handles the editing/updating of a user's question within the system
+ * @param title {string} title text to update
+ * @param text {string} body text to update
+ * @param id {string} question id to use for finding the question
+ * @returns {Object} An object containing a success indicator, the new question, and a message
+ */
+const editUserQuestion = async (title: string, text: string, id: string) => {
+  try {
+    const updatedQuestion = await Questions.findByIdAndUpdate(
+      id,
+      { title, text },
+      { new: true }
+    );
+
+    if (!updatedQuestion) {
+      return { success: false, message: "Question not found" };
+    }
+
+    return {
+      success: true,
+      message: "Question updated successfully",
+      data: updatedQuestion,
+    };
+  } catch (err: any) {
+    console.error("Error updating question: ", err.message);
+    return { message: err.message };
   }
 };
 
@@ -570,6 +633,8 @@ export {
   loginUser,
   registerUser,
   getUserProfileQuestions,
+  deleteUserQuestion,
+  editUserQuestion,
   fetchQuestionUserVote,
-  fetchAndChangeQuestionVotes
+  fetchAndChangeQuestionVotes,
 };
