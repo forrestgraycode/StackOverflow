@@ -649,6 +649,36 @@ const getUserProfileComments = async (username: string) => {
   }
 };
 
+/**
+ * Handles the editing/updating of a user's comment within the system
+ * @param text {string} body text to update
+ * @param id {string} comment id to use for finding the question
+ * @returns {Object} An object containing a success indicator, the updated comment, and a message
+ */
+const editUserComment = async (text: string, commentId: string) => {
+  try {
+    const updatedComment = await Comments.findByIdAndUpdate(
+      commentId,
+      { text: text },
+      { new: true }
+    );
+
+    if (!updatedComment) {
+      return { success: false, message: "Comment not found" };
+    }
+    return {
+      success: true,
+      message: "Question updated successfully",
+      data: updatedComment,
+    };
+
+  } catch (err: any) {
+    console.error("Error updating comment: ", err.message);
+    return { message: err.message };
+  }
+};
+
+
 export {
   addTag,
   getQuestionsByOrder,
@@ -669,4 +699,5 @@ export {
   fetchQuestionUserVote,
   fetchAndChangeQuestionVotes,
   getUserProfileComments,
+  editUserComment,
 };

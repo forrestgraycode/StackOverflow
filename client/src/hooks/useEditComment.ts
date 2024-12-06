@@ -39,8 +39,8 @@ export const useEditComment = (
             text,
             comment._id as string,
         );
-        
-        if (commentResponse.success) {
+        console.log("this is the comment response: ", commentResponse);
+        if (commentResponse) {
             returnToProfile();
         } else {
             console.log("oop server error during update");
