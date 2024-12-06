@@ -13,16 +13,16 @@ const AnswerHeader = ({
   title,
   handleNewQuestion,
 }: AnswerHeaderProps) => {
-  return (
-    <div id="answersHeader" className="space_between right_padding">
-      <div className="bold_title">{ansCount} answers</div>
-      <div className="bold_title answer_question_title">{title}</div>
-      <button
-        className="bluebtn"
-        onClick={() => {
-          handleNewQuestion();
-        }}
-      >
+  return  (
+    <div
+      id="answersHeader"
+      className="d-flex justify-content-between align-items-center p-3"
+    >
+      <div className="fw-bold text-muted">{ansCount} answers</div>
+
+      <div className="fw-bold fs-5">{title}</div>
+
+      <button className="btn btn-primary" onClick={handleNewQuestion}>
         Ask a Question
       </button>
     </div>

@@ -45,3 +45,13 @@
 .downvote.active {
     color: red; /* Red for active downvote */
 }
+
+.votesCount {
+    display: flex;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.plusBtn {
+    margin-right: 0px;
+}

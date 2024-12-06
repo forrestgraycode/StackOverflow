@@ -1,4 +1,5 @@
 import { getMetaData } from "../../../tool";
+import { useState } from "react";
 import Answer from "./answer/answerView";
 import Comment from "./comment/commentView"
 import AnswerHeader from "./header/headerView";
@@ -22,13 +23,14 @@ const AnswerPage = ({
   handleNewComment
 }: AnswerPageProps) => {
   const { question } = useAnswerPage(qid);
+  const [activeTab, setActiveTab] = useState<"answers" | "comments">("answers");
 
   if (!question) {
     return null;
   }
 
   return (
-    <>
+    <div className="p-3 border rounded shadow-sm">
       <AnswerHeader
         ansCount={question.answers.length}
         title={question.title}
@@ -42,40 +44,70 @@ const AnswerPage = ({
         askby={question.asked_by}
         meta={getMetaData(new Date(question.ask_date_time))}
       />
-      {question.answers.map((a, idx) => (
-        <Answer
-          key={idx}
-          text={a.text}
-          ansBy={a.ans_by}
-          meta={getMetaData(new Date(a.ans_date_time))}
-        />
-      ))}
-      {question.comments.map((c, idx) => (
-        <Comment
-          key={idx}
-          text={c.text}
-          commenter={c.commenter}
-          meta={getMetaData(new Date(c.comment_date_time))}
-        />
-      ))}
-      <button
-        className="bluebtn ansButton"
-        onClick={() => {
-          handleNewAnswer();
-        }}
-      >
-        Add Answer
-      </button>
 
-      <button
-        className="bluebtn ansButton"
-        onClick={() => {
-          handleNewComment();
-        }}
-      >
-        Add Comment
-      </button>
-    </>
+      {/* Tab Navigation */}
+      <ul className="nav nav-tabs mb-3">
+        <li className="nav-item">
+          <button
+            className={`nav-link ${activeTab === "answers" ? "active" : ""}`}
+            onClick={() => setActiveTab("answers")}
+          >
+            Answers ({question.answers.length})
+          </button>
+        </li>
+        <li className="nav-item">
+          <button
+            className={`nav-link ${activeTab === "comments" ? "active" : ""}`}
+            onClick={() => setActiveTab("comments")}
+          >
+            Comments ({question.comments.length})
+          </button>
+        </li>
+      </ul>
+
+      {/* Tab Content */}
+      <div className="tab-content">
+        {/* Answers Tab */}
+        {activeTab === "answers" && (
+          <div className="tab-pane active">
+            {question.answers.map((a, idx) => (
+              <Answer
+                key={idx}
+                text={a.text}
+                ansBy={a.ans_by}
+                meta={getMetaData(new Date(a.ans_date_time))}
+              />
+            ))}
+            <button
+              className="btn btn-primary mt-3"
+              onClick={handleNewAnswer}
+            >
+              Add Answer
+            </button>
+          </div>
+        )}
+
+        {/* Comments Tab */}
+        {activeTab === "comments" && (
+          <div className="tab-pane active">
+            {question.comments.map((c, idx) => (
+              <Comment
+                key={idx}
+                text={c.text}
+                commenter={c.commenter}
+                meta={getMetaData(new Date(c.comment_date_time))}
+              />
+            ))}
+            <button
+              className="btn btn-primary mt-3"
+              onClick={handleNewComment}
+            >
+              Add Comment
+            </button>
+          </div>
+        )}
+      </div>
+    </div>
   );
 };
 
