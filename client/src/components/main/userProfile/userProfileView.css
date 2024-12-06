@@ -35,3 +35,7 @@
 .btn + .btn {
   margin-left: 2px;
 }
+
+.green {
+  color: green;
+}
