@@ -48,7 +48,6 @@ export const useUserProfileComments = () => {
     const handleDeleteComment = async (commentId: string) => {
         try {
             const response = await deleteUserComment(commentId);
-            console.log("this is handleDeleteComment: ", response);
             if (response.success) {
                 setComments(comments.filter((comment) => comment._id !== commentId));
             }

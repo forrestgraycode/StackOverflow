@@ -39,12 +39,10 @@ export const useEditComment = (
             text,
             comment._id as string,
         );
-        console.log("this is the comment response: ", commentResponse);
         if (commentResponse) {
             returnToProfile();
         } else {
-            console.log("oop server error during update");
-            // setTitleErr("Server error during update... Try again.");
+            setTextErr("Server error during update... Try again.");
         }
         } catch (err: any) {
         console.error("Error editing question: ", err.message);
