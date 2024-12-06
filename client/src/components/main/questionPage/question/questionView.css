@@ -48,3 +48,8 @@
 .question_meta {
     color: #bbbbbb;
 }
+
+.postTag {
+    padding: 10px;
+    cursor: pointer;
+}

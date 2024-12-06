@@ -1,5 +1,6 @@
 import "./orderButtonView.css";
 import { MessageFunctionType } from "../../../../../types/functionTypes";
+import { useState } from "react";
 
 /**
  * Props type for the OrderButton component
@@ -15,12 +16,14 @@ interface OrderButtonProps {
  * @returns 
  */
 const OrderButton = ({ message, setQuestionOrder }: OrderButtonProps) => {
+  const [isSelected, setIsSelected] = useState(false);
   return (
     <button
-      className="btn"
-      onClick={() => {
-        setQuestionOrder(message);
+      className={`btn ${isSelected ? "btn-secondary" : "btn-outline-primary"}`}
+      style={{
+        transition: "background-color 0.2s ease",
       }}
+      onClick={() => setQuestionOrder(message)}
     >
       {message}
     </button>
