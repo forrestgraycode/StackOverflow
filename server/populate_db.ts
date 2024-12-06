@@ -81,7 +81,8 @@ const populate = async () => {
 
     const u1 = await userCreate("User1", "User1@gmail.com", "123456", [], [], []);
     const u2 = await userCreate("User2", "User2@gmail.com", "123456", [], [], []);
-    
+    // const u3 = await userCreate("User1", "User3@gmail.com", "123456", [], [], []);
+
     if (!u1._id || !u2._id) {
       throw new Error("Invalid data: Missing _id for user");
     }
@@ -102,9 +103,9 @@ const populate = async () => {
     const a7 = await answerCreate(A7_TXT, 'mackson3332', new Date('2023-02-22T17:19:00'));
     const a8 = await answerCreate(A8_TXT, 'ihba001', new Date('2023-03-22T21:17:53'));
 
-    const c1 = await commentCreate(C1_TXT, u1._id, new Date('2023-11-20T03:24:42'));
-    const c2 = await commentCreate(C2_TXT, u1._id, new Date('2023-11-20T03:24:42'));
-    const c3 = await commentCreate(C3_TXT, u1._id, new Date('2023-11-20T03:24:42'));
+    const c1 = await commentCreate(C1_TXT, u1.username, new Date('2023-11-20T03:24:42'));
+    const c2 = await commentCreate(C2_TXT, u1.username, new Date('2023-11-20T03:24:42'));
+    const c3 = await commentCreate(C3_TXT, u1.username, new Date('2023-11-20T03:24:42'));
     
     const q1 = await questionCreate(Q1_DESC, Q1_TXT, [t1, t2], [a1, a2], [], 'Joji John', new Date('2022-01-20T03:00:00'), 10, -1);
     const q2= await questionCreate(Q2_DESC, Q2_TXT, [t3, t4, t2], [a3, a4, a5],[],  'saltyPeter', new Date('2023-01-10T11:24:30'), 121, 0);

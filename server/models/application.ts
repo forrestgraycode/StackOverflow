@@ -627,6 +627,28 @@ const editUserQuestion = async (title: string, text: string, id: string) => {
   }
 };
 
+/**
+ * Fetches a user's comments for displaying on their profile page
+ * @param id The user's username to execute the DB query
+ * @returns {IComment[]} A list of comments queried from the database
+ */
+const getUserProfileComments = async (username: string) => {
+  try {
+    const comments: IComment[] = await Comments.find({
+      commenter: username,
+    });
+    console.log("this is the username");
+    console.log(comments);
+    if (!comments) {
+      throw new Error("No comments found with input parameters");
+    }
+    return comments;
+  } catch (err: any){
+    console.log("Error fetching comments", err.message);
+    return { error: `Error fetching comments for profile` };
+  }
+};
+
 export {
   addTag,
   getQuestionsByOrder,
@@ -646,4 +668,5 @@ export {
   editUserQuestion,
   fetchQuestionUserVote,
   fetchAndChangeQuestionVotes,
+  getUserProfileComments,
 };

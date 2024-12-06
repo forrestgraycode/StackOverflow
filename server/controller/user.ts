@@ -6,6 +6,7 @@ import {
   getUserProfileQuestions,
   loginUser,
   registerUser,
+  getUserProfileComments
 } from "../models/application";
 
 /**
@@ -194,5 +195,29 @@ router.post("/editQuestion/:id", validateSessionUser, async (req, res) => {
     });
   }
 });
+
+
+/**
+ * GET request for a user's questions
+ * @param req the request object
+ * @param res the GET request's response
+ * @returns the session user's questions, or an error if retrieval fails
+ */
+router.get(
+  "/getComments",
+  validateSessionUser,
+  async (req, res) => {
+    const sessionUser = req.session.user;
+    if(!sessionUser || !sessionUser.username) {
+      return res.status(401).json({ message: "Unauthorized: No user session found"});
+    }
+    try {
+      const questions = await getUserProfileComments(sessionUser.username);
+      return res.status(200).json({ questions });
+    } catch (err: any) {
+      return res.status(404).json({ message: err.message });
+    }
+  }
+);
 
 export default router;
