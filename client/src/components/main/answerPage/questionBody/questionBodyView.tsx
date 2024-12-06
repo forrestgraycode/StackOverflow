@@ -14,38 +14,43 @@ interface QuestionBodyProps {
 const QuestionBody = ({ qid, views, text, askby, meta, votes: initialVotes}: QuestionBodyProps) => {
   const { votes, userVote, upvote, downvote } = useVote(qid, initialVotes);
   return (
-    <div id="questionBody" className="questionBody right_padding">
-      <div className="bold_title answer_question_view">{views} views</div>
-      <div className="answer_question_text">{text}</div>
-      <div>
-
-          {/* Votes Section */}
-          <div className="question_votes">Votes</div>
-          <div className="votes_container">
-            <button
-              onClick={upvote}
-              className={`vote_button upvote ${userVote === 'up' ? 'active' : ''}`}
-              aria-label="Upvote"
-            >
-              ^
-            </button>
-            <div className="votes_number">{votes}</div>
-            <button
-              onClick={downvote}
-              className={`vote_button downvote ${userVote === 'down' ? 'active' : ''}`}
-              aria-label="Downvote"
-            >
-              v
-            </button>
-          </div>
-
+    <div id="questionBody" className="p-3 border rounded shadow-sm mb-4">
+      <div className="mb-3">
+        <span className="fw-bold text-muted">{views} views</span>
       </div>
-      <div className="answer_question_right">
-        <div className="question_author">{askby}</div>
-        <div className="answer_question_meta">asked {meta}</div>
+  
+      <div className="mb-3">
+        <p className="fs-5">{text}</p>
+      </div>
+  
+      <div className="d-flex justify-content-between align-items-center mt-3">
+        <div>
+          <span className="fw-bold">{askby}</span>{" "}
+          <span className="text-muted">asked {meta}</span>
+        </div>
+  
+        <div className="d-flex align-items-center">
+          <button
+            onClick={upvote}
+            className={`btn btn-outline-success me-2 plusBtn ${userVote === "up" ? "active" : ""}`}
+            aria-label="Upvote"
+          >
+            +
+          </button>
+          <span className="fw-bold mx-2 votesCount">{votes}</span>
+          <button
+            onClick={downvote}
+            style={{ marginLeft: '8px' }}
+            className={`btn btn-outline-danger ${userVote === "down" ? "active" : ""}`}
+            aria-label="Downvote"
+          >
+            -
+          </button>
+        </div>
       </div>
     </div>
   );
+  
 };
 
 export default QuestionBody;

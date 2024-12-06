@@ -9,13 +9,18 @@ interface CommentProps {
 // Comment for the Comment Page
 const Comment = ({ text, commenter, meta }: CommentProps) => {
   return (
-    <div className="comment right_padding">
-      <div id="commentText" className="commentText">
-        {text}
-      </div>
-      <div className="commentAuthor">
-        <div className="comment_author">{commenter}</div>
-        <div className="comment_question_meta">{meta}</div>
+    <div className="card mb-3 shadow-sm">
+      <div className="card-body d-flex justify-content-between">
+        <div className="flex-grow-1 me-3">
+          <p id="commentText" className="commentText mb-0">
+            {text}
+          </p>
+        </div>
+  
+        <div className="text-end">
+          <div className="comment_author text-success fw-bold">{commenter}</div>
+          <div className="comment_question_meta text-muted">{meta}</div>
+        </div>
       </div>
     </div>
   );
