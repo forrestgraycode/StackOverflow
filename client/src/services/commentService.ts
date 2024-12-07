@@ -17,11 +17,10 @@ const addComment = async (
             alert("Please log in.");
             throw new Error("No active user session. User must be logged in.");
         }
-
         
         const res = await api.post(`${COMMENT_API_URL}/addComment/${uid}`, data);
         if (res.status !== 200) {
-        throw new Error("Error while creating a new comment");
+            throw new Error("Error while creating a new comment");
         }
         return res.data;
     } catch (error) {
