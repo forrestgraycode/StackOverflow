@@ -98,7 +98,7 @@ const SignupPageView: React.FC<SignupPageViewProps> = (props: SignupPageViewProp
                 </div>
 
                 <div className="d-grid mb-4">
-                  <button type="submit" className="btn btn-primary">
+                  <button type="submit" id="signup" className="btn btn-primary">
                     Sign Up
                   </button>
                 </div>

@@ -60,7 +60,7 @@ const LoginPageView: React.FC<LoginPageViewProps> = (props: LoginPageViewProps) 
                   )}
                 </div>
                 <div className="d-grid">
-                  <button type="submit" className="btn btn-primary">
+                  <button type="submit" id="login" className="btn btn-primary">
                     Login
                   </button>
                 </div>

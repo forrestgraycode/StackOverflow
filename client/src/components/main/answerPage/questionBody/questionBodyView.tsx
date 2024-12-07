@@ -41,7 +41,7 @@ const QuestionBody = ({ qid, views, text, askby, meta, votes: initialVotes}: Que
           <button
             onClick={downvote}
             style={{ marginLeft: '8px' }}
-            className={`btn btn-outline-danger ${userVote === "down" ? "active" : ""}`}
+            className={`btn btn-outline-danger minusBtn ${userVote === "down" ? "active" : ""}`}
             aria-label="Downvote"
           >
             -

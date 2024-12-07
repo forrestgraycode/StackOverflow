@@ -1,6 +1,5 @@
-const { Q1_DESC, Q2_DESC, Q3_DESC, Q4_DESC, A1_TXT, A2_TXT } = require('../../../server/data/posts_strings.ts');
 
-describe("Cypress Tests to verify all questions are displayed after creating a new question", () => {
+describe("Cypress Tests to verify answer creation logic and behavior", () => {
   beforeEach(() => {
     cy.exec("npm run --prefix ../server remove_db mongodb://127.0.0.1:27017/fake_so");
     // Seed the database before each test
@@ -12,98 +11,75 @@ describe("Cypress Tests to verify all questions are displayed after creating a n
     cy.exec("npm run --prefix ../server remove_db mongodb://127.0.0.1:27017/fake_so");
   });
 
-  it("Created new answer should be displayed at the top of the answers page", () => {
-    const answers = [
-      "Test Answer 1",
-      A1_TXT,
-      A2_TXT,
-    ];
+  it("Created new answer should be displayed in the answers tab page", () => {
     cy.visit("http://localhost:3000");
-    cy.contains(Q1_DESC).click();
-    cy.contains("Answer Question").click();
-    cy.get("#answerUsernameInput").type("joym");
-    cy.get("#answerTextInput").type(answers[0]);
-    cy.contains("Post Answer").click();
-    cy.get(".answerText").each(($el, index) => {
-      cy.contains(answers[index]);
-    });
-    cy.contains("joym");
-    cy.contains("0 seconds ago");
-  });
 
-  it("Username is mandatory when creating a new answer", () => {
-    cy.visit("http://localhost:3000");
-    cy.contains(Q1_DESC).click();
-    cy.contains("Answer Question").click();
-    cy.get("#answerTextInput").type("Test Anser 1");
+    cy.contains("Login").click();
+    cy.get("#username").type("User1");
+    cy.get("#password").type("1@2@3@4");
+    cy.get("#login").click();
+
+    cy.contains("Quick question about storage on android").click();
+    cy.contains("Add Answer").click();
+    cy.get("#answerTextInput").type("Test Answer");
     cy.contains("Post Answer").click();
-    cy.contains("Username cannot be empty");
+    cy.contains("Test Answer").should('exist');
+    cy.contains("User1").should('exist');
+    cy.contains("0 seconds ago").should('exist');
+
+    cy.contains("Logout").click();
   });
 
   it("Answer is mandatory when creating a new answer", () => {
     cy.visit("http://localhost:3000");
-    cy.contains(Q1_DESC).click();
-    cy.contains("Answer Question").click();
-    cy.get("#answerUsernameInput").type("joym");
+    cy.contains("Login").click();
+    cy.get("#username").type("User1");
+    cy.get("#password").type("1@2@3@4");
+    cy.get("#login").click();
+    cy.contains("Quick question about storage on android").click();
+    cy.contains("Add Answer").click();
     cy.contains("Post Answer").click();
     cy.contains("Answer text cannot be empty");
+
+    cy.contains("Logout").click();
   });
 
-  it("Verifies if adding new answers to a questions makes it active", () => {
+  it('User is mandatory when creating a new answer', () => {
     cy.visit("http://localhost:3000");
-
-    // add a question
-    cy.contains("Ask a Question").click();
-    cy.get("#formTitleInput").type("Test Question A");
-    cy.get("#formTextInput").type("Test Question A Text");
-    cy.get("#formTagInput").type("javascript");
-    cy.get("#formUsernameInput").type("mks0");
-    cy.contains("Post Question").click();
-
-    // add an answer to question of React Router
-    cy.contains(Q1_DESC).click();
-    cy.contains("Answer Question").click();
-    cy.get("#answerUsernameInput").type("mks1");
-    cy.get("#answerTextInput").type("Answer to React Router");
+    cy.contains("Quick question about storage on android").click();
+    cy.contains("Add Answer").click();
+    cy.get("#answerTextInput").type("123");
     cy.contains("Post Answer").click();
+    cy.contains("You must be logged in to submit a new comment").should('exist');
+  })
 
-    // go back to main page
-    cy.contains("Questions").click();
-
-    // add an answer to question of Android Studio
-    cy.contains(
-      Q2_DESC
-    ).click();
-    cy.contains("Answer Question").click();
-    cy.get("#answerUsernameInput").type("mks1");
-    cy.get("#answerTextInput").type("Answer to android studio");
+  it('Verifies adding an answer to a question makes it active', () => {
+    cy.visit("http://localhost:3000");
+    cy.contains("Login").click();
+    cy.get("#username").type("User1");
+    cy.get("#password").type("1@2@3@4");
+    cy.get("#login").click();
+    
+    cy.contains("Object storage for a web application").click();
+    cy.contains("Add Answer").click();
+    cy.get("#answerTextInput").type("Activity");
     cy.contains("Post Answer").click();
-
-    // go back to main page
     cy.contains("Questions").click();
-
-    // add an answer to question A
-    cy.contains("Test Question A").click();
-    cy.contains("Answer Question").click();
-    cy.get("#answerUsernameInput").type("mks2");
-    cy.get("#answerTextInput").type("Answer Question A");
-    cy.contains("Post Answer").click();
-
-    // go back to main page
-    cy.contains("Questions").click();
-
-    // clicks active
     cy.contains("Active").click();
 
-    const qTitles = [
-      "Test Question A",
-      Q2_DESC,
-      Q1_DESC,
-      Q4_DESC,
-      Q3_DESC,
-    ];
-    cy.get(".postTitle").each(($el, index, $list) => {
-      cy.wrap($el).should("contain", qTitles[index]);
-    });
+    cy.get(".postTitle").first().should('have.text', "Object storage for a web application")
+
+    cy.contains("Logout").click();
   });
+
+  it('Verifies navigating to the comments tab, then back to the answers tab renders expected content', () => {
+    cy.visit("http://localhost:3000");
+    cy.contains("Object storage for a web application").click();
+    cy.contains("Comments").click();
+    cy.contains("Answers").click();
+    cy.contains("Storing content as BLOBs in databases.").should("exist");
+    cy.contains("Add Answer").should("exist");
+
+  })
+
 });

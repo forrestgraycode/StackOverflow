@@ -16,41 +16,42 @@ export const useNewQuestion = (handleQuestions: VoidFunctionType) => {
   const [titleErr, setTitleErr] = useState<string>("");
   const [textErr, setTextErr] = useState<string>("");
   const [tagErr, setTagErr] = useState<string>("");
-  const [isValid, setIsValid] = useState<boolean>(true);
 
   const postQuestion = async () => {
+    let isValid = true;
 
     if (!user) {
       setTagErr("You must be logged in to submit a new question.");
-      setIsValid(false);
+      isValid = false;
+      return;
     }
 
     if (!title) {
       setTitleErr("Title cannot be empty");
-      setIsValid(false);
+      isValid = false;
     } else if (title.length > 100) {
       setTitleErr("Title cannot be more than 100 characters");
-      setIsValid(false);
+      isValid = false;
     }
 
     if (!text) {
       setTextErr("Question text cannot be empty");
-      setIsValid(false);
+      isValid = false;
     }
 
     const tags = tag.split(" ").filter((tag) => tag.trim() !== "");
     if (tags.length === 0) {
       setTagErr("Should have at least 1 tag");
-      setIsValid(false);
+      isValid = false;
     } else if (tags.length > 5) {
       setTagErr("Cannot have more than 5 tags");
-      setIsValid(false);
+      isValid = false;
     }
 
     for (const tag of tags) {
       if (tag.length > 20) {
         setTagErr("New tag length cannot be more than 20");
-        setIsValid(false);
+        isValid = false;
         break;
       }
     }
