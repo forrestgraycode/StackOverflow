@@ -79,7 +79,7 @@ function userVoteCreate(questionId: string, userId: string, vote_type: 'up' | 'd
 const populate = async () => {
   try {
 
-    const u1 = await userCreate("User1", "User1@gmail.com", "123456", [], [], []);
+    const u1 = await userCreate("User1", "User1@gmail.com", "1@2@3@4", [], [], []);
     const u2 = await userCreate("User2", "User2@gmail.com", "123456", [], [], []);
     // const u3 = await userCreate("User1", "User3@gmail.com", "123456", [], [], []);
 

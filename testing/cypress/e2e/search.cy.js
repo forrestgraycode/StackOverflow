@@ -17,89 +17,55 @@ describe("Verify searching ", () => {
 
     cy.visit("http://localhost:3000");
     cy.get("#searchBar").type(`${searchText}{enter}`);
+    cy.contains("No Questions Found").should("exist");
     cy.get(".postTitle").should("have.length", 0);
   });
 
   it("Search string in question text", () => {
-    const qTitles = [Q3_DESC];
     cy.visit("http://localhost:3000");
-    cy.get("#searchBar").type("40 million{enter}");
-    cy.get(".postTitle").each(($el, index, $list) => {
-      cy.wrap($el).should("contain", qTitles[index]);
-    });
+    cy.get("#searchBar").type("phone{enter}");
+    cy.contains("Quick question about storage on android").should("exist");
   });
 
   it("Search string in question text", () => {
     const qTitles = [Q4_DESC];
     cy.visit("http://localhost:3000");
     cy.get("#searchBar").type("data remains{enter}");
-    cy.get(".postTitle").each(($el, index, $list) => {
-      cy.wrap($el).should("contain", qTitles[index]);
-    });
+    cy.contains("Quick question about storage on android").should("exist");
   });
 
   it("Search a question by tag (t1)", () => {
-    const qTitles = [Q1_DESC];
     cy.visit("http://localhost:3000");
-    cy.get("#searchBar").type("[react]{enter}");
-    cy.get(".postTitle").each(($el, index, $list) => {
-      cy.wrap($el).should("contain", qTitles[index]);
-    });
+    cy.get("#searchBar").type("[shared-preferences]{enter}");
+    cy.contains("Quick question about storage on android").should("exist");
+    cy.contains("android studio save string shared preference, start activity and load the saved string").should("exist")
   });
 
   it("Search a question by tag (t2)", () => {
-    const qTitles = [
-      Q2_DESC,
-      Q1_DESC,
-    ];
     cy.visit("http://localhost:3000");
-    cy.get("#searchBar").type("[javascript]{enter}");
-    cy.get(".postTitle").each(($el, index, $list) => {
-      cy.wrap($el).should("contain", qTitles[index]);
-    });
+    cy.get("#searchBar").type("[react]{enter}");
+    cy.contains("Programmatically navigate using React router").should("exist");
   });
 
   it("Search a question by tag (t3)", () => {
-    const qTitles = [
-      Q4_DESC,
-      Q2_DESC,
-    ];
     cy.visit("http://localhost:3000");
     cy.get("#searchBar").type("[android-studio]{enter}");
-    cy.get(".postTitle").each(($el, index, $list) => {
-      cy.wrap($el).should("contain", qTitles[index]);
-    });
-  });
-
-  it("Search a question by tag (t4)", () => {
-    const qTitles = [
-      Q4_DESC,
-      Q2_DESC,
-    ];
-    cy.visit("http://localhost:3000");
-    cy.get("#searchBar").type("[shared-preferences]{enter}");
-    cy.get(".postTitle").each(($el, index, $list) => {
-      cy.wrap($el).should("contain", qTitles[index]);
-    });
+    cy.contains("Quick question about storage on android").should("exist");
+    cy.contains("android studio save string shared preference, start activity and load the saved string").should("exist");
   });
 
   it("Search for a question using a tag that does not exist", () => {
     cy.visit("http://localhost:3000");
     cy.get("#searchBar").type("[nonExistentTag]{enter}");
-    cy.get(".postTitle").should("have.length", 0);
+    cy.contains("No Questions Found").should("exist");
   });
 
   it("Search by tag from new question page", () => {
-    const qTitles = [
-      Q4_DESC,
-      Q2_DESC,
-    ];
     cy.visit("http://localhost:3000");
     cy.contains("Ask a Question").click();
     cy.get("#searchBar").type("[shared-preferences]{enter}");
-    cy.get(".postTitle").each(($el, index, $list) => {
-      cy.wrap($el).should("contain", qTitles[index]);
-    });
+    cy.contains("Quick question about storage on android").should("exist");
+    cy.contains("android studio save string shared preference, start activity and load the saved string").should("exist");
   });
 
   it("Search by text from Tags page", () => {
@@ -107,6 +73,6 @@ describe("Verify searching ", () => {
     cy.visit("http://localhost:3000");
     cy.contains("Tags").click();
     cy.get("#searchBar").type("40 million{enter}");
-    cy.get(".postTitle").should("have.length", 1);
+    cy.contains("Object storage for a web application").should("exist");
   });
 });

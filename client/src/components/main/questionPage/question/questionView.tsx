@@ -45,7 +45,7 @@ const Question = ({ q, clickTag, handleAnswer }: QuestionProps) => {
 
         <div className="flex-grow-1">
           <h5
-            className="fw-bold mb-2"
+            className="fw-bold mb-2 postTitle"
             onClick={() => {
               handleAnswer(q._id);
             }}

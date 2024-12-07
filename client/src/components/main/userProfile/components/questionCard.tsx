@@ -14,7 +14,7 @@ const QuestionCard = ({ question, handleDelete, handleEditQuestion, returnToProf
   return (
     <div className="col-12 mb-3 qCard">
       <div className="card shadow-sm">
-        <div className="card-body">
+        <div className="card-body" id="profileQuestionCard">
           <h4 className="card-title fw-bold">{question.title}</h4>
           <p className="card-text">{question.text}</p>
           <div className="mb-3">
