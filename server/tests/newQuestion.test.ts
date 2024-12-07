@@ -15,7 +15,6 @@ jest.mock('../models/application', () => ({
 jest.mock('../utils/validateSessionUser', () => ({
   validateSessionUser: jest.fn((req, res, next) => {
   req.session = { user: { _id: 'mockUserId123' } }; // Mock a valid session user
-  // req.params.id = 'mockUserId123'; // Mock a matching ID in the request
   next(); // Simulate successful middleware execution
   }),
 }));
@@ -36,9 +35,9 @@ const tag2 = {
 };
 
 
-describe('POST /addQuestion/mockUserId123', () => {
+describe('POST /addQuestion', () => {
   beforeEach(() => {
-      // server = require("../server");
+      // server = require("../server"); //TODO: for reason this was hanging forever
       server = app.listen(0); // Start the server
   });
 

@@ -68,5 +68,5 @@ describe('POST /addQuestion', () => {
         .send(mockQuestion);
 
         console.log("made the mock question,", mockQuestion);
-    }, 30000);
+    });
 });
