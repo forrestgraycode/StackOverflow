@@ -17,7 +17,7 @@ declare module 'express-session' {
 }
 
 const limiter = rateLimit({
-  windowMs: 60 * 60 * 1000, // 1 hour time window
+  windowMs: 5 * 1000, // 1 hour time window
   max: 100,
   message: "Too many requests from this IP, please try again later",
 })

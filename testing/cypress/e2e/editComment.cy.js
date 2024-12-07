@@ -1,4 +1,4 @@
-describe("Cypress Tests to verify editing a question through the user profile", () => {
+describe("Cypress Tests to verify editing a comment through the user profile", () => {
     beforeEach(() => {
       cy.exec(
         "npm run --prefix ../server remove_db mongodb://127.0.0.1:27017/fake_so"

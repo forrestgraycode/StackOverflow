@@ -7,7 +7,7 @@ const {
   A2_TXT,
 } = require("../../../server/data/posts_strings.ts");
 
-describe("Cypress Tests to verify all questions are displayed after creating a new question", () => {
+describe("Verify tags", () => {
   beforeEach(() => {
     cy.exec(
       "npm run --prefix ../server remove_db mongodb://127.0.0.1:27017/fake_so"
