@@ -67,6 +67,8 @@ describe('POST /addQuestion', () => {
         .post('/question/addQuestion/mockUserId123')
         .send(mockQuestion);
 
+        expect(response.status).toBe(200);
+
         console.log("made the mock question,", mockQuestion);
     });
 });
