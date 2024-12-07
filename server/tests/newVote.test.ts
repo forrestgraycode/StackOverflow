@@ -96,45 +96,45 @@ describe('PUT /vote/:qid', () => {
     });
     });
 
-    // it('should return 400 if request is missing required fields', async () => {
-    // const mockInvalidVoteRequest = {
-    // };
+    it('should return 400 if request is missing required fields', async () => {
+    const mockInvalidVoteRequest = {
+    };
 
-    // const response = await supertest(server)
-    //     .put(`/question/vote/${mockQuestion._id}`)
-    //     .send(mockInvalidVoteRequest);
+    const response = await supertest(server)
+        .put(`/question/vote/${mockQuestion._id}`)
+        .send(mockInvalidVoteRequest);
 
-    // expect(response.status).toBe(400); // Bad request
-    // expect(response.body).toEqual({
-    //     success: false,
-    //     message: 'Invalid vote data',
-    // });
-    // });
+    expect(response.status).toBe(400); // Bad request
+    expect(response.body).toEqual({
+        success: false,
+        message: 'Invalid vote data',
+    });
+    });
 
-    // it('should return 401 Unauthorized if the session user ID is incorrect', async () => {
-    //     const mockVoteRequest = {
-    //         questionId: mockQuestion._id,
-    //         userId: 'wrongUserId123', // Incorrect session user ID
-    //         vote_type: 'up',
-    //     };
+    it('should return 401 Unauthorized if the session user ID is incorrect', async () => {
+        const mockVoteRequest = {
+            questionId: mockQuestion._id,
+            userId: 'wrongUserId123', // Incorrect session user ID
+            vote_type: 'up',
+        };
     
-    //     // Override middleware for this specific test
-    //     app.use((req, res, next) => {
-    //         req.session = {
-    //             user: { _id: 'wrongUserId123', username: 'mockWrongUser' }, // Mock incorrect session ID
-    //         } as any;
-    //         next();
-    //     });
+        // Override middleware for this specific test
+        app.use((req, res, next) => {
+            req.session = {
+                user: { _id: 'wrongUserId123', username: 'mockWrongUser' }, // Mock incorrect session ID
+            } as any;
+            next();
+        });
     
-    //     const response = await supertest(app)
-    //         .put(`/question/vote/${mockQuestion._id}`)
-    //         .send(mockVoteRequest);
+        const response = await supertest(app)
+            .put(`/question/vote/${mockQuestion._id}`)
+            .send(mockVoteRequest);
     
-    //     expect(response.status).toBe(401); // Unauthorized status code
-    //     expect(response.body).toEqual({
-    //         success: false,
-    //         message: 'Unauthorized: No user session found',
-    //     });
-    // });
+        expect(response.status).toBe(401); // Unauthorized status code
+        expect(response.body).toEqual({
+            success: false,
+            message: 'Unauthorized: No user session found',
+        });
+    });
     
 });
