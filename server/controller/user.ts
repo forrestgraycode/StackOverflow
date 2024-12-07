@@ -11,7 +11,6 @@ import {
   deleteUserComment,
   getUserProfileLikedQuestions
 } from "../models/application";
-import session from "express-session";
 
 /**
  * @file user.ts

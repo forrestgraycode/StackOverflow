@@ -346,7 +346,7 @@ const saveQuestion = async (q: IQuestion) => {
  * @param a answer object to save
  * @returns the answer object saved to the database
  * or an object with an error message if the save failed
- * @throws an error if the answer is invalid
+ * @throws an error if the answer is invalidget
  */
 const saveAnswer = async (a: IAnswer): Promise<ErrorWrapped<IAnswer>> => {
   try {
