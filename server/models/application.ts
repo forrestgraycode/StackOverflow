@@ -664,7 +664,7 @@ const getUserProfileLikedQuestions = async (userId: string) => {
     ).populate("questionId")
     .exec();
     
-    if (!voteUps || voteUps.length === 0) {
+    if (!voteUps) {
       throw new Error("No liked questions found with input parameters");
     }
 
