@@ -75,7 +75,7 @@ const addComment = async (req: AddCommentRequest, res: AddCommentResponse) => {
     // Validate request body
     const { isValid } = validateRequestBody(req.body);
     if (!isValid) {
-      return res.status(400).send("Invalid answer");
+      return res.status(400).send("Invalid comment");
     }
 
     // Destructure the required data
