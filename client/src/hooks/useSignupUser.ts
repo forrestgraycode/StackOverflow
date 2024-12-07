@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useAuth } from "../tool/AuthContext";
 import { signUpUser } from "../services/userService";
+import { validateInput } from "../utils/validateInput";
 
 /**
  * A hook that handles the form state for signing up a user
@@ -20,37 +21,39 @@ export const useSignupUser = () => {
   const handleSignup = async (setPage: () => void) => {
     let isValid = true;
 
-    if (!username) {
-      setUsernameErr("Username cannot be empty");
-      isValid = false;
-    } else {
-      setUsernameErr("");
-    }
+    isValid =
+      validateInput(username, setUsernameErr, "Username cannot be empty") ===
+      false
+        ? false
+        : isValid;
+    isValid =
+      validateInput(email, setEmailErr, "Email cannot be empty") === false
+        ? false
+        : isValid;
+    isValid =
+      validateInput(
+        passwordOne,
+        setPasswordOneErr,
+        "Password cannot be empty"
+      ) === false
+        ? false
+        : isValid;
+    isValid =
+      validateInput(
+        passwordTwo,
+        setPasswordTwoErr,
+        "Password confirm cannot be empty"
+      ) === false
+        ? false
+        : isValid;
 
-    if (!email) {
-      setEmailErr("Email cannot be empty");
-      isValid = false;
-    } else {
-      setEmailErr("");
-    }
-
-    if (!passwordOne) {
-      setPasswordOneErr("Password cannot be empty");
-      isValid = false;
-    } else if (passwordOne !== passwordTwo) {
+    if (passwordOne !== passwordTwo) {
       setPasswordOneErr("Passwords do not match");
-    } else {
-      setPasswordOneErr("");
     }
 
-    if (!passwordTwo) {
-      setPasswordTwoErr("Password confirm cannot be empty");
-      isValid = false;
-    } else if (passwordOne && passwordOne !== passwordTwo) {
+    if (passwordOne && passwordOne !== passwordTwo) {
       setPasswordTwoErr("Passwords do not match");
       isValid = false;
-    } else {
-      setPasswordTwoErr("");
     }
 
     if (!isValid) {

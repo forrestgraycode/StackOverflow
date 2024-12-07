@@ -2,11 +2,12 @@ import { useState } from "react";
 import { addAnswer } from "../services/answerService";
 import { QuestionIdFunctionType } from "../types/functionTypes";
 import { useAuth } from "../tool/AuthContext";
+import { validateInput } from "../utils/validateInput";
 
 /**
  * A hook to validate the entries in the new answer form
- * @param qid 
- * @param handleAnswer 
+ * @param qid
+ * @param handleAnswer
  */
 export const useNewAnswer = (
   qid: string,
@@ -18,16 +19,20 @@ export const useNewAnswer = (
 
   const postAnswer = async () => {
     let isValid = true;
+    isValid =
+      validateInput(
+        user,
+        setTextErr,
+        "You must be logged in to submit a new comment"
+      ) === false
+        ? false
+        : isValid;
+    isValid =
+      validateInput(text, setTextErr, "Answer text cannot be empty") === false
+        ? false
+        : isValid;
 
-    if (!user) {
-      setTextErr("You must log in to submit a new answer.");
-      isValid = false;
-    }
-
-    if (!text) {
-      setTextErr("Answer text cannot be empty");
-      isValid = false;
-    }
+    console.log(isValid);
 
     if (!isValid) {
       return;
