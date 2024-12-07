@@ -1,13 +1,11 @@
-import express from 'express'
-import {
-  saveAnswer,
-  addAnswerToQuestion
-} from '../models/application'
+import express from "express";
+import { saveAnswer, addAnswerToQuestion } from "../models/application";
 import {
   IAnswer,
   AddAnswerRequest,
-  AddAnswerResponse
-} from '../models/types/types'
+  AddAnswerResponse,
+} from "../models/types/types";
+import { validateSessionUser } from "../utils/validateSessionUser";
 
 /**
  * @file answer.ts
@@ -17,34 +15,44 @@ import {
 const router = express.Router();
 
 // Helper function for validating the request body
-const validateRequestBody = (body: AddAnswerRequest['body']): { isValid: boolean; message?: string } => {
-  if (!body || !body.qid || !body.ans || !body.ans.ans_by || !body.ans.ans_date_time || !body.ans.text) {
+const validateRequestBody = (
+  body: AddAnswerRequest["body"]
+): { isValid: boolean; message?: string } => {
+  if (
+    !body ||
+    !body.qid ||
+    !body.ans ||
+    !body.ans.ans_by ||
+    !body.ans.ans_date_time ||
+    !body.ans.text
+  ) {
     return { isValid: false, message: "Invalid answer" };
   }
   return { isValid: true };
 };
 
-
 // Helper function to send error response
-const sendErrorResponse = (res: express.Response, status: number, message: string) => {
+const sendErrorResponse = (
+  res: express.Response,
+  status: number,
+  message: string
+) => {
   return res.status(status).json({ success: false, message });
 };
-
 
 // Function to handle saving the answer
 const handleSaveAnswer = async (ans: IAnswer) => {
   const savedAnswer = await saveAnswer(ans);
-  if ('error' in savedAnswer) {
+  if ("error" in savedAnswer) {
     throw new Error(savedAnswer.error);
   }
   return savedAnswer;
 };
 
-
 // Function to handle adding answer to question
 const handleAddAnswerToQuestion = async (qid: string, answer: IAnswer) => {
   const questionUpdated = await addAnswerToQuestion(qid, answer);
-  if ('error' in questionUpdated) {
+  if ("error" in questionUpdated) {
     throw new Error(questionUpdated.error);
   }
   return questionUpdated;
@@ -56,12 +64,12 @@ const handleAddAnswerToQuestion = async (qid: string, answer: IAnswer) => {
  * @param res the POST request's response
  * @returns a response holding the answer the user just added
  */
-const addAnswer = async (req: AddAnswerRequest, res:AddAnswerResponse) => {
+const addAnswer = async (req: AddAnswerRequest, res: AddAnswerResponse) => {
   try {
     // Validate request body
     const { isValid } = validateRequestBody(req.body);
     if (!isValid) {
-      return res.status(400).send("Invalid answer"); 
+      return res.status(400).send("Invalid answer");
     }
 
     // Destructure the required data
@@ -74,14 +82,21 @@ const addAnswer = async (req: AddAnswerRequest, res:AddAnswerResponse) => {
     await handleAddAnswerToQuestion(qid, savedAnswer);
 
     return res.status(200).json(savedAnswer);
-
   } catch {
-    return sendErrorResponse(res, 500, 'Server-side error occurred when adding the answer.');
+    return sendErrorResponse(
+      res,
+      500,
+      "Server-side error occurred when adding the answer."
+    );
   }
-}
+};
 
 // Router to add a new answer
-router.post('/addAnswer', async (req: express.Request, res: express.Response) => addAnswer (req as AddAnswerRequest, res as AddAnswerResponse));
+router.post(
+  "/addAnswer/:id",
+  validateSessionUser,
+  async (req: express.Request, res: express.Response) =>
+    addAnswer(req as AddAnswerRequest, res as AddAnswerResponse)
+);
 
-
-export default router
+export default router;

@@ -16,18 +16,11 @@ interface NewAnswerProps {
  * @returns 
  */
 const NewAnswer = ({ qid, handleAnswer }: NewAnswerProps) => {
-  const { usrn, setUsrn, text, setText, usrnErr, textErr, postAnswer } =
+  const { text, setText, textErr, postAnswer } =
     useNewAnswer(qid, handleAnswer);
 
   return (
     <Form>
-      <Input
-        title={"Username"}
-        id={"answerUsernameInput"}
-        val={usrn}
-        setState={setUsrn}
-        err={usrnErr}
-      />
       <Textarea
         title={"Answer Text"}
         id={"answerTextInput"}

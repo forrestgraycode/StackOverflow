@@ -111,10 +111,15 @@ router.get("/session", async (req, res) => {
  * @returns the session user's questions, or an error if retrieval fails
  */
 router.get(
-  "/getQuestions/:username/:id",
+  "/getQuestions/:id",
   validateSessionUser,
   async (req, res) => {
-    const { username } = req.params;
+
+    if (!req.session.user?.username) {
+        throw new Error("User is not logged in or username is undefined");
+      }
+
+    const username: string = req.session.user?.username;
     try {
       const questions = await getUserProfileQuestions(username);
       return res.status(200).json({ questions });
@@ -208,7 +213,7 @@ router.post("/editQuestion/:id", validateSessionUser, async (req, res) => {
  * @returns the session user's comments, or an error if retrieval fails
  */
 router.get(
-  "/getComments",
+  "/getComments/:id",
   validateSessionUser,
   async (req, res) => {
     const sessionUser = req.session.user;
@@ -230,7 +235,7 @@ router.get(
  * @param res the POST request's response
  * @returns the edited comment, or an error if the operation fails
  */
-router.post("/editComment", validateSessionUser, async (req, res) => {
+router.post("/editComment/:id", validateSessionUser, async (req, res) => {
   const { text, commentId } = req.body;
 
   if (!commentId || !text) {
@@ -254,7 +259,7 @@ router.post("/editComment", validateSessionUser, async (req, res) => {
       });
     }
   } catch (err: any) {
-    console.error("Error editing question: ", err.message);
+    console.error("Error editing comment: ", err.message);
     return res.status(500).json({
       success: false,
       message: "Internal server error",
@@ -270,7 +275,7 @@ router.post("/editComment", validateSessionUser, async (req, res) => {
  * @param res the DELETE request's response
  * @returns A response object indicating success or failure of the operation
  */
-router.delete("/deleteComment", validateSessionUser, async (req, res) => {
+router.delete("/deleteComment/:id", validateSessionUser, async (req, res) => {
   const id = req.query.id as string;
   if (!id) {
     return res.status(404).json({ message: "Comment ID query is required" });
@@ -307,7 +312,7 @@ router.delete("/deleteComment", validateSessionUser, async (req, res) => {
  * @returns the session user's liked questions, or an error if retrieval fails
  */
 router.get(
-  "/getLikedQuestions",
+  "/getLikedQuestions/:id",
   validateSessionUser,
   async (req, res) => {
     const sessionUser = req.session.user;

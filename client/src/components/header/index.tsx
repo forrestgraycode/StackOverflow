@@ -62,7 +62,7 @@ const Header = ({
                 <button
                   type="button"
                   className="button logoutButton"
-                  onClick={handleLogoutUser}
+                  onClick={() => handleLogoutUser(setQuestionPage)}
                 >
                   Logout
                 </button>

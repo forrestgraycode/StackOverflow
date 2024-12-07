@@ -16,18 +16,11 @@ interface NewCommentProps {
  * @returns 
  */
 const NewComment = ({ qid, handleComment }: NewCommentProps) => {
-  const { usrn, setUsrn, text, setText, usrnErr, textErr, postComment } =
+  const { text, setText, textErr, postComment } =
     useNewComment(qid, handleComment);
 
   return (
     <Form>
-      <Input
-        title={"Username"}
-        id={"commentUsernameInput"}
-        val={usrn}
-        setState={setUsrn}
-        err={usrnErr}
-      />
       <Textarea
         title={"Comment Text"}
         id={"commentTextInput"}

@@ -1,6 +1,7 @@
 import { AxiosResponse } from "axios";
 import { Question, Comment } from "../types/entityTypes";
 import { api, REACT_APP_API_URL } from "./config";
+import { useAuth } from "../tool/AuthContext";
 
 const USER_API_URL = `${REACT_APP_API_URL}/user`;
 
@@ -101,20 +102,16 @@ const checkForUserSession = async () => {
  * @returns {Promise} A promise containing a list of questions
  */
 const getUserProfileQuestions = async (
-  username: string,
   id: string | undefined
 ): Promise<AxiosResponse<{ questions: Question[] }>> => {
   try {
-    const response = await api.get(
-      `${USER_API_URL}/getQuestions/${username}/${id}`
-    );
+    const response = await api.get(`${USER_API_URL}/getQuestions/${id}`);
     return response;
   } catch (err: any) {
     console.error("Error fetching user profile questions: ", err.message);
     return Promise.reject(err);
   }
 };
-
 
 /**
  * Fetches all comments created by the user to display on their user profile
@@ -123,11 +120,10 @@ const getUserProfileQuestions = async (
  * @returns {Promise} A promise containing a list of comments
  */
 const getUserProfileComments = async (
+  id: string
 ): Promise<AxiosResponse<{ comments: Comment[] }>> => {
   try {
-    const response = await api.get(
-      `${USER_API_URL}/getComments`
-    );
+    const response = await api.get(`${USER_API_URL}/getComments/${id}`);
     console.log("look what i've caught: ", response);
     return response;
   } catch (err: any) {
@@ -140,7 +136,7 @@ const getUserProfileComments = async (
  * Deletes a question from the system
  * @param userId {string} the user's userId
  * @param qid {string} the question's id
- * @returns {Promise} 
+ * @returns {Promise}
  */
 const deleteUserQuestion = async (userId: string, qid: string) => {
   try {
@@ -159,12 +155,12 @@ const deleteUserQuestion = async (userId: string, qid: string) => {
  * Deletes a comment from the system
  * @param userId {string} the user's userId
  * @param qid {string} the question's id
- * @returns {Promise} 
+ * @returns {Promise}
  */
-const deleteUserComment = async (commentId: string) => {
+const deleteUserComment = async (commentId: string, uid: string) => {
   try {
     const response = await api.delete(
-      `${USER_API_URL}/deleteComment?id=${commentId}`
+      `${USER_API_URL}/deleteComment/${uid}?id=${commentId}`
     );
     if (response.data.success) {
       return response.data;
@@ -174,27 +170,43 @@ const deleteUserComment = async (commentId: string) => {
   }
 };
 
-const editUserQuestion = async (title: string, text: string, qid: string, userId: string) => {
-    try {
-        const response = await api.post(`${USER_API_URL}/editQuestion/${userId}`, {title, text, qid});
-        if (response.data.success) {
-            return response.data;
-        }
-    } catch (err: any) {
-        console.error("Error editing question: ", err.message);
+const editUserQuestion = async (
+  title: string,
+  text: string,
+  qid: string,
+  userId: string
+) => {
+  try {
+    const response = await api.post(`${USER_API_URL}/editQuestion/${userId}`, {
+      title,
+      text,
+      qid,
+    });
+    if (response.data.success) {
+      return response.data;
     }
-}
+  } catch (err: any) {
+    console.error("Error editing question: ", err.message);
+  }
+};
 
-const editUserComment = async (text: string, commentId: string) => {
-    try {
-        const response = await api.post(`${USER_API_URL}/editComment`, {text, commentId});
-        if (response.data.success) {
-            return response.data;
-        }
-    } catch (err: any) {
-        console.error("Error editing comment: ", err.message);
+const editUserComment = async (
+  text: string,
+  commentId: string,
+  uid: string
+) => {
+  try {
+    const response = await api.post(`${USER_API_URL}/editComment/${uid}`, {
+      text,
+      commentId,
+    });
+    if (response.data.success) {
+      return response.data;
     }
-}
+  } catch (err: any) {
+    console.error("Error editing comment: ", err.message);
+  }
+};
 
 /**
  * Fetches all liked questions created by the user to display on their user profile
@@ -203,11 +215,10 @@ const editUserComment = async (text: string, commentId: string) => {
  * @returns {Promise} A promise containing a list of liked questions
  */
 const getUserProfileLikedQuestions = async (
+  id: string
 ): Promise<AxiosResponse<{ likedQuestions: Question[] }>> => {
   try {
-    const response = await api.get(
-      `${USER_API_URL}/getLikedQuestions`
-    );
+    const response = await api.get(`${USER_API_URL}/getLikedQuestions/${id}`);
     console.log("this is what was returned ", response.data);
     return response;
   } catch (err: any) {
