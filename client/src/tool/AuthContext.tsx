@@ -7,11 +7,12 @@ import React, {
 } from "react";
 import { User } from "../types/entityTypes";
 import { checkForUserSession, logoutUser } from "../services/userService";
+import { QuestionsPageQueryFuntionType } from "../types/functionTypes";
 
 interface AuthContextProps {
   user: User | null;
   handleLoginUser: (user: User) => void;
-  handleLogoutUser: () => void;
+  handleLogoutUser: (setPage: QuestionsPageQueryFuntionType) => void;
 }
 
 const AuthContext = createContext<AuthContextProps | undefined>(undefined);
@@ -24,9 +25,11 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     console.log(user);
   };
 
-  const handleLogoutUser = async () => {
+  // Add input parameter to setPage when function executes
+  const handleLogoutUser = async (setPage: QuestionsPageQueryFuntionType) => {
     await logoutUser();
     setUser(null);
+    setPage("", "Home");
   };
 
   useEffect(() => {

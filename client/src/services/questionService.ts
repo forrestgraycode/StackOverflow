@@ -39,9 +39,9 @@ const getQuestionById = async (qid: string): Promise<QuestionResponseType> => {
 };
 
 // Function to add a question
-const addQuestion = async (q: QuestionType): Promise<QuestionResponseType> => {
+const addQuestion = async (q: QuestionType, id: string): Promise<QuestionResponseType> => {
   try {
-    const res = await api.post(`${QUESTION_API_URL}/addQuestion`, q);
+    const res = await api.post(`${QUESTION_API_URL}/addQuestion/${id}`, q);
     if (res.status !== 200) {
       throw new Error("Error while creating a new question");
     }

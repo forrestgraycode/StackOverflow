@@ -157,10 +157,10 @@ const deleteUserQuestion = async (userId: string, qid: string) => {
  * @param qid {string} the question's id
  * @returns {Promise}
  */
-const deleteUserComment = async (commentId: string) => {
+const deleteUserComment = async (commentId: string, uid: string) => {
   try {
     const response = await api.delete(
-      `${USER_API_URL}/deleteComment?id=${commentId}`
+      `${USER_API_URL}/deleteComment/${uid}?id=${commentId}`
     );
     if (response.data.success) {
       return response.data;
@@ -190,9 +190,13 @@ const editUserQuestion = async (
   }
 };
 
-const editUserComment = async (text: string, commentId: string) => {
+const editUserComment = async (
+  text: string,
+  commentId: string,
+  uid: string
+) => {
   try {
-    const response = await api.post(`${USER_API_URL}/editComment`, {
+    const response = await api.post(`${USER_API_URL}/editComment/${uid}`, {
       text,
       commentId,
     });
@@ -211,11 +215,10 @@ const editUserComment = async (text: string, commentId: string) => {
  * @returns {Promise} A promise containing a list of liked questions
  */
 const getUserProfileLikedQuestions = async (
+  id: string
 ): Promise<AxiosResponse<{ likedQuestions: Question[] }>> => {
   try {
-    const response = await api.get(
-      `${USER_API_URL}/getLikedQuestions`
-    );
+    const response = await api.get(`${USER_API_URL}/getLikedQuestions/${id}`);
     console.log("this is what was returned ", response.data);
     return response;
   } catch (err: any) {

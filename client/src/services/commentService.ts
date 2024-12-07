@@ -5,6 +5,7 @@ const COMMENT_API_URL = `${REACT_APP_API_URL}/comment`;
 
 // Function to send a post request to the service to add a new comment
 const addComment = async (
+    uid: string,
     qid: string,
     comment: CommentType
 ): Promise<CommentResponseType> => {
@@ -18,7 +19,7 @@ const addComment = async (
         }
 
         
-        const res = await api.post(`${COMMENT_API_URL}/addComment`, data);
+        const res = await api.post(`${COMMENT_API_URL}/addComment/${uid}`, data);
         if (res.status !== 200) {
         throw new Error("Error while creating a new comment");
         }

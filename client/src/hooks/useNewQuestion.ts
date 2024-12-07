@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { addQuestion } from "../services/questionService";
 import { VoidFunctionType } from "../types/functionTypes";
+import { useAuth } from "../tool/AuthContext";
 
 /**
  * A hook to validate the entries in the new question form
@@ -8,18 +9,22 @@ import { VoidFunctionType } from "../types/functionTypes";
  * including the new one
  */
 export const useNewQuestion = (handleQuestions: VoidFunctionType) => {
+  const { user } = useAuth();
   const [title, setTitle] = useState<string>("");
   const [text, setText] = useState<string>("");
   const [tag, setTag] = useState<string>("");
-  const [usrn, setUsrn] = useState<string>("");
 
   const [titleErr, setTitleErr] = useState<string>("");
   const [textErr, setTextErr] = useState<string>("");
   const [tagErr, setTagErr] = useState<string>("");
-  const [usrnErr, setUsrnErr] = useState<string>("");
 
   const postQuestion = async () => {
     let isValid = true;
+
+    if (!user) {
+      setTagErr("You must be logged in to submit a new question.");
+      isValid = false;
+    }
 
     if (!title) {
       setTitleErr("Title cannot be empty");
@@ -53,11 +58,6 @@ export const useNewQuestion = (handleQuestions: VoidFunctionType) => {
 
     const tagObjects = tags.map((tag) => ({ name: tag }));
 
-    if (!usrn) {
-      setUsrnErr("Username cannot be empty");
-      isValid = false;
-    }
-
     if (!isValid) {
       return;
     }
@@ -66,11 +66,11 @@ export const useNewQuestion = (handleQuestions: VoidFunctionType) => {
       title: title,
       text: text,
       tags: tagObjects,
-      asked_by: usrn,
+      asked_by: user?.username as string,
       ask_date_time: new Date(),
     };
 
-    const res = await addQuestion(question);
+    const res = await addQuestion(question, user?._id as string);
     if (res && res._id) {
       handleQuestions();
     }
@@ -83,12 +83,9 @@ export const useNewQuestion = (handleQuestions: VoidFunctionType) => {
     setText,
     tag,
     setTag,
-    usrn,
-    setUsrn,
     titleErr,
     textErr,
     tagErr,
-    usrnErr,
     postQuestion,
   };
 };
