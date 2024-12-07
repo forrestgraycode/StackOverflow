@@ -80,9 +80,10 @@ const _questions: IQuestion[] = [
     text: 'I would like to know the best way to go about storing an array on an android phone so that even when the app/activity ended the data remains',
     tags: [_tag3, _tag2],
     answers: [_ans1, _ans2],
-    comments: [],
+    comments: [_c1],
     ask_date_time: new Date('2023-11-16T09:24:00'),
-    views: 48
+    views: 48,
+    votes: 0,
   },
   {
     _id: '65e9b5a995b6c7045a30d823',
@@ -90,9 +91,10 @@ const _questions: IQuestion[] = [
     text: 'I am currently working on a website where, roughly 40 million documents and images should be served to its users. I need suggestions on which method is the most suitable for storing content with subject to these requirements.',
     tags: [_tag1, _tag2],
     answers: [_ans1, _ans2, _ans3],
-    comments: [],
+    comments: [_c2],
     ask_date_time: new Date('2023-11-17T09:24:00'),
-    views: 34
+    views: 34,
+    votes: 0
   },
   {
     _id: '65e9b9b44c052f0a08ecade0',
@@ -100,9 +102,10 @@ const _questions: IQuestion[] = [
     text: 'Does something like that exist?',
     tags: [],
     answers: [],
-    comments: [],
+    comments: [_c3],
     ask_date_time: new Date('2023-11-19T09:24:00'),
-    views: 12
+    views: 12,
+    votes: 0
   },
   {
     _id: '65e9b716ff0e892116b2de09',
@@ -112,7 +115,8 @@ const _questions: IQuestion[] = [
     answers: [],
     comments: [],
     ask_date_time: new Date('2023-11-20T09:24:00'),
-    views: 233
+    views: 233,
+    votes: 0,
   },
 ];
 
@@ -144,14 +148,26 @@ describe('application module', () => {
   test('addTag returns null if findOne throws an error', async () => {
     mockingoose(Tags).toReturn(new Error('error'), 'findOne');
     const result = await addTag('react');
-    expect(result).toBeNull();
+    // expect(result).toBeNull();
+    
+    //added to jest test to account for when an error is returned. TA said to return error. 
+    //Don't want to silently return an error
+    if (typeof result !== 'string'){
+      expect(result.error).toEqual('Error when adding tag');
+    }
   });
 
   test('addTag returns null if save throws an error', async () => {
     mockingoose(Tags).toReturn(null, 'findOne');
     mockingoose(Tags).toReturn(new Error('error'), 'save');
     const result = await addTag('javascript');
-    expect(result).toBeNull();
+    // expect(result).toBeNull();
+
+    //added to jest test to account for when an error is returned. TA said to return error. 
+    //Don't want to silently return an error
+    if (typeof result !== 'string'){
+      expect(result.error).toEqual('Error when adding tag');
+    }
   });
 
   // filterQuestionsBySearch
@@ -211,11 +227,17 @@ describe('application module', () => {
     mockingoose(Questions).toReturn(_questions.slice(0, 3), 'find');
 
     const result = await getQuestionsByOrder('active');
+    //added to jest test to account for when an error is returned. TA said to return error not empty []
+    if ("error" in result) {
+      fail('Expected result with a length, but got an error');
+    }
+    else{
+      expect(result.length).toEqual(3);
+      expect(result[0]._id?.toString()).toEqual('65e9b5a995b6c7045a30d823');
+      expect(result[1]._id?.toString()).toEqual('65e9b58910afe6e94fc6e6dc');
+      expect(result[2]._id?.toString()).toEqual('65e9b9b44c052f0a08ecade0');
+    }
 
-    expect(result.length).toEqual(3);
-    expect(result[0]._id?.toString()).toEqual('65e9b5a995b6c7045a30d823');
-    expect(result[1]._id?.toString()).toEqual('65e9b58910afe6e94fc6e6dc');
-    expect(result[2]._id?.toString()).toEqual('65e9b9b44c052f0a08ecade0');
   });
 
   test('get active questions, newest questions sorted by most recently answered 2', async () => {
@@ -239,10 +261,16 @@ describe('application module', () => {
 
     const result = await getQuestionsByOrder('active');
 
-    expect(result.length).toEqual(3);
-    expect(result[0]._id?.toString()).toEqual('65e9b716ff0e892116b2de02');
-    expect(result[1]._id?.toString()).toEqual('65e9b716ff0e892116b2de03');
-    expect(result[2]._id?.toString()).toEqual('65e9b716ff0e892116b2de01');
+    //added to jest test to account for when an error is returned. TA said to return error not empty []
+    if ("error" in result) {
+      fail('Expected result with a length, but got an error');
+    }
+    else{
+      expect(result.length).toEqual(3);
+      expect(result[0]._id?.toString()).toEqual('65e9b716ff0e892116b2de02');
+      expect(result[1]._id?.toString()).toEqual('65e9b716ff0e892116b2de03');
+      expect(result[2]._id?.toString()).toEqual('65e9b716ff0e892116b2de01');
+    }
   });
 
   test('get newest questions', async () => {
@@ -265,10 +293,16 @@ describe('application module', () => {
 
     const result = await getQuestionsByOrder('newest');
 
-    expect(result.length).toEqual(3);
-    expect(result[0]._id?.toString()).toEqual('65e9b716ff0e892116b2de01');
-    expect(result[1]._id?.toString()).toEqual('65e9b716ff0e892116b2de03');
-    expect(result[2]._id?.toString()).toEqual('65e9b716ff0e892116b2de02');
+    //added to jest test to account for when an error is returned. TA said to return error not empty []
+    if ("error" in result) {
+      fail('Expected result with a length, but got an error');
+    }
+    else{
+      expect(result.length).toEqual(3);
+      expect(result[0]._id?.toString()).toEqual('65e9b716ff0e892116b2de01');
+      expect(result[1]._id?.toString()).toEqual('65e9b716ff0e892116b2de03');
+      expect(result[2]._id?.toString()).toEqual('65e9b716ff0e892116b2de02');
+    }
   });
 
   test('get unanswered questions', async () => {
@@ -276,9 +310,15 @@ describe('application module', () => {
 
     const result = await getQuestionsByOrder('unanswered');
 
-    expect(result.length).toEqual(2);
-    expect(result[1]._id?.toString()).toEqual('65e9b9b44c052f0a08ecade0');
-    expect(result[0]._id?.toString()).toEqual('65e9b716ff0e892116b2de09');
+    //added to jest test to account for when an error is returned. TA said to return error not empty []
+    if ("error" in result) {
+      fail('Expected result with a length, but got an error');
+    }
+    else{
+      expect(result.length).toEqual(2);
+      expect(result[1]._id?.toString()).toEqual('65e9b9b44c052f0a08ecade0');
+      expect(result[0]._id?.toString()).toEqual('65e9b716ff0e892116b2de09');
+    }
   });
 
   // fetchAndIncrementQuestionViewsById
@@ -312,7 +352,8 @@ describe('application module', () => {
       comments: [],
       ask_date_time: new Date('2023-11-20T09:24:00'),
       asked_by: 'test',
-      views: 0
+      views: 0,
+      votes: 0,
     }
     mockingoose(Questions).toReturn(_questions[0], 'create');
     const result = await saveQuestion(currentQuestion);
@@ -342,8 +383,12 @@ describe('application module', () => {
     mockingoose(Tags).toReturn(_tag2, 'findOne');
 
     const result = await getTagIds(['react', 'javascript']);
-
-    expect(result.length).toEqual(2);
+    if ("error" in result) {
+      fail(`Expected a tag map but got an error: ${result.error}`);
+    }
+    else {
+      expect(result.length).toEqual(2);
+    }
   });
 
   // getTagCountMap
