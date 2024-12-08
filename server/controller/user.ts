@@ -126,6 +126,7 @@ router.get(
       return res.status(200).json({ questions });
     } catch (err: unknown) {
       if (err instanceof Error){
+        console.log("this is the error for getQuestions", err.message);
         return res.status(404).json({ message: err.message });
       }
     }
@@ -162,7 +163,7 @@ router.delete("/deleteQuestion/:id", validateSessionUser, async (req, res) => {
     }
   } catch (err: unknown) {
     if (err instanceof Error){
-      console.error("Error in deleteQuestion route:", err);
+      console.error("Error in deleteQuestion route", err);
       return res.status(500).json({
         success: false,
         message: "Internal server error",
