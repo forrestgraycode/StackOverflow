@@ -1,7 +1,6 @@
 import supertest from 'supertest';
 import mongoose from 'mongoose';
 import express from 'express';
-import { registerUser, loginUser } from '../models/application';
 import { Server } from 'http';
 import router from '../controller/user';
 
