@@ -89,8 +89,8 @@ const checkForUserSession = async () => {
       console.error("Error checking for user session: ", response.status);
       return null;
     }
-  } catch (error: any) {
-    console.error("Error checking for user: ", error.message);
+  } catch  {
+    console.error("Caught error checking for user ");
     return null;
   }
 };
@@ -107,9 +107,8 @@ const getUserProfileQuestions = async (
   try {
     const response = await api.get(`${USER_API_URL}/getQuestions/${id}`);
     return response;
-  } catch (err: any) {
-    console.error("Error fetching user profile questions: ", err.message);
-    return Promise.reject(err);
+  } catch {
+    return Promise.reject("Caught error fetching user profile questions");
   }
 };
 
@@ -126,9 +125,8 @@ const getUserProfileComments = async (
     const response = await api.get(`${USER_API_URL}/getComments/${id}`);
     console.log("look what i've caught: ", response);
     return response;
-  } catch (err: any) {
-    console.error("Error fetching user profile comments: ", err.message);
-    return Promise.reject(err);
+  } catch {
+    return Promise.reject("Caught error fetching user profile comments");
   }
 };
 
@@ -146,8 +144,8 @@ const deleteUserQuestion = async (userId: string, qid: string) => {
     if (response.data.success) {
       return response.data;
     }
-  } catch (err: any) {
-    console.error("Error deleting question: ", err.message);
+  } catch {
+    return { error: "Caught error deleting question"};
   }
 };
 
