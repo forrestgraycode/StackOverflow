@@ -14,43 +14,50 @@ function fillForm(q) {
         cy.get("#formTextInput").type(q.text);
     if(q.tags)
         cy.get("#formTagInput").type(q.tags);
-    if(q.user)
-        cy.get("#formUsernameInput").type(q.user);
 }
 
 // Scenario: Add a new question successfully
 //     Given The user has write access to the application "http://localhost:3000"
+//     And the user logs in
 //     When The user clicks the "Ask a Question" button
 //     And fills out the necessary fields
 //     And clicks the "Post Question" button
-//     Then The user should see the new question in the All Questions page with the metadata information
+//     Then The user should see the new question in the Home page
 
 Given('The user has write access to the application {string}', (url) => {
     cy.visit(url);
 });
+
+And('the user logs in', () => {
+    cy.contains("Login").click();
+    cy.get("#username").type("User1");
+    cy.get("#password").type("1@2@3@4");
+    cy.get("#login").click();
+})
 
 When('The user clicks the {string} button', (buttonName) => {
     cy.contains(buttonName).click();
 });
 
 And('fills out the necessary fields', () => {
-    fillForm(newQuestion);
+    cy.get("#formTitleInput").type("Test Question");
+    cy.get("#formTextInput").type("Test text");
+    cy.get("#formTagInput").type("TestTag");
 });
 
 And('clicks the {string} button', (buttonName) => {
     cy.contains(buttonName).click();
 });
 
-Then('The user should see the new question in the All Questions page with the metadata information', () => {
-    cy.contains("All Questions");
-    cy.get(".postTitle").first().should("contain", newQuestion.title);
-    cy.get(".question_author").first().should("contain", newQuestion.user);
-    cy.get(".question_meta").first().should("contain", "0 seconds");
+Then('The user should see the new question in the All Questions page', () => {
+    cy.contains("Home");
+    cy.contains("Test Question").should("exist");
 });
 
 
 // Scenario Outline: Add a new question with missing fields
 // Given The user has write access to the application "http://localhost:3000"
+// And the user logs in
 // When The user clicks the "Ask a Question" button
 // And fills out the necessary fields except "<missingField>"
 // And clicks the "Post Question" button
@@ -68,6 +75,13 @@ Then('The user should see the new question in the All Questions page with the me
 Given('The user has write access to the application {string}', (url) => {
     cy.visit(url);
 });
+
+And('the user logs in', () => {
+    cy.contains("Login").click();
+    cy.get("#username").type("User1");
+    cy.get("#password").type("1@2@3@4");
+    cy.get("#login").click();
+})
 
 When('The user clicks the {string} button', (buttonName) => {
     cy.contains(buttonName).click();

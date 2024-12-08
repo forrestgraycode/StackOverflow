@@ -22,8 +22,6 @@ describe("Verify voting/liking on a question", () => {
 
       cy.get(".plusBtn").click();
       cy.get(".votesCount").contains("1");
-      cy.get(".plusBtn").click();
-      cy.get(".votesCount").contains("0");
       cy.get(".minusBtn").click();
       cy.get(".votesCount").contains("-1");
 

@@ -2,33 +2,8 @@ import {
   Given,
   When,
   Then,
-  And,
-  Before,
-  After,
+  And
 } from "cypress-cucumber-preprocessor/steps";
-
-Before(() => {
-  cy.exec(
-    "npm run --prefix ../server remove_db mongodb://127.0.0.1:27017/fake_so"
-  );
-  cy.exec(
-    "npm run --prefix ../server populate_db mongodb://127.0.0.1:27017/fake_so"
-  );
-});
-
-After(() => {
-  cy.exec(
-    "npm run --prefix ../server remove_db mongodb://127.0.0.1:27017/fake_so"
-  );
-});
-
-// Scenario: Logging in as a preexisting user
-//     Given the user has read and write access to the application "http://localhost:3000"
-//     When the user clicks on the "Login" button
-//     And the user provides their credentials
-//     And the user submits the login request
-//     Then the user should be redirected to the "Home" page
-//     And the "Profile" button should be visible
 
 Given(
   "the user has read and write access to the application {string}",
@@ -249,17 +224,20 @@ And("that user has not signed in", () => {
   cy.contains("Profile").should("not.exist");
 });
 
-When('that user tries to like or dislike a question', () => {
-    cy.contains("Quick question about storage on android").click();
-    cy.get(".plusBtn").click();
-})
+When("that user tries to like or dislike a question", () => {
+  cy.contains("Quick question about storage on android").click();
+  cy.get(".plusBtn").click();
+});
 
-Then('the user should be prompted to login, so they can be authenticated', () => {
-    cy.on('window:alert', (text) => {
-        expect(text).to.equal('This is an alert message');
-      });
+Then(
+  "the user should be prompted to login, so they can be authenticated",
+  () => {
+    cy.on("window:alert", (text) => {
+      expect(text).to.equal("This is an alert message");
+    });
     cy.get(".votesCount").contains("0").should("exist");
-})
+  }
+);
 
 // Scenario: Creating a like/dislike (2)
 // Given the user has read and write access to the application "http://localhost:3000"
@@ -267,32 +245,27 @@ Then('the user should be prompted to login, so they can be authenticated', () =>
 // When that user tries to like or dislike a question
 // Then the user should be able to complete the operation
 Given(
-    "the user has read and write access to the application {string}",
-    (url) => {
-      cy.visit(url);
-    }
-  );
+  "the user has read and write access to the application {string}",
+  (url) => {
+    cy.visit(url);
+  }
+);
 
-  And(
-    "that user has signed in",
-    () => {
-      cy.contains("Login").click();
-      cy.get("#username").type("User1");
-      cy.get("#password").type("1@2@3@4");
-      cy.get("#login").click();
-    }
-  );
+And("that user has signed in", () => {
+  cy.contains("Login").click();
+  cy.get("#username").type("User1");
+  cy.get("#password").type("1@2@3@4");
+  cy.get("#login").click();
+});
 
-  When('that user tries to like or dislike a question', () => {
-    cy.contains("Quick question about storage on android").click();
-    cy.get(".plusBtn").click();
-})
+When("that user tries to like or dislike a question", () => {
+  cy.contains("Quick question about storage on android").click();
+  cy.get(".plusBtn").click();
+});
 
-Then('the user should be able to complete the operation', () => {
-    cy.get(".votesCount").contains("1").should("exist");
-})
-
-
+Then("the user should be able to complete the operation", () => {
+  cy.get(".votesCount").contains("1").should("exist");
+});
 
 // Scenario: Creating a Comment (1)
 // Given the user has read and write access to the application "http://localhost:3000"
@@ -301,24 +274,62 @@ Then('the user should be able to complete the operation', () => {
 // Then the user should be prompted to login, so they can be authenticated for commenting
 
 Given(
-    "the user has read and write access to the application {string}",
-    (url) => {
-      cy.visit(url);
-    }
-  );
+  "the user has read and write access to the application {string}",
+  (url) => {
+    cy.visit(url);
+  }
+);
 
-And('that user has not signed in', () => {
-    cy.contains("Profile").should("not.exist");
-})
+And("that user has not signed in", () => {
+  cy.contains("Profile").should("not.exist");
+});
 
-When('the user tries to submit a new comment', () => {
-    cy.contains("Quick question about storage on android").click();
-    cy.contains("Comments").click();
-    cy.contains("Add Comment").click();
-    cy.get("#commentTextInput").type("Invalid");
-    cy.contains("Post Comment").click();
-})
+When("the user tries to submit a new comment", () => {
+  cy.contains("Quick question about storage on android").click();
+  cy.contains("Comments").click();
+  cy.contains("Add Comment").click();
+  cy.get("#commentTextInput").type("Invalid");
+  cy.contains("Post Comment").click();
+});
 
-Then("the user should be prompted to login, so they can be authenticated for commenting", () => {
-    cy.contains("You must be logged in to submit a new comment").should("exist");
-})
+Then(
+  "the user should be prompted to login, so they can be authenticated for commenting",
+  () => {
+    cy.contains("You must be logged in to submit a new comment").should(
+      "exist"
+    );
+  }
+);
+
+// Scenario: Creating a Comment (2)
+//     Given the user has read and write access to the application "http://localhost:3000"
+//     And that user has signed in
+//     When the user tries to submit a new comment
+//     Then the operation should succeed
+
+Given(
+  "the user has read and write access to the application {string}",
+  (url) => {
+    cy.visit(url);
+  }
+);
+
+And("that user has signed in", () => {
+  cy.contains("Login").click();
+  cy.get("#username").type("User1");
+  cy.get("#password").type("1@2@3@4");
+  cy.get("#login").click();
+});
+
+When("the user tries to submit a new comment", () => {
+  cy.contains("Quick question about storage on android").click();
+  cy.contains("Comments").click();
+  cy.contains("Add Comment").click();
+  cy.get("#commentTextInput").type("Invalid");
+  cy.contains("Post Comment").click();
+});
+
+Then("the operation should succeed", () => {
+  cy.contains("Comments").click();
+  cy.contains("Invalid").should("exist");
+});
