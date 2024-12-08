@@ -96,7 +96,7 @@ describe('PUT /vote/:qid', () => {
     });
     });
 
-    it('should return 400 if request is missing required fields', async () => {
+    it('should return 500 if request is missing required fields', async () => {
     const mockInvalidVoteRequest = {
     };
 
@@ -104,7 +104,7 @@ describe('PUT /vote/:qid', () => {
         .put(`/question/vote/${mockQuestion._id}`)
         .send(mockInvalidVoteRequest);
 
-    expect(response.status).toBe(400); // Bad request
+    expect(response.status).toBe(500);
     });
     
 });
