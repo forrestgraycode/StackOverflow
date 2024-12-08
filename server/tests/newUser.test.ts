@@ -14,14 +14,22 @@ jest.mock('../models/application', () => ({
 let server: Server;
 const app = express();
 app.use(express.json());
+app.use((req, res, next) => {
+    req.session = {
+        user: { _id: 'mockUserId123', username: 'mockUser' },
+        destroy: jest.fn((callback) => callback(null)), // Mock destroy method
+    } as any; // I made it so the username must be taken from the req but there's strict typing for req.session
+        
+    next();
+});
 app.use('/user', router);
 
 describe('User API Tests', () => {
-    beforeEach(() => {
-        server = app.listen(0); // Start the server
+    beforeAll(() => {
+        server = app.listen(0); // Start the test server
     });
 
-    afterEach(async () => {
+    afterAll(async () => {
         server.close();
         await mongoose.disconnect();
     });
@@ -153,24 +161,36 @@ describe('User API Tests', () => {
     describe('POST /logout', () => {
         it('should log out a user and destroy the session', async () => {
         const response = await supertest(server).post('/user/logout');
-
         expect(response.status).toBe(200);
         expect(response.body.message).toBe('Logout successful');
         });
 
         it('should return 400 if no session is found', async () => {
-        server.close();
-        server = app.listen(0, () => {
-            app.use((req, res, next) => {
-            req.session = {} as any; 
-            next();
-            });
-        });
-
-        const response = await supertest(server).post('/user/logout');
-
-        expect(response.status).toBe(400);
-        expect(response.body.message).toBe('No user session found');
+            const tempApp = express();
+            tempApp.use(express.json());
+            tempApp.use('/user', (req, res, next) => {
+                (req.session as any) = null;
+                next();
+            }, router);
+    
+            // Start a temporary server
+            const tempServer = tempApp.listen(0);
+    
+            try {
+                const response = await supertest(tempServer).post('/user/logout');
+    
+                // Assertions
+                expect(response.status).toBe(400);
+                expect(response.body.message).toBe('No user session found');
+            } finally {
+                // Properly close the server to avoid open handles
+                await new Promise((resolve, reject) => {
+                    tempServer.close((err) => {
+                        if (err) reject(err);
+                        else resolve(undefined);
+                    });
+                });
+            }
         });
     });
 
