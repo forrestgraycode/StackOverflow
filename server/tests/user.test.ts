@@ -3,6 +3,8 @@ import mongoose from 'mongoose';
 import express from 'express';
 import { Server } from 'http';
 import router from '../controller/user';
+import { Request, Response, NextFunction } from 'express';
+import session, { SessionData } from 'express-session';
 
 // Mock application methods
 jest.mock('../models/application', () => ({
@@ -13,14 +15,29 @@ jest.mock('../models/application', () => ({
 let server: Server;
 const app = express();
 app.use(express.json());
-// I'm overriding the middleware directly here
-app.use((req, res, next) => {
+// // I'm overriding the middleware directly here
+// app.use((req: Request, res: Response, next: NextFunction) => {
+//     req.session = {
+//         user: { _id: 'mockUserId123', username: 'mockUser' },
+//         destroy: jest.fn((callback) => callback(null)), // Mock destroy method
+//     }; // I made it so the username must be taken from the req but there's strict typing for req.session
+//     next();
+// });
+app.use((req: Request, res: Response, next: NextFunction) => {
     req.session = {
         user: { _id: 'mockUserId123', username: 'mockUser' },
-        destroy: jest.fn((callback) => callback(null)), // Mock destroy method
-    } as any; // I made it so the username must be taken from the req but there's strict typing for req.session
+        id: 'mockSessionId',
+        cookie: new session.Cookie(),
+        regenerate: (callback: (err?: Error) => void) => callback(),
+        destroy: jest.fn((callback) => callback(null)),
+        reload: (callback: (err?: Error) => void) => callback(),
+        save: (callback: (err?: Error) => void) => callback(),
+        touch: () => {},
+    } as unknown as SessionData & session.Session;
     next();
 });
+
+
 app.use('/user', router);
 
 describe('User API Tests', () => {
