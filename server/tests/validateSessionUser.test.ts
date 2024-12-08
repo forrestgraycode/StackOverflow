@@ -2,17 +2,6 @@ import express, { Request, Response } from 'express';
 import supertest from 'supertest';
 import { validateSessionUser } from '../utils/validateSessionUser';
 
-// Define the mock user
-const mockUser = {
-    _id: 'mockUserId123',
-    username: 'mockUsername123',
-    email: 'mockUserId123@gmail.com',
-    password: '123456',
-    questions: [],
-    liked_questions: [],
-    comments: [],
-};
-
 // Function to create a new app instance for each test
 const createApp = () => {
     const app = express();
