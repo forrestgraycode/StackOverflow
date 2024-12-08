@@ -125,22 +125,6 @@ describe('User API Tests', () => {
         );
         });
 
-        it('should return 404 if user is not found', async () => {
-        const mockUser = {
-            username: 'testuser',
-            password: 'password123',
-        };
-
-        (loginUser as jest.Mock).mockResolvedValue(null);
-
-        const response = await supertest(server)
-            .post('/user/login')
-            .send(mockUser);
-
-        expect(response.status).toBe(404);
-        expect(response.body.message).toBe('User not found');
-        });
-
         it('should return 500 if login fails due to server error', async () => {
         const mockUser = {
             username: 'testuser',

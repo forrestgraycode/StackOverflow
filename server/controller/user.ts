@@ -35,15 +35,15 @@ router.post("/login", async (req, res) => {
 
   try {
     const user = await loginUser(username, password);
-    if (!user){
-      return res.status(404).json({ message: "User not found" });
-    }
     if ("_id" in user && "username" in user) {
       req.session.user = { _id: user._id, username: user.username };
       return res.status(200).json({ user: req.session.user });
     }
-  } catch (err: any) {
-    return res.status(500).json({ message: err.message });
+    return res.status(404).json({ message: "User not found" });
+  } catch (err: unknown) {
+    if (err instanceof Error) {
+      return res.status(500).json({ message: err.message });
+    }
   }
 });
 
@@ -54,7 +54,6 @@ router.post("/logout", async (req, res) => {
 
   req.session.destroy((err) => {
     if (err) {
-      console.error("Error removing user session: ", err);
       return res
         .status(500)
         .json({ message: "Failed to logout. Please try again. " });
@@ -84,8 +83,10 @@ router.post("/signup", async (req, res) => {
   try {
     const newUser = await registerUser(username, password, email);
     return res.status(200).json({ newUser });
-  } catch (err: any) {
-    return res.status(404).json({ message: err.message });
+  } catch (err: unknown) {
+    if (err instanceof Error){
+      return res.status(404).json({ message: err.message });
+    }
   }
 });
 
@@ -123,8 +124,10 @@ router.get(
     try {
       const questions = await getUserProfileQuestions(username);
       return res.status(200).json({ questions });
-    } catch (err: any) {
-      return res.status(404).json({ message: err.message });
+    } catch (err: unknown) {
+      if (err instanceof Error){
+        return res.status(404).json({ message: err.message });
+      }
     }
   }
 );
@@ -157,13 +160,15 @@ router.delete("/deleteQuestion/:id", validateSessionUser, async (req, res) => {
         message: result.message,
       });
     }
-  } catch (err: any) {
-    console.error("Error in deleteQuestion route:", err);
-    return res.status(500).json({
-      success: false,
-      message: "Internal server error",
-      error: err.message,
-    });
+  } catch (err: unknown) {
+    if (err instanceof Error){
+      console.error("Error in deleteQuestion route:", err);
+      return res.status(500).json({
+        success: false,
+        message: "Internal server error",
+        error: err.message,
+      });
+    }
   }
 });
 
@@ -195,13 +200,15 @@ router.post("/editQuestion/:id", validateSessionUser, async (req, res) => {
         message: result.message,
       });
     }
-  } catch (err: any) {
-    console.error("Error editing question: ", err.message);
-    return res.status(500).json({
-      success: false,
-      message: "Internal server error",
-      error: err.message,
-    });
+  } catch (err: unknown) {
+    if(err instanceof Error){
+      console.error("Error editing question: ", err.message);
+      return res.status(500).json({
+        success: false,
+        message: "Internal server error",
+        error: err.message,
+      });
+    }
   }
 });
 
@@ -223,8 +230,10 @@ router.get(
     try {
       const comments = await getUserProfileComments(sessionUser.username);
       return res.status(200).json({ comments });
-    } catch (err: any) {
-      return res.status(404).json({ message: err.message });
+    } catch (err: unknown) {
+      if (err instanceof Error){
+        return res.status(404).json({ message: err.message });
+      }
     }
   }
 );
@@ -258,13 +267,15 @@ router.post("/editComment/:id", validateSessionUser, async (req, res) => {
         message: result.message,
       });
     }
-  } catch (err: any) {
-    console.error("Error editing comment: ", err.message);
-    return res.status(500).json({
-      success: false,
-      message: "Internal server error",
-      error: err.message,
-    });
+  } catch (err: unknown) {
+    if (err instanceof Error){
+      console.error("Error editing comment: ", err.message);
+      return res.status(500).json({
+        success: false,
+        message: "Internal server error",
+        error: err.message,
+      });
+    }
   }
 });
 
@@ -295,13 +306,15 @@ router.delete("/deleteComment/:id", validateSessionUser, async (req, res) => {
         message: result.message,
       });
     }
-  } catch (err: any) {
-    return res.status(500).json({
-      success: false,
-      message: "Internal server error",
-      error: err.message,
-    });
-  }
+  } catch (err: unknown) {
+    if (err instanceof Error){
+      return res.status(500).json({
+        success: false,
+        message: "Internal server error",
+        error: err.message,
+      });
+    }
+    }
 });
 
 
@@ -322,8 +335,10 @@ router.get(
     try {
       const likedQuestions = await getUserProfileLikedQuestions(sessionUser?._id);
       return res.status(200).json({ likedQuestions });
-    } catch (err: any) {
-      return res.status(404).json({ message: err.message });
+    } catch (err: unknown) {
+      if (err instanceof Error){
+        return res.status(404).json({ message: err.message });
+      }
     }
   }
 );
