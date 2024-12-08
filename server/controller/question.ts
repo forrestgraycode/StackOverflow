@@ -71,7 +71,7 @@ const validateVoteRequestParamsBody = (
   params: UpdateQuestionVoteRequest["params"],
   body: UpdateQuestionVoteRequest["body"]
 ): { isValid: boolean; message?: string } => {
-  if (!params.qid && !body.vote_type) {
+  if (!params.qid || !body.vote_type) {
     return { isValid: false, message: "Invalid update vote params or body" };
   }
   return { isValid: true };
@@ -219,7 +219,7 @@ const updateQuestionVotes = async (
     }
     const { qid } = req.params;
     const { vote_type } = req.body;
-
+    
     const question = await handleUpdateVote(qid, userId, vote_type);
 
     // Add a delay for testing purposes

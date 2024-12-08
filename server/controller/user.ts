@@ -35,12 +35,13 @@ router.post("/login", async (req, res) => {
 
   try {
     const user = await loginUser(username, password);
-
+    if (!user){
+      return res.status(404).json({ message: "User not found" });
+    }
     if ("_id" in user && "username" in user) {
       req.session.user = { _id: user._id, username: user.username };
       return res.status(200).json({ user: req.session.user });
     }
-    return res.status(404).json({ message: "User not found" });
   } catch (err: any) {
     return res.status(500).json({ message: err.message });
   }
