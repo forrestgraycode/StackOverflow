@@ -1,5 +1,5 @@
 import React from "react";
-import PageClass, { PageClassProps } from ".";
+import PageClass from ".";
 import QuestionPage from "../questionPage/questionPageView";
 
 /**

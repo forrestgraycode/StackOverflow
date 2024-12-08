@@ -2,6 +2,10 @@ import supertest from 'supertest';
 import mongoose from 'mongoose';
 import { fetchAndIncrementQuestionViewsById } from '../models/application';
 import { Server } from 'http';
+import router from '../controller/question';
+import { Request, Response, NextFunction } from 'express';
+import session, { SessionData } from 'express-session';
+import express from 'express';
 
 jest.mock('../models/application', () => ({
   fetchAndIncrementQuestionViewsById: jest.fn()
@@ -9,6 +13,23 @@ jest.mock('../models/application', () => ({
 
 
 let server: Server;
+const app = express();
+app.use(express.json());
+app.use((req: Request, res: Response, next: NextFunction) => {
+    req.session = {
+        user: { _id: 'mockUserId123', username: 'mockUser' },
+        id: 'mockSessionId',
+        cookie: new session.Cookie(),
+        regenerate: (callback: (err?: Error) => void) => callback(),
+        destroy: (callback: (err?: Error) => void) => callback(),
+        reload: (callback: (err?: Error) => void) => callback(),
+        save: (callback: (err?: Error) => void) => callback(),
+        touch: () => {},
+    } as SessionData & session.Session;
+    next();
+});
+app.use('/question', router);
+
 const tag1 = {
   _id: '507f191e810c19729de860ea',
   name: 'tag1'
@@ -82,7 +103,8 @@ const mockQuestions = [
 describe('GET /getQuestionById/:qid', () => {
 
   beforeEach(() => {
-    server = require("../server");
+    // server = require("../server");
+    server = app.listen(0); // Start the test server
   });
 
   afterEach(async () => {

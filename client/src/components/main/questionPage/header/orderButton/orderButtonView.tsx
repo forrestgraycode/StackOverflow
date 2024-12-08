@@ -16,7 +16,7 @@ interface OrderButtonProps {
  * @returns 
  */
 const OrderButton = ({ message, setQuestionOrder }: OrderButtonProps) => {
-  const [isSelected, setIsSelected] = useState(false);
+  const [isSelected] = useState(false);
   return (
     <button
       className={`btn ${isSelected ? "btn-secondary" : "btn-outline-primary"}`}

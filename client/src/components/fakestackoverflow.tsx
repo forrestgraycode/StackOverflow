@@ -12,7 +12,6 @@ import LoginPageClass from "./main/routing/login";
 import UserProfilePageClass from "./main/routing/userProfile";
 import EditQuestionPageClass from "./main/routing/editQuestion";
 import EditCommentPageClass from "./main/routing/editComment";
-import { useAuth } from "../tool/AuthContext";
 
 /**
  * The main component for the Fake StackOverflow app

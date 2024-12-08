@@ -8,7 +8,7 @@ import { validateInput } from "../utils/validateInput";
  * @returns An object containing the form field values, and their state setter functions
  */
 export const useSignupUser = () => {
-  const { user, handleLoginUser } = useAuth();
+  const { handleLoginUser } = useAuth();
   const [username, setUsername] = useState<string>("");
   const [email, setEmail] = useState<string>("");
   const [passwordOne, setPasswordOne] = useState<string>("");
@@ -69,8 +69,8 @@ export const useSignupUser = () => {
       }
       handleLoginUser(response.newUser);
       setPage();
-    } catch (err: any) {
-      console.error("Error creating new user: ", err.message);
+    } catch {
+      console.error("Error creating new user");
     }
   };
 

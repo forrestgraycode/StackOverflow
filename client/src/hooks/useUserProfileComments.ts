@@ -32,12 +32,12 @@ export const useUserProfileComments = () => {
                 setLoading(false);
                 console.log(comments);
             }
-            } catch (error: any) {
-                console.error("Error feetching comments: ", error.message);
+            } catch {
+                console.error("Error feetching comments");
             }
         };
         fetchComments();
-    }, []);
+    });
 
     
     /**
@@ -51,8 +51,8 @@ export const useUserProfileComments = () => {
             if (response.success) {
                 setComments(comments.filter((comment) => comment._id !== commentId));
             }
-        } catch (err: any) {
-            console.error("Error deleting question: " , err.message);
+        } catch {
+            console.error("Error deleting question");
         }
     }
 

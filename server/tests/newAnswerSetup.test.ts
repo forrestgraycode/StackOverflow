@@ -61,7 +61,6 @@ describe("POST /addAnswer", () => {
         const response = await supertest(app) // Use app directly
             .post("/answer/addAnswer/mockUserId123")
             .send(mockReqBody);
-        console.log(response);
         expect(response.status).toBe(200);
         expect(response.body).toEqual(mockAnswer);
     });

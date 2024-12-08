@@ -4,6 +4,8 @@ import express from 'express';
 import { deleteUserQuestion, editUserQuestion, deleteUserComment, editUserComment } from '../models/application';
 import router from '../controller/user';
 import { Server } from 'http';
+import { Request, Response, NextFunction } from 'express';
+import session, { SessionData } from 'express-session';
 
 // Mock application methods
 jest.mock('../models/application', () => ({
@@ -27,8 +29,21 @@ const mockUser = {
 let server: Server;
 const app = express();
 app.use(express.json());
-app.use((req, res, next) => {
-    req.session = { user: { _id: mockUser._id, username: mockUser.username } } as any; // Use mockUser's _id and username
+// app.use((req, res, next) => {
+//     req.session = { user: { _id: mockUser._id, username: mockUser.username } } as any; // Use mockUser's _id and username
+//     next();
+// });
+app.use((req: Request, res: Response, next: NextFunction) => {
+    req.session = {
+        user: { _id: 'mockUserId123', username: 'mockUser' },
+        id: 'mockSessionId',
+        cookie: new session.Cookie(),
+        regenerate: (callback: (err?: Error) => void) => callback(),
+        destroy: (callback: (err?: Error) => void) => callback(),
+        reload: (callback: (err?: Error) => void) => callback(),
+        save: (callback: (err?: Error) => void) => callback(),
+        touch: () => {},
+    } as SessionData & session.Session;
     next();
 });
 app.use('/user', router);

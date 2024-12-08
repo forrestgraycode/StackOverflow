@@ -29,8 +29,8 @@ export const useUserProfileQuestions = () => {
         setLoading(false);
         console.log(questions);
       }
-    } catch (err: any) {
-        console.error("Error feetching questions: ", err.message);
+    } catch {
+        console.error("Error feetching questions");
     }
   };
   
@@ -45,8 +45,8 @@ export const useUserProfileQuestions = () => {
         if (response.success) {
             setQuestions(questions.filter((question) => question._id !== qid));
         }
-    } catch (err: any) {
-        console.error("Error deleting question: " , err.message);
+    } catch {
+        console.error("Error deleting question");
     }
   }
 
@@ -56,7 +56,7 @@ export const useUserProfileQuestions = () => {
   useEffect(() => {
     fetchQuestions();
     console.log("LET'S GET THE QUESTIONS");
-  }, []);
+  });
 
   return { user, questions, setQuestions, loading, handleDeleteQuestion };
 };

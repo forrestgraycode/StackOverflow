@@ -56,8 +56,8 @@ export const useEditQuestion = (
       } else {
         setTitleErr("Server error during update... Try again.");
       }
-    } catch (err: any) {
-      console.error("Error editing question: ", err.message);
+    } catch {
+      console.error("Error editing question");
     }
   };
 
