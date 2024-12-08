@@ -11,6 +11,7 @@ jest.mock('../models/application', () => ({
     loginUser: jest.fn(),
 }));
 
+
 let server: Server;
 const app = express();
 app.use(express.json());
