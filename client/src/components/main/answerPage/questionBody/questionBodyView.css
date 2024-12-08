@@ -19,3 +19,39 @@
     flex-direction: column;
     margin-left: 5%;
 }
+
+.vote_button {
+    background-color: transparent;
+    cursor: pointer;
+}  
+
+.vote_button.active {
+    font-weight: bold;
+}
+
+
+.upvote {
+    color: gray; 
+}
+
+.upvote.active {
+    color: green; /* Green for active upvote */
+}
+
+.downvote {
+    color: gray; /* Default color for downvote button */
+}
+
+.downvote.active {
+    color: red; /* Red for active downvote */
+}
+
+.votesCount {
+    display: flex;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.plusBtn {
+    margin-right: 0px;
+}

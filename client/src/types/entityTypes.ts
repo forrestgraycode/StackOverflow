@@ -46,8 +46,13 @@ interface QuestionResponseType {
   ask_date_time: string;
   text: string;
 }
+interface QuestionVoteResponseType {
+  question: QuestionResponseType; // The updated global question data
+  userVote: 'up' | 'down' | null; // The user's specific vote type for this question
+}
 
 interface Question {
+  _id?: string
   answers: {
     text: string;
     ans_by: string;
@@ -58,6 +63,10 @@ interface Question {
     commenter: string;
     comment_date_time: string;
   }[];
+  tags: {
+    _id: string;
+    name: string;
+  }[];
   title: string;
   views: number;
   votes: number; 
@@ -65,6 +74,7 @@ interface Question {
   asked_by: string;
   ask_date_time: string;
 }
+
 
 interface Tag {
   name: string;
@@ -123,6 +133,8 @@ export type {
   AnswerResponseType,
   CommentResponseType,
   QuestionResponseType,
+  QuestionVoteResponseType,
   TagResponseType,
-  User
+  User,
+  Comment,
 };

@@ -1,0 +1,41 @@
+.profile {
+  z-index: 1;
+}
+
+/* General button styling */
+.editBtn, .deleteBtn {
+  display: inline-block;
+  padding: 8px 16px;
+  font-size: 14px;
+  text-align: center;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-warning {
+  background-color: #ffc107;
+  color: #212529; 
+}
+
+.btn-warning:hover {
+  background-color: #e0a800;
+}
+
+.btn-danger {
+  background-color: #dc3545;
+  color: white;
+}
+
+.btn-danger:hover {
+  background-color: #c82333;
+}
+
+.btn + .btn {
+  margin-left: 2px;
+}
+
+.green {
+  color: green;
+}

@@ -1,33 +1,38 @@
 import { useState } from "react";
 import { addAnswer } from "../services/answerService";
 import { QuestionIdFunctionType } from "../types/functionTypes";
+import { useAuth } from "../tool/AuthContext";
+import { validateInput } from "../utils/validateInput";
 
 /**
  * A hook to validate the entries in the new answer form
- * @param qid 
- * @param handleAnswer 
+ * @param qid
+ * @param handleAnswer
  */
 export const useNewAnswer = (
   qid: string,
   handleAnswer: QuestionIdFunctionType
 ) => {
-  const [usrn, setUsrn] = useState<string>("");
+  const { user } = useAuth();
   const [text, setText] = useState<string>("");
-  const [usrnErr, setUsrnErr] = useState<string>("");
   const [textErr, setTextErr] = useState<string>("");
 
   const postAnswer = async () => {
     let isValid = true;
+    isValid =
+      validateInput(
+        user,
+        setTextErr,
+        "You must be logged in to submit a new comment"
+      ) === false
+        ? false
+        : isValid;
+    isValid =
+      validateInput(text, setTextErr, "Answer text cannot be empty") === false
+        ? false
+        : isValid;
 
-    if (!usrn) {
-      setUsrnErr("Username cannot be empty");
-      isValid = false;
-    }
-
-    if (!text) {
-      setTextErr("Answer text cannot be empty");
-      isValid = false;
-    }
+    console.log(isValid);
 
     if (!isValid) {
       return;
@@ -35,22 +40,19 @@ export const useNewAnswer = (
 
     const answer = {
       text: text,
-      ans_by: usrn,
+      ans_by: user?.username as string,
       ans_date_time: new Date(),
     };
 
-    const res = await addAnswer(qid, answer);
+    const res = await addAnswer(user?._id as string, qid, answer);
     if (res && res._id) {
       handleAnswer(qid);
     }
   };
 
   return {
-    usrn,
-    setUsrn,
     text,
     setText,
-    usrnErr,
     textErr,
     postAnswer,
   };

@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from "react";
+import { Comment, Question } from "../types/entityTypes";
 import Header from "./header";
 import Main from "./main/mainView";
 import HomePageClass from "./main/routing/home";
@@ -8,6 +9,9 @@ import NewQuestionPageClass from "./main/routing/newQuestion";
 import NewAnswerPageClass from "./main/routing/newAnswer";
 import NewCommentPageClass from "./main/routing/newComment";
 import LoginPageClass from "./main/routing/login";
+import UserProfilePageClass from "./main/routing/userProfile";
+import EditQuestionPageClass from "./main/routing/editQuestion";
+import EditCommentPageClass from "./main/routing/editComment";
 
 /**
  * The main component for the Fake StackOverflow app
@@ -51,7 +55,7 @@ const FakeStackOverflow = () => {
         clickTag,
         handleNewQuestion,
         handleNewAnswer,
-        handleNewComment,
+        handleNewComment
       })
     );
   };
@@ -77,7 +81,7 @@ const FakeStackOverflow = () => {
         clickTag,
         handleNewQuestion,
         handleNewAnswer,
-        handleNewComment,
+        handleNewComment
       })
     );
   };
@@ -129,7 +133,7 @@ const FakeStackOverflow = () => {
         clickTag,
         handleNewQuestion,
         handleNewAnswer,
-        handleNewComment,
+        handleNewComment
       })
     );
   };
@@ -268,7 +272,6 @@ const FakeStackOverflow = () => {
   };
 
   const handleLoginUser = () => {
-    console.log("handleLoginUser");
     setPageInstance(
       new LoginPageClass({
         search,
@@ -285,7 +288,79 @@ const FakeStackOverflow = () => {
         handleNewQuestion,
         handleNewAnswer,
         handleNewComment,
-        setPageInstance
+        setPageInstance,
+      })
+    );
+  };
+
+  const handleEditQuestion = (question: Question, returnToProfile: () => void) => {
+    setPageInstance(
+      new EditQuestionPageClass({
+        search,
+        title,
+        setQuestionPage,
+        questionOrder,
+        setQuestionOrder,
+        qid,
+        handleQuestions,
+        handleTags,
+        handleAnswer,
+        handleComment,
+        clickTag,
+        handleNewQuestion,
+        handleNewAnswer,
+        handleNewComment,
+        setPageInstance,
+        question,
+        returnToProfile
+      })
+    )
+  }
+
+  const handleEditComment = (comment: Comment, returnToProfile: () => void) => {
+    setPageInstance(
+      new EditCommentPageClass({
+        search,
+        title,
+        setQuestionPage,
+        questionOrder,
+        setQuestionOrder,
+        qid,
+        handleQuestions,
+        handleTags,
+        handleAnswer,
+        handleComment,
+        clickTag,
+        handleNewQuestion,
+        handleNewAnswer,
+        handleNewComment,
+        setPageInstance,
+        comment,
+        returnToProfile
+      })
+    )
+  }
+
+  const handleUserProfile = () => {
+    setPageInstance(
+      new UserProfilePageClass({
+        search,
+        title,
+        setQuestionPage,
+        questionOrder,
+        setQuestionOrder,
+        qid,
+        handleQuestions,
+        handleTags,
+        handleAnswer,
+        handleComment,
+        clickTag,
+        handleNewQuestion,
+        handleNewAnswer,
+        handleNewComment,
+        setPageInstance,
+        handleEditQuestion,
+        handleEditComment
       })
     );
   };
@@ -342,7 +417,12 @@ const FakeStackOverflow = () => {
   pageInstance.qid = qid;
   return (
     <>
-      <Header search={search} setQuestionPage={setQuestionPage} handleLoginUser={handleLoginUser} />
+      <Header
+        search={search}
+        setQuestionPage={setQuestionPage}
+        handleLoginUser={handleLoginUser}
+        handleUserProfile={handleUserProfile}
+      />
       <Main
         search={search}
         title={title}

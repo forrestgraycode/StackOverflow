@@ -19,7 +19,11 @@ const CommentSchema = new mongoose.Schema(
       type: String,
       required: true,
     },
-    // commenter: { type: Schema.Types.ObjectId, ref: 'User' },
+    // commenter: {
+    //   type: mongoose.Schema.Types.ObjectId,
+    //   ref: 'User',
+    //   required: true,
+    // },
     commenter: {
       type: String,
       required: true,

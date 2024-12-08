@@ -5,12 +5,14 @@ import {
   ITag,
   IUser,
   IComment,
+  IUserVote,
 } from "../models/types/types";
 import Questions from "./questions";
 import Tags from "../models/tags";
 import Tag from "../models/tags";
 import User from "./users";
 import Comments from "../models/comments";
+import UserVote from "./userVotes";
 // const comments = require("../models/comments");
 
 /**
@@ -38,7 +40,7 @@ const addTag = async (tname: string) => {
 
     return savedTag._id.toString();
   } catch {
-    return {error: "Error when adding tag"};
+    return { error: "Error when adding tag" };
   }
 };
 
@@ -106,7 +108,7 @@ const getQuestionsByOrder = async (order: SortOrder) => {
     }
     return [];
   } catch {
-    return {error: "Error retrieving questions by order"};
+    return { error: "Error retrieving questions by order" };
   }
 };
 
@@ -197,33 +199,104 @@ const fetchAndIncrementQuestionViewsById = async (
   }
 };
 
-
 /**
- * Function that fetches a question by id and changes the votes
+ * Function that fetches a question by id for the specific userId and increments the votes by whatever vote
  * @param qid
- * @returns a question object with the changed votes
+ * @returns a question object with the incremented views
  */
-const fetchAndChangeVote = async (
+const fetchAndChangeQuestionVotes = async (
   qid: string,
-  votes: number
+  userId: string,
+  vote_type: "up" | "down" | null
 ): Promise<ErrorWrapped<IQuestion | null>> => {
   let r: IQuestion | null = null;
   if (!qid || qid === "") {
     return { error: "Error when fetching and updating a question" };
   }
   try {
+    // Fetch the user's existing vote for the question
+    let voteIncrement = 0;
+
+    const userVote = await UserVote.findOne({ questionId: qid, userId }).populate("vote_type").exec();
+    if (userVote?.vote_type === "up") {
+      if (vote_type === null) voteIncrement = -1; //clears it
+      else if (vote_type === "down") voteIncrement = -2; // change to downvote
+    } else if (userVote?.vote_type === "down") {
+      if (vote_type === "up") {
+        voteIncrement = +2;
+      } //change to upvote
+      else if (vote_type === null) voteIncrement = +1; // clears it
+    } else if (userVote?.vote_type === null) {
+      //user never votes for it
+      if (vote_type === "up") voteIncrement = +1; //upvote
+      else if (vote_type === "down") voteIncrement = -1; //downvote
+      else { 
+        console.log("clear it");
+        console.log(userVote?.vote_type);
+        console.log(vote_type);
+      }
+    } else {
+      if (vote_type === "up") voteIncrement = +1; //upvote
+      else if (vote_type === "down") voteIncrement = -1; //downvote
+    }
+
+    // Update user's vote in UserVote collection
+    if (vote_type) {
+      if (!userVote) {
+        // If no vote exists, create a new one
+        const newUserVote = await UserVote.create({ questionId: qid, userId, vote_type: vote_type });
+        console.log("this is the new user");
+        console.log(newUserVote);
+        await newUserVote.save();
+      } else {
+        // Update the existing vote
+        if (userVote.vote_type === vote_type) {
+          // Clear the vote
+          userVote.vote_type = null;
+          await userVote.save();
+        } else {
+          userVote.vote_type = vote_type;
+          await userVote.save();
+        }
+      }
+    } else {
+      // Clear the user's vote if vote_type is null
+      if (userVote) {
+        userVote.vote_type = null;
+        await userVote.save();
+      }
+    }
     const question = await Questions.findOneAndUpdate(
       { _id: qid },
-      { $set: { votes } }, // Only update the votes field
-      { new: true } //TODO: might not need this
-      )
+      { $inc: { votes: voteIncrement } },
+      { new: true } //TODO: check if we need this
+    )
       .populate("answers")
       .populate("comments")
       .populate("tags");
+
     r = question;
     return r;
   } catch {
-    return { error: "Failed incrementing and fetching" };
+    return { error: "Failed updating the vote count" };
+  }
+};
+
+const fetchQuestionUserVote = async (
+  qid: string,
+  userId: string
+): Promise<ErrorWrapped<IUserVote | null>> => {
+  let result: IUserVote | null = null;
+  try {
+    result = await UserVote.findOne({ questionId: qid, userId }).exec();
+    if (result == null) {
+      return null;
+    }
+    return result; //if it's null that means vote was never set
+  } catch {
+    return {
+      error: "Failed getting the vote for this userId for this question",
+    };
   }
 };
 
@@ -273,7 +346,7 @@ const saveQuestion = async (q: IQuestion) => {
  * @param a answer object to save
  * @returns the answer object saved to the database
  * or an object with an error message if the save failed
- * @throws an error if the answer is invalid
+ * @throws an error if the answer is invalidget
  */
 const saveAnswer = async (a: IAnswer): Promise<ErrorWrapped<IAnswer>> => {
   try {
@@ -323,7 +396,7 @@ const getTagIds = async (tagNames: string[]) => {
     }
     return result;
   } catch {
-    return {error: "Error when getting tag IDs"};
+    return { error: "Error when getting tag IDs" };
   }
 };
 
@@ -371,7 +444,7 @@ const addCommentToQuestion = async (
     if (!qid) {
       return { error: "QID cannot be null" };
     }
-    
+
     const question = await Questions.findById(qid).populate("comments");
     if (!question) {
       return { error: "Question was not found" };
@@ -442,11 +515,18 @@ const loginUser = async (
     }
 
     return { message: "Error retrieving user with input credentials" };
-  } catch (err: any) {
-    throw new Error(`Error logging in: ${err.message}`);
+  } catch {
+    throw new Error(`Error logging in:`);
   }
 };
 
+/**
+ * Registers a new user into the system and persists their information into the database
+ * @param username The new user's username
+ * @param password The new user's password
+ * @param email The new user's email
+ * @returns {IUser} The newly created user
+ */
 const registerUser = async (
   username: string,
   password: string,
@@ -475,11 +555,182 @@ const registerUser = async (
     }
 
     return { message: "Error saving new user into the database" };
-  } catch (err: any) {
-    console.error(`Error registering new user: `, err.message);
-    return { message: `Error registering new user: ${err.message}` };
+  } catch {
+    console.error(`Error registering new user: `);
+    return { message: `Error registering new user:` };
   }
 };
+/**
+ * Fetches a user's questions for displaying on their profile page
+ * @param username The user's username to execute the DB query
+ * @returns {IQuestion[]} A list of questions queried from the database
+ */
+const getUserProfileQuestions = async (username: string) => {
+  try {
+    const questions: IQuestion[] = await Questions.find({
+      asked_by: username,
+    }).populate("tags");
+    if (!questions) {
+      throw new Error("No questions found with input parameters");
+    }
+    return questions;
+  } catch  {
+    console.error("Error fetching questions for user profile: ");
+    return { message: `Error fetching questions for profile:` };
+  }
+};
+
+/**
+ * Handles the deletion of a user's question
+ * @param qid the id of the question to be deleted
+ */
+const deleteUserQuestion = async (qid: string) => {
+  try {
+    const result = await Questions.findByIdAndDelete(qid);
+    if (!result) {
+      return { message: "Question not found" };
+    }
+    return { message: "Question deleted successfully", data: result };
+  } catch {
+    console.error("Error deleting question: ");
+    return { message: "Error deleting question:"};
+  }
+};
+
+/**
+ * Handles the editing/updating of a user's question within the system
+ * @param title {string} title text to update
+ * @param text {string} body text to update
+ * @param id {string} question id to use for finding the question
+ * @returns {Object} An object containing a success indicator, the new question, and a message
+ */
+const editUserQuestion = async (title: string, text: string, id: string) => {
+  try {
+    const updatedQuestion = await Questions.findByIdAndUpdate(
+      id,
+      { title, text },
+      { new: true }
+    );
+
+    if (!updatedQuestion) {
+      return { success: false, message: "Question not found" };
+    }
+
+    return {
+      success: true,
+      message: "Question updated successfully",
+      data: updatedQuestion,
+    };
+  } catch {
+    console.error("Error updating question: ");
+    return { message: "Error updating question" };
+  }
+};
+
+/**
+ * Fetches a user's comments for displaying on their profile page
+ * @param id The user's username to execute the DB query
+ * @returns {IComment[]} A list of comments queried from the database
+ */
+const getUserProfileComments = async (username: string) => {
+  try {
+    const comments: IComment[] = await Comments.find({
+      commenter: username,
+    });
+    console.log("this is the username");
+    console.log(comments);
+    if (!comments) {
+      throw new Error("No comments found with input parameters");
+    }
+    return comments;
+  } catch {
+    console.log("Error fetching comments");
+    return { error: `Error fetching comments for profile` };
+  }
+};
+
+/**
+ * Fetches a user's liked questions for displaying on their profile page
+ * @param id The user's username to execute the DB query
+ * @returns {IQuestion[]} A list of questions queried from the database
+ */
+const getUserProfileLikedQuestions = async (userId: string) => {
+  try {
+    const voteUps = await UserVote.find(
+      {
+        userId: userId,
+        vote_type: 'up'
+      }
+    ).populate("questionId")
+    .exec();
+    
+    if (!voteUps) {
+      throw new Error("No liked questions found with input parameters");
+    }
+
+    //Get the populated questions
+    const likedQuestions = voteUps.map((vote) => vote.questionId)
+    console.log("These are the liked questions: ", likedQuestions);
+
+    return likedQuestions;
+  } catch {
+    console.log("Error fetching liked questions");
+    return { error: `Error fetching liked questions for profile` };
+  }
+};
+
+/**
+ * Handles the editing/updating of a user's comment within the system
+ * @param text {string} body text to update
+ * @param id {string} comment id to use for finding the question
+ * @returns {Object} An object containing a success indicator, the updated comment, and a message
+ */
+const editUserComment = async (text: string, commentId: string) => {
+  try {
+    const updatedComment = await Comments.findByIdAndUpdate(
+      commentId,
+      { text: text },
+      { new: true }
+    );
+
+    if (!updatedComment) {
+      return { success: false, message: "Comment not found" };
+    }
+    return {
+      success: true,
+      message: "Comment updated successfully",
+      data: updatedComment,
+    };
+
+  } catch {
+    console.error("Error updating comment: ");
+    return { message: "Error updating comment:" };
+  }
+};
+
+
+/**
+ * Handles the deletion of a user's comment
+ * @param qid the id of the comment to be deleted
+ */
+const deleteUserComment = async (commentId: string) => {
+  try {
+    const result = await Comments.findByIdAndDelete(commentId);
+    console.log("in application: ", result);
+    if (!result) {
+      return { success: false, message: "Comment not found" };
+    }
+    return {
+      success: true,
+      message: "Comment deleted successfully",
+      data: result,
+    };
+  } catch {
+    console.error("Error deleting comment: ");
+    return { message: "Error deleting comment: " };
+  }
+};
+
 
 export {
   addTag,
@@ -495,5 +746,13 @@ export {
   getTagCountMap,
   loginUser,
   registerUser,
-  fetchAndChangeVote
+  getUserProfileQuestions,
+  deleteUserQuestion,
+  editUserQuestion,
+  fetchQuestionUserVote,
+  fetchAndChangeQuestionVotes,
+  getUserProfileComments,
+  editUserComment,
+  deleteUserComment,
+  getUserProfileLikedQuestions,
 };

@@ -1,6 +1,5 @@
 import "./newCommentView.css";
 import Form from "../baseComponents/form/formView";
-import Input from "../baseComponents/input/inputView";
 import Textarea from "../baseComponents/textarea/textAreaView";
 import { useNewComment } from "../../../hooks/useNewComment";
 import { QuestionIdFunctionType } from "../../../types/functionTypes";
@@ -16,18 +15,11 @@ interface NewCommentProps {
  * @returns 
  */
 const NewComment = ({ qid, handleComment }: NewCommentProps) => {
-  const { usrn, setUsrn, text, setText, usrnErr, textErr, postComment } =
+  const { text, setText, textErr, postComment } =
     useNewComment(qid, handleComment);
 
   return (
     <Form>
-      <Input
-        title={"Username"}
-        id={"commentUsernameInput"}
-        val={usrn}
-        setState={setUsrn}
-        err={usrnErr}
-      />
       <Textarea
         title={"Comment Text"}
         id={"commentTextInput"}

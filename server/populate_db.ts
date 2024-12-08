@@ -7,9 +7,10 @@ import mongoose from 'mongoose';
 import Answer from './models/answers';
 import Question from './models/questions';
 import Tag from './models/tags';
-import Comment from './models/comments'
+import Comment from './models/comments';
 import User from './models/users';
-import { ITag, IAnswer, IQuestion, IComment, IUser } from './models/types/types'
+import UserVote from './models/userVotes';
+import { ITag, IAnswer, IQuestion, IComment, IUser, IUserVote } from './models/types/types'
 import {
   Q1_DESC, Q1_TXT,
   Q2_DESC, Q2_TXT,
@@ -69,8 +70,23 @@ function userCreate(username: string, email: string, password: string, questions
   return user.save();
 }
 
+
+function userVoteCreate(questionId: string, userId: string, vote_type: 'up' | 'down' | null): Promise<IUserVote> {
+  const userVote = new UserVote({ questionId, userId, vote_type });
+  return userVote.save();
+}
+
 const populate = async () => {
   try {
+
+    const u1 = await userCreate("User1", "User1@gmail.com", "1@2@3@4", [], [], []);
+    const u2 = await userCreate("User2", "User2@gmail.com", "123456", [], [], []);
+    // const u3 = await userCreate("User1", "User3@gmail.com", "123456", [], [], []);
+
+    if (!u1._id || !u2._id) {
+      throw new Error("Invalid data: Missing _id for user");
+    }
+
     const t1 = await tagCreate('react');
     const t2 = await tagCreate('javascript');
     const t3 = await tagCreate('android-studio');
@@ -87,17 +103,23 @@ const populate = async () => {
     const a7 = await answerCreate(A7_TXT, 'mackson3332', new Date('2023-02-22T17:19:00'));
     const a8 = await answerCreate(A8_TXT, 'ihba001', new Date('2023-03-22T21:17:53'));
 
-    const c1 = await commentCreate(C1_TXT, 'desporous', new Date('2023-11-20T03:24:42'));
-    const c2 = await commentCreate(C2_TXT, 'desporous', new Date('2023-11-20T03:24:42'));
-    const c3 = await commentCreate(C3_TXT, 'desporous', new Date('2023-11-20T03:24:42'));
+    const c1 = await commentCreate(C1_TXT, u1.username, new Date('2023-11-20T03:24:42'));
+    const c2 = await commentCreate(C2_TXT, u1.username, new Date('2023-11-20T03:24:42'));
+    const c3 = await commentCreate(C3_TXT, u1.username, new Date('2023-11-20T03:24:42'));
+    
+    const q1 = await questionCreate(Q1_DESC, Q1_TXT, [t1, t2], [a1, a2], [], 'Joji John', new Date('2022-01-20T03:00:00'), 10, -1);
+    const q2= await questionCreate(Q2_DESC, Q2_TXT, [t3, t4, t2], [a3, a4, a5],[],  'saltyPeter', new Date('2023-01-10T11:24:30'), 121, 0);
+    const q3= await questionCreate(Q3_DESC, Q3_TXT, [t5, t6], [a6, a7], [], 'monkeyABC', new Date('2023-02-18T01:02:15'), 200, 3);
+    const q4= await questionCreate(Q4_DESC, Q4_TXT, [t3, t4, t5], [a8], [c1, c2, c3], 'elephantCDE', new Date('2023-03-10T14:28:01'), 103, 0);
+    
+    if (!q1._id || !q2._id || !q3._id || !q4._id) {
+      throw new Error("Invalid data: Missing _id for question");
+    }
 
-    await questionCreate(Q1_DESC, Q1_TXT, [t1, t2], [a1, a2], [], 'Joji John', new Date('2022-01-20T03:00:00'), 10, 0);
-    await questionCreate(Q2_DESC, Q2_TXT, [t3, t4, t2], [a3, a4, a5],[],  'saltyPeter', new Date('2023-01-10T11:24:30'), 121, 3);
-    await questionCreate(Q3_DESC, Q3_TXT, [t5, t6], [a6, a7], [], 'monkeyABC', new Date('2023-02-18T01:02:15'), 200, -1);
-    await questionCreate(Q4_DESC, Q4_TXT, [t3, t4, t5], [a8], [c1, c2, c3], 'elephantCDE', new Date('2023-03-10T14:28:01'), 103, 0);
-
-    await userCreate("User1", "User1@gmail.com", "123456", [], [], []);
-    await userCreate("User2", "User2@gmail.com", "123456", [], [], []);
+    await userVoteCreate(q1._id, u1._id, 'up');
+    await userVoteCreate(q2._id, u1._id, 'down');
+    await userVoteCreate(q3._id, u1._id, 'up');
+    await userVoteCreate(q4._id, u1._id, null);
 
     console.log('done');
   } catch (err) {

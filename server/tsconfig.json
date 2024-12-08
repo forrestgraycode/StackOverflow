@@ -7,10 +7,11 @@
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true,
     "outDir": "./dist",
-    "inlineSourceMap": true
+    "inlineSourceMap": true,
   },
   "include": [
-    "./**/*.ts"
+    "./**/*.ts",
+    "types.d.ts" // Add this line if the file is at the root
   ],
   "exclude": [
     "node_modules"

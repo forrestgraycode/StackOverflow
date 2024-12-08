@@ -60,7 +60,7 @@ const LoginPageView: React.FC<LoginPageViewProps> = (props: LoginPageViewProps) 
                   )}
                 </div>
                 <div className="d-grid">
-                  <button type="submit" className="btn btn-primary">
+                  <button type="submit" id="login" className="btn btn-primary">
                     Login
                   </button>
                 </div>
@@ -68,9 +68,9 @@ const LoginPageView: React.FC<LoginPageViewProps> = (props: LoginPageViewProps) 
               <div className="mt-3 text-center">
                 <p>
                   Dont have an account?{" "}
-                  <a onClick={handleSignupView} className="text-decoration-none">
+                  <button onClick={handleSignupView} className="text-decoration-none">
                     Sign up here
-                  </a>
+                  </button>
                 </p>
               </div>
             </div>

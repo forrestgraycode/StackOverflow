@@ -27,21 +27,24 @@ const QuestionHeader = ({
   handleNewQuestion,
 }: QuestionHeaderProps) => {
   return (
-    <div>
-      <div className="space_between right_padding">
-        <div className="bold_title">{title_text}</div>
+    <div className="p-3 border rounded shadow-sm mb-4">
+      {/* Header Row */}
+      <div className="d-flex justify-content-between align-items-center mb-3">
+        <h2 className="fw-bold mb-0">{title_text}</h2>
         <button
-          className="bluebtn"
-          onClick={() => {
-            handleNewQuestion();
-          }}
+          className="btn btn-primary"
+          onClick={() => handleNewQuestion()}
         >
           Ask a Question
         </button>
       </div>
-      <div className="space_between right_padding">
-        <div id="question_count">{qcnt} questions</div>
-        <div className="btns">
+
+      {/* Subheader Row */}
+      <div className="d-flex justify-content-between align-items-center">
+        <span id="question_count" className="text-muted">
+          {qcnt} questions
+        </span>
+        <div className="btn-group">
           {["Newest", "Active", "Unanswered"].map((m, idx) => (
             <OrderButton
               key={idx}

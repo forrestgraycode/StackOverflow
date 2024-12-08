@@ -1,15 +1,45 @@
 import cors from 'cors';
 import mongoose from 'mongoose';
 import express, { type Express } from 'express';
+import session from "express-session";
+import rateLimit from 'express-rate-limit';
 import { Server } from 'http'; // Import the Server type from Node.js
 
 const MONGO_URL: string = 'mongodb://127.0.0.1:27017/fake_so';
 const CLIENT_URL: string = 'http://localhost:3000';
 const port: number = 8000;
 
+declare module 'express-session' {
+  interface SessionData {
+    user?: { _id?: string, username: string};
+    sensitive?: string;
+  }
+}
+
+const limiter = rateLimit({
+  windowMs: 5 * 1000, // 1 hour time window
+  max: 100,
+  message: "Too many requests from this IP, please try again later",
+})
+
 mongoose.connect(MONGO_URL);
 
 const app: Express = express();
+const secret: string = process.argv[2];
+
+app.use(limiter);
+
+app.use(
+  session({
+    secret: `${secret}`,
+    resave: false,
+    saveUninitialized: false,
+    cookie: {
+      httpOnly: true,
+      maxAge: 1000 * 60 * 60 * 24,
+    },
+  })
+)
 
 /**
  * Middleware to allow cross-origin requests

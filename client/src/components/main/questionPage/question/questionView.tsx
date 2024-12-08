@@ -27,46 +27,50 @@ interface QuestionProps {
 /**
  * Component to render a question and its metadata
  * such as its views and tags and date time posted
- * @param props - q, clickTag, handleAnswer 
- * @returns 
+ * @param props - q, clickTag, handleAnswer
+ * @returns
  */
 const Question = ({ q, clickTag, handleAnswer }: QuestionProps) => {
   return (
     <div
-      className="question right_padding"
-      onClick={() => {
-        handleAnswer(q._id);
-      }}
+      className="card mb-3 shadow-sm"
+      style={{ minHeight: "200px", padding: "16px" }}
     >
-      <div className="postStats">
-        <div>{q.answers.length || 0} answers</div>
-        <div>{q.views} views</div>
-        <div>{q.votes} votes</div>
-      </div>
-      <div className="question_mid">
-        <div className="postTitle">{q.title}</div>
-        <div className="question_tags">
-          {q.tags.map((tag, idx) => {
-            return (
-              <button
+      <div className="card-body d-flex align-items-center">
+        <div className="d-flex flex-column me-4 text-muted text-center">
+          <div>{q.answers.length || 0} answers</div>
+          <div>{q.views} views</div>
+          <div>{q.votes} votes</div>
+        </div>
+
+        <div className="flex-grow-1">
+          <h5
+            className="fw-bold mb-2 postTitle"
+            onClick={() => {
+              handleAnswer(q._id);
+            }}
+            style={{ cursor: "pointer" }}
+          >
+            {q.title}
+          </h5>
+          <div>
+            {q.tags.map((tag, idx) => (
+              <span
                 key={idx}
-                className="question_tag_button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  clickTag(tag.name);
-                }}
+                className="badge bg-primary me-2 postTag"
+                onClick={() => clickTag(tag.name)}
               >
                 {tag.name}
-              </button>
-            );
-          })}
+              </span>
+            ))}
+          </div>
         </div>
-      </div>
-      <div className="lastActivity">
-        <div className="question_author">{q.asked_by}</div>
-        <div>&nbsp;</div>
-        <div className="question_meta">
-          asked {getMetaData(new Date(q.ask_date_time))}
+
+        <div className="d-flex flex-column text-end">
+          <div className="text-success fw-bold">{q.asked_by}</div>
+          <div className="text-muted">
+            asked {getMetaData(new Date(q.ask_date_time))}
+          </div>
         </div>
       </div>
     </div>

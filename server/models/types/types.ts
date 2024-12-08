@@ -23,6 +23,16 @@ export interface IAnswer {
     ans_date_time: Date
 }
 
+
+/**
+ * @typedef IUserVote - Interface for Vote
+ * @property {'up' | "down" | null} vote_type.required - type of vote: up, down or null
+ */
+export interface IUserVote {
+    vote_type: 'up' | 'down' | null
+}
+
+
 /**
  * @typedef IQuestion - Interface for Question
  * @property {string} title.required - Title of the question
@@ -135,7 +145,7 @@ export interface GetQuestionByIdRequest extends Request {
 }
 
 /**
- * @typedef HTTP Request parameter for updating question's vote count by question id
+ * @typedef HTTP Request parameter for updating question's vote count by question id and the vote_type
  * @property {string} qid - Question ID
  */
 export interface UpdateQuestionVoteRequest extends Request {
@@ -143,9 +153,10 @@ export interface UpdateQuestionVoteRequest extends Request {
         qid: string;
     };
     body: {
-        votes: number;
+        vote_type: 'up' | 'down' | null;
     };
 }
+
 
 /**
  * @typedef HTTP Request for adding a new question
@@ -179,6 +190,10 @@ export interface QuestionAPIResponse extends Response {
     ask_date_time: string;
     views: number;
     votes: number;
+}
+
+export interface VoteTypeResponse extends Response {
+    vote_type: 'up' | 'down' | null;
 }
 
 

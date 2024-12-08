@@ -8,9 +8,15 @@ interface HeaderProps {
   search: string;
   setQuestionPage: QuestionsPageQueryFuntionType;
   handleLoginUser: () => void;
+  handleUserProfile: () => void;
 }
 
-const Header = ({ search, setQuestionPage, handleLoginUser }: HeaderProps) => {
+const Header = ({
+  search,
+  setQuestionPage,
+  handleLoginUser,
+  handleUserProfile,
+}: HeaderProps) => {
   const [val, setVal] = useState<string>(search);
   const { user, handleLogoutUser } = useAuth();
 
@@ -26,14 +32,12 @@ const Header = ({ search, setQuestionPage, handleLoginUser }: HeaderProps) => {
   };
 
   return (
-    <header id="header" className="bg-light py-3 shadow-sm">
-      <div className="container">
-        <div className="row align-items-center">
-          <div className="col-3">
-            <div className="text-start fw-bold fs-4">Fake Stack Overflow</div>
-          </div>
+    <div id="header" className="bg-light py-3 shadow-sm">
+      <div className="container-fluid headerContent">
+        <div className="d-flex justify-content-between align-items-center">
+          <div className="text-start fw-bold fs-4">Fake Stack Overflow</div>
 
-          <div className="col-6">
+          <div className="flex-grow-1 mx-3 searchBar">
             <input
               id="searchBar"
               className="form-control"
@@ -45,19 +49,28 @@ const Header = ({ search, setQuestionPage, handleLoginUser }: HeaderProps) => {
             />
           </div>
 
-          <div className="col-3 text-end">
+          <div className="text-end">
             {user ? (
-              <button
-                type="button"
-                className="button logoutButton"
-                onClick={handleLogoutUser}
-              >
-                Logout
-              </button>
+              <div className="d-flex gap-1">
+                <button
+                  type="button"
+                  className="btn btn-primary"
+                  onClick={handleUserProfile}
+                >
+                  Profile
+                </button>
+                <button
+                  type="button"
+                  className="button logoutButton"
+                  onClick={() => handleLogoutUser(setQuestionPage)}
+                >
+                  Logout
+                </button>
+              </div>
             ) : (
               <button
                 type="button"
-                className="btn btn-primary text-white"
+                className="btn btn-primary text-white loginButton"
                 onClick={handleLoginUser}
               >
                 Login
@@ -66,7 +79,7 @@ const Header = ({ search, setQuestionPage, handleLoginUser }: HeaderProps) => {
           </div>
         </div>
       </div>
-    </header>
+    </div>
   );
 };
 

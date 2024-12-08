@@ -2,17 +2,35 @@ import supertest from 'supertest';
 import mongoose from 'mongoose';
 import { saveAnswer, addAnswerToQuestion } from '../models/application';
 import { Server } from 'http';
+import express from 'express';
+import router from '../controller/answer';
 
+// Mock application methods
 jest.mock('../models/application', () => ({
   saveAnswer: jest.fn(),
-  addAnswerToQuestion: jest.fn()
+  addAnswerToQuestion: jest.fn(),
+}));
+
+// Mock validateSessionUser middleware
+jest.mock('../utils/validateSessionUser', () => ({
+  validateSessionUser: jest.fn((req, res, next) => {
+  req.session = { user: { _id: 'mockUserId123' } }; // Mock a valid session user
+  next(); // Simulate successful middleware execution
+  }),
 }));
 
 let server: Server;
+const app = express();
+app.use(express.json());
+app.use('/answer', router);
+
+
 describe("POST /addAnswer", () => {
 
   beforeEach(() => {
-    server = require("../server");
+    // server = require("../server"); //TODO: for some reason this was hanging forever
+    server = app.listen(0); // Start the server
+
   });
 
   afterEach(async () => {
@@ -26,7 +44,7 @@ describe("POST /addAnswer", () => {
       qid: "dummyQuestionId",
       ans: {
         text: "This is a test answer",
-        ans_by: "dummyUserId",
+        ans_by: "mockUserId123",
         ans_date_time: "2024-06-03"
       }
     };
@@ -34,7 +52,7 @@ describe("POST /addAnswer", () => {
     const mockAnswer = {
       _id: "dummyAnswerId",
       text: "This is a test answer",
-      ans_by: "dummyUserId",
+      ans_by: "mockUserId123",
       ans_date_time: "2024-06-03"
     };
 
@@ -47,7 +65,7 @@ describe("POST /addAnswer", () => {
 
     // Making the request
     const response = await supertest(server)
-      .post("/answer/addAnswer")
+      .post("/answer/addAnswer/mockUserId123")
       .send(mockReqBody);
 
     // Asserting the response
@@ -60,14 +78,14 @@ describe("POST /addAnswer", () => {
     const mockReqBody = {
       qid: "dummyQuestionId",
       ans: {
-        ans_by: "dummyUserId",
+        ans_by: "mockUserId123",
         ans_date_time: "2024-06-03"
       }
     };
 
     // Making the request
     const response = await supertest(server)
-      .post("/answer/addAnswer")
+      .post("/answer/addAnswer/mockUserId123")
       .send(mockReqBody);
 
     // Asserting the response
@@ -79,14 +97,14 @@ describe("POST /addAnswer", () => {
     // Mocking the request body
     const mockReqBody = {
       ans: {
-        ans_by: "dummyUserId",
+        ans_by: "mockUserId123",
         ans_date_time: "2024-06-03"
       }
     };
 
     // Making the request
     const response = await supertest(server)
-      .post("/answer/addAnswer")
+      .post("/answer/addAnswer/mockUserId123")
       .send(mockReqBody);
 
     // Asserting the response
@@ -105,7 +123,7 @@ describe("POST /addAnswer", () => {
 
     // Making the request
     const response = await supertest(server)
-      .post("/answer/addAnswer")
+      .post("/answer/addAnswer/mockUserId123")
       .send(mockReqBody);
 
     // Asserting the response
@@ -118,13 +136,13 @@ describe("POST /addAnswer", () => {
       qid: "dummyQuestionId",
       ans: {
         text: "This is a test answer",
-        ans_by: "dummyUserId"
+        ans_by: "mockUserId123"
       }
     };
 
     // Making the request
     const response = await supertest(server)
-      .post("/answer/addAnswer")
+      .post("/answer/addAnswer/mockUserId123")
       .send(mockReqBody);
 
     // Asserting the response
@@ -134,7 +152,7 @@ describe("POST /addAnswer", () => {
   it("should return bad request error if request body is missing", async () => {
     // Making the request
     const response = await supertest(server)
-      .post("/answer/addAnswer");
+      .post("/answer/addAnswer/mockUserId123");
 
     // Asserting the response
     expect(response.status).toBe(400);
@@ -146,7 +164,7 @@ describe("POST /addAnswer", () => {
       qid: "dummyQuestionId",
       ans: {
         text: "This is a test answer",
-        ans_by: "dummyUserId",
+        ans_by: "mockUserId123",
         ans_date_time: "2024-06-03"
       }
     };
@@ -155,7 +173,7 @@ describe("POST /addAnswer", () => {
 
     // Making the request
     const response = await supertest(server)
-      .post("/answer/addAnswer")
+      .post("/answer/addAnswer/mockUserId123")
       .send(mockReqBody);
 
     // Asserting the response
@@ -168,7 +186,7 @@ describe("POST /addAnswer", () => {
       qid: "dummyQuestionId",
       ans: {
         text: "This is a test answer",
-        ans_by: "dummyUserId",
+        ans_by: "mockUserId123",
         ans_date_time: "2024-06-03"
       }
     };
@@ -176,7 +194,7 @@ describe("POST /addAnswer", () => {
     const mockAnswer = {
       _id: "dummyAnswerId",
       text: "This is a test answer",
-      ans_by: "dummyUserId",
+      ans_by: "mockUserId123",
       ans_date_time: "2024-06-03"
     };
 
@@ -185,7 +203,7 @@ describe("POST /addAnswer", () => {
 
     // Making the request
     const response = await supertest(server)
-      .post("/answer/addAnswer")
+      .post("/answer/addAnswer/mockUserId123")
       .send(mockReqBody);
 
     // Asserting the response

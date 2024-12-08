@@ -1,33 +1,49 @@
 import supertest from 'supertest';
 import mongoose from 'mongoose';
+import express from 'express';
 import { getTagIds, saveQuestion } from '../models/application';
 import { Server } from 'http';
+import router from '../controller/question';
 
+// Mock application methods
 jest.mock('../models/application', () => ({
   getTagIds: jest.fn(),
-  saveQuestion: jest.fn()
+  saveQuestion: jest.fn(),
+}));
+
+// Mock validateSessionUser middleware
+jest.mock('../utils/validateSessionUser', () => ({
+  validateSessionUser: jest.fn((req, res, next) => {
+  req.session = { user: { _id: 'mockUserId123' } }; // Mock a valid session user
+  next(); // Simulate successful middleware execution
+  }),
 }));
 
 let server: Server;
+const app = express();
+app.use(express.json());
+app.use('/question', router);
 
 const tag1 = {
   _id: new mongoose.Types.ObjectId('507f191e810c19729de860ea'),
   name: 'tag1'
 };
+
 const tag2 = {
   _id: new mongoose.Types.ObjectId('65e9a5c2b26199dbcc3e6dc8'),
   name: 'tag2'
 };
 
-describe('POST /addQuestion', () => {
 
+describe('POST /addQuestion', () => {
   beforeEach(() => {
-    server = require("../server");
+      // server = require("../server"); //TODO: for reason this was hanging forever
+      server = app.listen(0); // Start the server
   });
 
   afterEach(async () => {
-    server.close();
-    await mongoose.disconnect();
+      server.close();
+      await mongoose.disconnect();
   });
 
   it('should add a new question', async () => {
@@ -37,16 +53,16 @@ describe('POST /addQuestion', () => {
       title: 'New Question Title',
       text: 'New Question Text',
       tags: [tag1.name, tag2.name],
-      asked_by: 'question3_user',
       ask_date_time: new Date('2024-06-06'),
+      asked_by: 'mockUserId123', // This should match the mocked session user ID
     };
 
     (getTagIds as jest.Mock).mockResolvedValue([tag1._id, tag2._id]);
     (saveQuestion as jest.Mock).mockResolvedValueOnce(mockQuestion);
-
+    
     // Making the request
     const response = await supertest(server)
-      .post('/question/addQuestion')
+      .post('/question/addQuestion/mockUserId123')
       .send(mockQuestion);
 
     // Asserting the response
@@ -61,7 +77,7 @@ describe('POST /addQuestion', () => {
       title: 'New Question Title',
       text: 'New Question Text',
       tags: [tag1.name, tag2.name],
-      asked_by: 'question3_user',
+      asked_by: 'mockUserId123', // This should match the mocked session user ID
       ask_date_time: new Date('2024-06-06')
     };
 
@@ -70,7 +86,7 @@ describe('POST /addQuestion', () => {
 
     // Making the request
     const response = await supertest(server)
-      .post('/question/addQuestion')
+      .post('/question/addQuestion/mockUserId123')
       .send(mockQuestion);
 
     // Asserting the response
@@ -84,7 +100,7 @@ describe('POST /addQuestion', () => {
       title: 'New Question Title',
       text: 'New Question Text',
       tags: [tag1.name, tag2.name],
-      asked_by: 'question3_user',
+      asked_by: 'mockUserId123', // This should match the mocked session user ID
       ask_date_time: new Date('2024-06-06')
     };
 
@@ -92,7 +108,7 @@ describe('POST /addQuestion', () => {
 
     // Making the request
     const response = await supertest(server)
-      .post('/question/addQuestion')
+      .post('/question/addQuestion/mockUserId123')
       .send(mockQuestion);
 
     // Asserting the response
@@ -105,13 +121,13 @@ describe('POST /addQuestion', () => {
       _id: new mongoose.Types.ObjectId('65e9b58910afe6e94fc6e6fe'),
       text: 'New Question Text',
       tags: [tag1.name, tag2.name],
-      asked_by: 'question3_user',
+      asked_by: 'mockUserId123', // This should match the mocked session user ID
       ask_date_time: new Date('2024-06-06')
     };
 
     // Making the request
     const response = await supertest(server)
-      .post('/question/addQuestion')
+      .post('/question/addQuestion/mockUserId123')
       .send(mockQuestion);
 
     // Asserting the response
@@ -126,13 +142,13 @@ describe('POST /addQuestion', () => {
       title: '',
       text: 'New Question Text',
       tags: [tag1.name, tag2.name],
-      asked_by: 'question3_user',
+      asked_by: 'mockUserId123', // This should match the mocked session user ID
       ask_date_time: new Date('2024-06-06')
     };
 
     // Making the request
     const response = await supertest(server)
-      .post('/question/addQuestion')
+      .post('/question/addQuestion/mockUserId123')
       .send(mockQuestion);
 
     // Asserting the response
@@ -146,13 +162,13 @@ describe('POST /addQuestion', () => {
       _id: new mongoose.Types.ObjectId('65e9b58910afe6e94fc6e6fe'),
       title: 'New Question Title',
       tags: [tag1.name, tag2.name],
-      asked_by: 'question3_user',
+      asked_by: 'mockUserId123', // This should match the mocked session user ID
       ask_date_time: new Date('2024-06-06')
     };
 
     // Making the request
     const response = await supertest(server)
-      .post('/question/addQuestion')
+      .post('/question/addQuestion/mockUserId123')
       .send(mockQuestion);
 
     // Asserting the response
@@ -167,13 +183,13 @@ describe('POST /addQuestion', () => {
       title: 'New Question Title',
       text: '',
       tags: [tag1.name, tag2.name],
-      asked_by: 'question3_user',
+      asked_by: 'mockUserId123', // This should match the mocked session user ID
       ask_date_time: new Date('2024-06-06')
     };
 
     // Making the request
     const response = await supertest(server)
-      .post('/question/addQuestion')
+      .post('/question/addQuestion/mockUserId123')
       .send(mockQuestion);
 
     // Asserting the response
@@ -187,13 +203,13 @@ describe('POST /addQuestion', () => {
       _id: new mongoose.Types.ObjectId('65e9b58910afe6e94fc6e6fe'),
       title: 'New Question Title',
       text: 'New Question Text',
-      asked_by: 'question3_user',
+      asked_by: 'mockUserId123', // This should match the mocked session user ID
       ask_date_time: new Date('2024-06-06')
     };
 
     // Making the request
     const response = await supertest(server)
-      .post('/question/addQuestion')
+      .post('/question/addQuestion/mockUserId123')
       .send(mockQuestion);
 
     // Asserting the response
@@ -208,13 +224,13 @@ describe('POST /addQuestion', () => {
       title: 'New Question Title',
       text: 'New Question Text',
       tags: [],
-      asked_by: 'question3_user',
+      asked_by: 'mockUserId123', // This should match the mocked session user ID
       ask_date_time: new Date('2024-06-06')
     };
 
     // Making the request
     const response = await supertest(server)
-      .post('/question/addQuestion')
+      .post('/question/addQuestion/mockUserId123')
       .send(mockQuestion);
 
     // Asserting the response
@@ -234,7 +250,7 @@ describe('POST /addQuestion', () => {
 
     // Making the request
     const response = await supertest(server)
-      .post('/question/addQuestion')
+      .post('/question/addQuestion/mockUserId123')
       .send(mockQuestion);
 
     // Asserting the response
@@ -255,7 +271,7 @@ describe('POST /addQuestion', () => {
 
     // Making the request
     const response = await supertest(server)
-      .post('/question/addQuestion')
+      .post('/question/addQuestion/mockUserId123')
       .send(mockQuestion);
 
     // Asserting the response
@@ -275,7 +291,7 @@ describe('POST /addQuestion', () => {
 
     // Making the request
     const response = await supertest(server)
-      .post('/question/addQuestion')
+      .post('/question/addQuestion/mockUserId123')
       .send(mockQuestion);
 
     // Asserting the response
@@ -290,13 +306,13 @@ describe('POST /addQuestion', () => {
       title: 'New Question Title',
       text: 'New Question Text',
       tags: [tag1.name, tag2.name],
-      asked_by: 'question3_user',
+      asked_by: 'mockUserId123', // This should match the mocked session user ID
       ask_date_time: null,
     };
 
     // Making the request
     const response = await supertest(server)
-      .post('/question/addQuestion')
+      .post('/question/addQuestion/mockUserId123')
       .send(mockQuestion);
 
     // Asserting the response

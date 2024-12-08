@@ -1,10 +1,18 @@
-import React, { createContext, useContext, useState, ReactNode } from "react";
+import React, {
+  createContext,
+  useContext,
+  useState,
+  ReactNode,
+  useEffect,
+} from "react";
 import { User } from "../types/entityTypes";
+import { checkForUserSession, logoutUser } from "../services/userService";
+import { QuestionsPageQueryFuntionType } from "../types/functionTypes";
 
 interface AuthContextProps {
   user: User | null;
   handleLoginUser: (user: User) => void;
-  handleLogoutUser: () => void;
+  handleLogoutUser: (setPage: QuestionsPageQueryFuntionType) => void;
 }
 
 const AuthContext = createContext<AuthContextProps | undefined>(undefined);
@@ -17,7 +25,21 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     console.log(user);
   };
 
-  const handleLogoutUser = () => setUser(null);
+  // Add input parameter to setPage when function executes
+  const handleLogoutUser = async (setPage: QuestionsPageQueryFuntionType) => {
+    await logoutUser();
+    setUser(null);
+    setPage("", "Home");
+  };
+
+  useEffect(() => {
+    const fetchUserData = async () => {
+      const userData = await checkForUserSession();
+      setUser(userData);
+    };
+
+    fetchUserData();
+  }, []);
 
   return (
     <AuthContext.Provider value={{ user, handleLoginUser, handleLogoutUser }}>
