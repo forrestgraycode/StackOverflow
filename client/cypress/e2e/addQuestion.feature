@@ -5,13 +5,15 @@ Feature: Adding new questions
 
   Scenario: Add a new question successfully
     Given The user has write access to the application "http://localhost:3000"
+    And the user logs in
     When The user clicks the "Ask a Question" button
     And fills out the necessary fields
     And clicks the "Post Question" button
-    Then The user should see the new question in the All Questions page with the metadata information
+    Then The user should see the new question in the All Questions page
 
   Scenario Outline: Add a new question with missing fields
     Given The user has write access to the application "http://localhost:3000"
+    And the user logs in
     When The user clicks the "Ask a Question" button
     And fills out the necessary fields except "<missingField>"
     And clicks the "Post Question" button
@@ -23,4 +25,3 @@ Feature: Adding new questions
     | title | Title cannot be empty |
     | text | Text cannot be empty |
     | tags | Should have at least 1 tag |
-    | user | Username cannot be empty |

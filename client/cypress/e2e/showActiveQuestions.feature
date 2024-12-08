@@ -5,7 +5,7 @@ So that I can view the questions that were answered most recently
 
   Scenario: Show all questions in active order on user request
     Given The user can access the homepage "http://localhost:3000"
-    And can see the homepage "All Questions"
+    And can see the homepage "Home"
     When The user clicks on the "Active" tab
     Then The user should see all questions in the database with the most recently posted answers first
 
@@ -28,6 +28,7 @@ So that I can view the questions that were answered most recently
 
   Scenario: View questions in active order after answering questions
     Given The user is viewing the homepage "http://localhost:3000"
+    And the user logs in
     And The user has created a new question
     And answers the new question
     And The user answers an existing question from the "Questions" page
