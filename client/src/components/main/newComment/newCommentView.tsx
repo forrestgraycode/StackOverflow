@@ -1,6 +1,5 @@
 import "./newCommentView.css";
 import Form from "../baseComponents/form/formView";
-import Input from "../baseComponents/input/inputView";
 import Textarea from "../baseComponents/textarea/textAreaView";
 import { useNewComment } from "../../../hooks/useNewComment";
 import { QuestionIdFunctionType } from "../../../types/functionTypes";

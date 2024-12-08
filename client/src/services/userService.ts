@@ -1,7 +1,6 @@
 import { AxiosResponse } from "axios";
 import { Question, Comment } from "../types/entityTypes";
 import { api, REACT_APP_API_URL } from "./config";
-import { useAuth } from "../tool/AuthContext";
 
 const USER_API_URL = `${REACT_APP_API_URL}/user`;
 
@@ -21,9 +20,9 @@ const loginUser = async (username: string, password: string) => {
       console.error("Login failed with status:", response.status);
       return { message: "Login failed." };
     }
-  } catch (error: any) {
-    console.error("Error logging in:", error.response?.data || error.message);
-    return { message: error.message };
+  } catch {
+    console.error("Error logging in");
+    return { message: "Error logging in" };
   }
 };
 
@@ -40,8 +39,8 @@ const logoutUser = async () => {
       console.error("Logout fialed with status: ", response.status);
       return { message: "Logout failed" };
     }
-  } catch (err: any) {
-    console.error("Error logging out: ", err.message);
+  } catch {
+    console.error("Error logging out");
   }
 };
 
@@ -67,12 +66,11 @@ const signUpUser = async (
       console.error("Signup failed with status: ", response.status);
       return { message: "Signup failed." };
     }
-  } catch (err: any) {
+  } catch {
     console.error(
-      "Error registering user: ",
-      err.response?.data || err.message
+      "Error registering user"
     );
-    return { message: err.message };
+    return { message: "Error registering user"};
   }
 };
 
@@ -163,8 +161,8 @@ const deleteUserComment = async (commentId: string, uid: string) => {
     if (response.data.success) {
       return response.data;
     }
-  } catch (err: any) {
-    console.error("Error deleting comment: ", err.message);
+  } catch {
+    console.error("Error deleting comment");
   }
 };
 
@@ -183,8 +181,8 @@ const editUserQuestion = async (
     if (response.data.success) {
       return response.data;
     }
-  } catch (err: any) {
-    console.error("Error editing question: ", err.message);
+  } catch {
+    console.error("Error editing question");
   }
 };
 
@@ -201,8 +199,8 @@ const editUserComment = async (
     if (response.data.success) {
       return response.data;
     }
-  } catch (err: any) {
-    console.error("Error editing comment: ", err.message);
+  } catch {
+    console.error("Error editing comment");
   }
 };
 
@@ -219,9 +217,9 @@ const getUserProfileLikedQuestions = async (
     const response = await api.get(`${USER_API_URL}/getLikedQuestions/${id}`);
     console.log("this is what was returned ", response.data);
     return response;
-  } catch (err: any) {
-    console.error("Error fetching user profile liked questions: ", err.message);
-    return Promise.reject(err);
+  } catch {
+    console.error("Error fetching user profile liked questions");
+    return Promise.reject("Error fetching user profile liked questions");
   }
 };
 

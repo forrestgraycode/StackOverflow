@@ -41,8 +41,8 @@ export const useLoginUser = () => {
       }
       handleLoginUser(await response);
       setPage();
-    } catch (err: any) {
-      console.error("Error logging in user: ", err.message);
+    } catch {
+      console.error("Error logging in user");
     }
   };
 

@@ -68,9 +68,9 @@ const LoginPageView: React.FC<LoginPageViewProps> = (props: LoginPageViewProps) 
               <div className="mt-3 text-center">
                 <p>
                   Dont have an account?{" "}
-                  <a onClick={handleSignupView} className="text-decoration-none">
+                  <button onClick={handleSignupView} className="text-decoration-none">
                     Sign up here
-                  </a>
+                  </button>
                 </p>
               </div>
             </div>

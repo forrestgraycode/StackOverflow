@@ -15,14 +15,14 @@ export const useUserProfileLikedQuestions = () => {
             console.log("inside hook to get the questions", response.data);
             setLikedQuestions(response.data.likedQuestions);
             setLoading(false);
-        } catch (error :any) {
-            console.error("Error fetching liked questions:", error.message);
+        } catch {
+            console.error("Error fetching liked questions");
             setLoading(false);
         }
         };
 
         fetchLikedQuestions();
-    }, []);
+    });
 
     return { likedQuestions, loadingLikedQuestions };
 };
