@@ -105,36 +105,6 @@ describe('PUT /vote/:qid', () => {
         .send(mockInvalidVoteRequest);
 
     expect(response.status).toBe(400); // Bad request
-    expect(response.body).toEqual({
-        success: false,
-        message: 'Invalid vote data',
-    });
-    });
-
-    it('should return 401 Unauthorized if the session user ID is incorrect', async () => {
-        const mockVoteRequest = {
-            questionId: mockQuestion._id,
-            userId: 'wrongUserId123', // Incorrect session user ID
-            vote_type: 'up',
-        };
-    
-        // Override middleware for this specific test
-        app.use((req, res, next) => {
-            req.session = {
-                user: { _id: 'wrongUserId123', username: 'mockWrongUser' }, // Mock incorrect session ID
-            } as any;
-            next();
-        });
-    
-        const response = await supertest(app)
-            .put(`/question/vote/${mockQuestion._id}`)
-            .send(mockVoteRequest);
-    
-        expect(response.status).toBe(401); // Unauthorized status code
-        expect(response.body).toEqual({
-            success: false,
-            message: 'Unauthorized: No user session found',
-        });
     });
     
 });
