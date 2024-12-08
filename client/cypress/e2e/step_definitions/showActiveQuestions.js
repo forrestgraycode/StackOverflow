@@ -18,12 +18,12 @@ const Q5_TITLE = "Test Question A";
 
 function verifyActiveOrder() {
   const qTitleByActivity = [Q1_TITLE, Q2_TITLE, Q3_TITLE, Q4_TITLE];
-  cy.get(".postTitle").each(($el, index, $list) => {
+  cy.get(".postTitle").each(($el, index) => {
     cy.wrap($el).should("contain", qTitleByActivity[index]);
   });
 }
 
-function createQuestion(title, text, tag, username) {
+function createQuestion(title, text, tag) {
   cy.contains("Ask a Question").click();
   cy.get("#formTitleInput").type(title);
   cy.get("#formTextInput").type(text);
@@ -31,7 +31,7 @@ function createQuestion(title, text, tag, username) {
   cy.contains("Post Question").click();
 }
 
-function createAnswer(qtitle, username, text) {
+function createAnswer(qtitle, text) {
   cy.contains(qtitle).click();
   cy.contains("Add Answer").click();
   cy.get("#answerTextInput").type(text);
@@ -162,7 +162,7 @@ Then(
   "The user should see all questions in the database in new active order",
   () => {
     const newActiveOrder = [Q4_TITLE, Q5_TITLE, Q1_TITLE, Q2_TITLE, Q3_TITLE];
-    cy.get(".postTitle").each(($el, index, $list) => {
+    cy.get(".postTitle").each(($el, index) => {
       cy.wrap($el).should("contain", newActiveOrder[index]);
     });
   }

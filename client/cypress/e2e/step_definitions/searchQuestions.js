@@ -28,12 +28,12 @@ When(
 
 Then(
   "The user should see questions containing the term {string}",
-  (searchString) => {
+  () => {
     const Q4_DESC = "Object storage for a web application";
 
     const qTitles = [Q4_DESC];
 
-    cy.get(".postTitle").each(($el, index, $list) => {
+    cy.get(".postTitle").each(($el, index) => {
       cy.wrap($el).should("contain", qTitles[index]);
     });
   }
@@ -55,14 +55,14 @@ When(
   }
 );
 
-Then("The user should see all questions tagged with {string}", (tagSearch) => {
+Then("The user should see all questions tagged with {string}", () => {
   const Q2_DESC =
     "android studio save string shared preference, start activity and load the saved string";
   const Q1_DESC = "Programmatically navigate using React router";
 
   const qTitles = [Q2_DESC, Q1_DESC];
 
-  cy.get(".postTitle").each(($el, index, $list) => {
+  cy.get(".postTitle").each(($el, index) => {
     cy.wrap($el).should("contain", qTitles[index]);
   });
 });
