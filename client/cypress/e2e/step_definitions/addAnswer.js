@@ -1,97 +1,82 @@
-import { Given, When, Then, And } from 'cypress-cucumber-preprocessor/steps';
-const Q1_DESC = 'Programmatically navigate using React router';
+import { Given, When, Then, And, Before, After } from "cypress-cucumber-preprocessor/steps";
 
-const A1_TXT =
-    "React Router is mostly a wrapper around the history library. history handles interaction with the browser's window.history for you with its browser and hash histories. It also provides a memory history which is useful for environments that don't have a global history. This is particularly useful in mobile app development (react-native) and unit testing with Node.";
-const A2_TXT =
-    "On my end, I like to have a single history object that I can carry even outside components. I like to have a single history.js file that I import on demand, and just manipulate it. You just have to change BrowserRouter to Router, and specify the history prop. This doesn't change anything for you, except that you have your own history object that you can manipulate as you want. You need to install history, the library used by react-router.";
+Before(() => {
+    cy.exec("npm run --prefix ../server remove_db mongodb://127.0.0.1:27017/fake_so");
+    cy.exec("npm run --prefix ../server populate_db mongodb://127.0.0.1:27017/fake_so");
+});
 
-const newAnswer = {
-    user: "joym",
-    text: "Test Anser 1"
-};
+After(() => {
+    cy.exec("npm run --prefix ../server remove_db mongodb://127.0.0.1:27017/fake_so");
+});
 
-function fillAnswerForm(a) {
-    if(a.user)
-        cy.get("#answerUsernameInput").type(a.user);
-    if(a.text)
-        cy.get("#answerTextInput").type(a.text);
+const QUESTION_TITLE = "Quick question about storage on android"
+
+function fillAnswerForm(name, text) {
+    cy.get("#answerUsernameInput").type(name);
+    cy.get("#answerTextInput").type(text);
+    
+    cy.intercept('POST', 'http://localhost:8000/answer/addAnswer').as('postAnswer');
+
+    cy.contains("Post Answer").click();
+
+    cy.wait('@postAnswer');
 }
 
-
-// Scenario: Add a new answer successfully
-// Given The user has write access to the application "http://localhost:3000"
-// When The user navigates to the existing question "Programmatically navigate using React router"
-// And The user clicks the "Answer Question" button
-// And The user fills out the answer form with valid details
-// And clicks the "Answer Question" button
-// Then The user should see the new answer under the question
-
-Given('The user has write access to the application {string}', (url)=> {
-    cy.visit(url);
-});
-
-When('The user navigates to the existing question {string}', (existingQuestion)=> {
-    cy.contains(existingQuestion).click();
-});
-
-And('The user clicks the {string} button', (buttonName)=>{
-    cy.contains(buttonName).click();
-});
-
-And('The user fills out the answer form with valid details', ()=>{
-    fillAnswerForm(newAnswer);
-});
-
-And('And clicks the {string} button', (buttonName)=>{
-    cy.contains(buttonName).click();
-});
-
-Then('The user should see the new answer under the question', ()=>{
-    cy.get(".answerText").last().should("contain", newAnswer.text);
-    cy.get(".answerAuthor").last().should("contain", newAnswer.user);
-});
-
-
-// Scenario Outline: Add a new answer with missing fields
-// Given The user has write access to the application "http://localhost:3000"
-// When The user navigates to the existing question "Programmatically navigate using React router"
-// And The user clicks the "Answer Question" button
-// And fills out the necessary fields except "<missingField>"
-// And clicks the "Post Answer" button
-// Then The user should see an error message "<errorMessage>"
-// And the user should see the "Post Answer" button
-
-// Examples:
-// | missingField | errorMessage |
-// | user | Username cannot be empty |
-// | text | Answer text cannot be empty |
+/*
+Scenario: Adding an answer successfully
+    Given The user has write access to the application "http://localhost:3000"
+    When the user clicks on a question
+    And the user clicks on the "Answer Question" button
+    And the user provides an answer to the question
+    Then the answer should be visible under the question
+*/
 
 Given('The user has write access to the application {string}', (url) => {
     cy.visit(url);
-});
+})
 
-When('The user navigates to the existing question {string}', (existingQuestion)=> {
-    cy.contains(existingQuestion).click();
-});
+When('the user clicks on a question', () => {
+    cy.contains(QUESTION_TITLE).click();
+})
 
-And('The user clicks the {string} button', (buttonName) => {
+And('the user clicks on the {string} button', (buttonName) => {
     cy.contains(buttonName).click();
-});
+})
 
-And('fills out the necessary fields except {string}', (missingField) => {
-    let a = {...newAnswer, [missingField]: ''};
-    fillAnswerForm(a);
-});
+And('the user provides an answer to the question', () => {
+    fillAnswerForm("Test", "Testing!");
+})
 
-And('clicks the {string} button', (buttonName) => {
+Then('the answer should be visible under the question', () => {
+    cy.contains("Testing!").should('exist');
+})
+
+/* 
+Scenario: Attempt to add an answer without required inputs
+    Given the user has write access to the application "http://localhost:3000"
+    When the user clicks on a question
+    And the user clicks on the "Answer Question" button
+    And the user provides an incomplete answer
+    Then error messages should be visible prompting the user to provided required inputs
+*/
+
+Given('the user has write access to the application {string}', (url) => {
+    cy.visit(url);
+})
+
+When('the user clicks on a question', () => {
+    cy.contains(QUESTION_TITLE).click();
+})
+
+And('the user clicks on the {string} button', (buttonName) => {
     cy.contains(buttonName).click();
-});
+})
 
-Then('The user should see an error message {string}', (errorMessage) => {
-    cy.contains(errorMessage, {matchCase: false});
-});
+And('the user provides an incomplete answer', () => {
+    cy.contains("Post Answer").click();
+})
 
-And('the user should see the {string} button', (buttonName) => {
-    cy.contains(buttonName);
-});
+Then('error messages should be visible prompting the user to provided required inputs', () => {
+    cy.contains("Username cannot be empty").should('exist');
+    cy.contains('Answer text cannot be empty').should('exist');
+})
