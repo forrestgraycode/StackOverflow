@@ -5,17 +5,23 @@ import session from "express-session";
 import rateLimit from 'express-rate-limit';
 import { Server } from 'http'; // Import the Server type from Node.js
 
-const MONGO_URL: string = process.env.MONGO_DB_URL || 'mongodb://127.0.0.1:27017/fake_so';
-const CLIENT_URL: string = process.env.CLIENT_URL || 'http://localhost:3000';
-const port: number = parseInt(process.env.PORT || '8000', 10);;
+// const MONGO_URL: string = process.env.MONGO_DB_URL || 'mongodb://127.0.0.1:27017/fake_so';
+const MONGO_URL: string = "mongodb+srv://User1:CountryRoads123@fakeso.ycuyt.mongodb.net/?retryWrites=true&w=majority&appName=FakeSO";
 
-const secure = process.env.NODE_ENV !== undefined;
+// const CLIENT_URL: string = process.env.CLIENT_URL || 'http://localhost:3000';
+const CLIENT_URL: string = "https://final-project-caroline-forrest-client.onrender.com";
 
-// Safely handle process.env.SAME_SITE with a default fallback
-const sameSite = (["lax", "strict", "none"] as const).includes(process.env.SAME_SITE?.toLowerCase() as "lax" | "strict" | "none")
-  ? (process.env.SAME_SITE!.toLowerCase() as "lax" | "strict" | "none") // Use non-null assertion after validation
-  : "lax"; // Default to "lax" if undefined or invalid
+// const port: number = parseInt(process.env.PORT || '8000', 10);
+const port: number = 8000;
 
+// const secure = process.env.NODE_ENV !== undefined;
+// const secure = "prod"
+
+// // Safely handle process.env.SAME_SITE with a default fallback
+// const sameSite = (["lax", "strict", "none"] as const).includes(process.env.SAME_SITE?.toLowerCase() as "lax" | "strict" | "none")
+//   ? (process.env.SAME_SITE!.toLowerCase() as "lax" | "strict" | "none") // Use non-null assertion after validation
+//   : "lax"; // Default to "lax" if undefined or invalid
+const sameSite = "none";
 
 declare module 'express-session' {
   interface SessionData {
@@ -49,7 +55,7 @@ app.use(
     cookie: {
       httpOnly: true,
       maxAge: 1000 * 60 * 60 * 24,
-      secure: secure,       // Set based on environment
+      secure: process.env.NODE_ENV === "production",       // Set based on environment
       sameSite: sameSite,   // Adjusted based on environment
     },
   })
