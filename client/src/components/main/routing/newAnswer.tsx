@@ -43,10 +43,18 @@ export default class NewAnswerPageClass extends PageClass {
     this.handleAnswer = props.handleAnswer;
   }
 
+  /**
+   * A method that returns the new answer page component
+   * @returns React.ReactNode
+   */
   getContent(): React.ReactNode {
     return <NewAnswer qid={this.qid} handleAnswer={this.handleAnswer} />;
   }
 
+  /**
+   * A method that returns the selected item on the page
+   * @returns string
+   */
   getSelected(): string {
     return "";
   }

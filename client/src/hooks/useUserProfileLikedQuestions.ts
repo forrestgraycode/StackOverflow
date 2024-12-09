@@ -3,16 +3,22 @@ import { getUserProfileLikedQuestions } from "../services/userService";
 import { Question } from "../types/entityTypes";
 import { useAuth } from "../tool/AuthContext";
 
+/**
+ * A hook that handles fetching a user's liked questions for their profile
+ * @returns A list of questions
+ */
 export const useUserProfileLikedQuestions = () => {
     const { user } = useAuth();
     const [likedQuestions, setLikedQuestions] = useState<Question[] | []>([]);
     const [loadingLikedQuestions, setLoading] = useState(true);
 
+    /**
+     * Fetches for liked questions when the hook is instantiated
+     */
     useEffect(() => {
         const fetchLikedQuestions = async () => {
         try {
             const response = await getUserProfileLikedQuestions(user?._id as string);
-            console.log("inside hook to get the questions", response.data);
             setLikedQuestions(response.data.likedQuestions);
             setLoading(false);
         } catch {

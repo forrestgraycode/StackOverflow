@@ -4,10 +4,16 @@ import LoginPageView from "../loginPage/loginPageView";
 import HomePageClass from "./home";
 import SignupPageClass from "./signup";
 
+/**
+ * A type definition for the login page class constructor parameters
+ */
 interface LoginPageProps extends PageClassProps {
   setPageInstance: Dispatch<SetStateAction<PageClass>>;
 }
 
+/**
+ * A class that returns the login page component
+ */
 export default class LoginPageClass extends PageClass {
   setPageInstance: Dispatch<SetStateAction<PageClass>>;
   constructor(props: LoginPageProps) {
@@ -30,6 +36,9 @@ export default class LoginPageClass extends PageClass {
     this.setPageInstance = props.setPageInstance;
   }
 
+  /**
+   * A class method that reroutes the user after a login happens
+   */
   handleSuccessfulLogin = () => {
     this.setPageInstance(
       new HomePageClass({
@@ -51,6 +60,9 @@ export default class LoginPageClass extends PageClass {
     );
   };
 
+  /**
+   * A class method that reroutes the user to the sign up page
+   */
   handleSignupView = () => {
     this.setPageInstance(
         new SignupPageClass({
@@ -73,6 +85,10 @@ export default class LoginPageClass extends PageClass {
     )
   }
 
+  /**
+   * A method that returns the login page view component
+   * @returns React.ReactNode
+   */
   getContent(): React.ReactNode {
     return <LoginPageView handleSuccessfulLogin={this.handleSuccessfulLogin} handleSignupView={this.handleSignupView} />;
   }

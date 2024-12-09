@@ -1,6 +1,9 @@
 import "./questionBodyView.css";
 import {useVote} from "../../../../hooks/useVote";
 
+/**
+ * A props type for the question body props
+ */
 interface QuestionBodyProps {
   qid: string;
   views: number;
@@ -10,7 +13,11 @@ interface QuestionBodyProps {
   votes: number
 }
 
-// Component for the Question's Body
+/**
+ * A component that renders the question body on the answer page
+ * @param param0 A props object containing the qid, views, text, askBy, meta, and votes count
+ * @returns 
+ */
 const QuestionBody = ({ qid, views, text, askby, meta, votes: initialVotes}: QuestionBodyProps) => {
   const { votes, userVote, upvote, downvote } = useVote(qid, initialVotes);
   return (

@@ -3,6 +3,9 @@ import SideBarNav from "./sideBarNav/sideBarNavView";
 import { PageSetterFunctionType } from "../../types/functionTypes";
 import PageClass from "./routing";
 
+/**
+ * A props type for the main page's props
+ */
 interface MainProps {
   search: string;
   title: string;

@@ -2,11 +2,19 @@ import { useLoginUser } from "../../../hooks/useLoginUser";
 import 'bootstrap/dist/css/bootstrap.min.css';
 import './loginPageView.css';
 
+/**
+ * A props type for the login page
+ */
 interface LoginPageViewProps {
     handleSuccessfulLogin: () => void
     handleSignupView: () => void
   }
 
+/**
+ * A component that renders the login form components
+ * @param props An object containing functions to execute the login or reroute to the sign up page
+ * @returns void
+ */
 const LoginPageView: React.FC<LoginPageViewProps> = (props: LoginPageViewProps) => {
     const { username, handleSetUsername, password, handleSetPassword, usernameErr, passwordErr, handleLogin } = useLoginUser();
     const  { handleSuccessfulLogin, handleSignupView } = props;

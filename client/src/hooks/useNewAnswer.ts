@@ -17,6 +17,10 @@ export const useNewAnswer = (
   const [text, setText] = useState<string>("");
   const [textErr, setTextErr] = useState<string>("");
 
+  /**
+   * Handles the post request for adding a new answer
+   * @returns void
+   */
   const postAnswer = async () => {
     let isValid = true;
     isValid =
@@ -31,8 +35,6 @@ export const useNewAnswer = (
       validateInput(text, setTextErr, "Answer text cannot be empty") === false
         ? false
         : isValid;
-
-    console.log(isValid);
 
     if (!isValid) {
       return;

@@ -1,6 +1,9 @@
 import { updateQuestionTotalVotes } from '../../services/voteService';
 import { VoteStrategy } from '../VoteStrategy';
 
+/**
+ * A strategy subclass that defines an up-voting strategy for voting execution
+ */
 export class UpvoteStrategy implements VoteStrategy {
     private qid: string;
 
@@ -8,9 +11,12 @@ export class UpvoteStrategy implements VoteStrategy {
         this.qid = qid;
     }
 
+    /**
+     * A method that executes the upvoting strategy
+     * @returns the result of the voting operation
+     */
     async execute() {
         const result = await updateQuestionTotalVotes(this.qid, 'up'); // Call API to upvote
-        console.log("updating vote to up, this is the result", result);
 
         return result;
     }

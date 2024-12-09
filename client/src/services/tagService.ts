@@ -3,7 +3,10 @@ import { TagResponseType } from "../types/entityTypes";
 
 const TAG_API_URL = `${REACT_APP_API_URL}/tag`;
 
-// Function to send a get request to the service to get tags with the number of questions associated with them
+/**
+ * A function to retrieve all tags with their corresponding question numbers
+ * @returns A map of all tags with their question counts
+ */
 const getTagsWithQuestionNumber = async (): Promise<TagResponseType[]> => {
   try {
     const res = await api.get(`${TAG_API_URL}/getTagsWithQuestionNumber`);

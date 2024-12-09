@@ -1,13 +1,20 @@
 import "./headerView.css";
 import { VoidFunctionType } from "../../../../types/functionTypes";
 
+/**
+ * A props type for the answer page header
+ */
 interface AnswerHeaderProps {
   ansCount: number;
   title: string;
   handleNewQuestion: VoidFunctionType;
 }
 
-// Header for the Answer page
+/**
+ * A component that renders the head on the new answer page
+ * @param param0 A props object containing an ansCount, title, and rerouting function for adding a question
+ * @returns void 
+ */
 const AnswerHeader = ({
   ansCount,
   title,

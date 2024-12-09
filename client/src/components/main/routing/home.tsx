@@ -7,6 +7,10 @@ import QuestionPage from "../questionPage/questionPageView";
  * that renders all questions based on order and search if any
  */
 export default class HomePageClass extends PageClass {
+  /**
+   * A method that returns the question page component
+   * @returns React.ReactNode
+   */
   getContent(): React.ReactNode {
     return (
       <QuestionPage
@@ -21,6 +25,10 @@ export default class HomePageClass extends PageClass {
     );
   }
 
+  /**
+   * A function that returns a selected item on the page
+   * @returns string
+   */
   getSelected(): string {
     return "q";
   }

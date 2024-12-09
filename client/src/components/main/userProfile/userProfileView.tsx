@@ -7,12 +7,20 @@ import VoteCard from "./components/voteCard";
 import "./userProfileView.css";
 import { Question, Comment } from "../../../types/entityTypes";
 
+/**
+ * A props type for the user profile
+ */
 interface UserProfileProps {
   handleEditQuestion: (question: Question, returnToProfile: () => void) => void;
   handleEditComment: (comment: Comment, returnToProfile: () => void) => void;
   returnToProfile: () => void;
 }
 
+/**
+ * A component that renders the user's user profile page
+ * @param param0 A props object containing functions for rerouting to the edit question/comment pages and the profile page
+ * @returns void
+ */
 const UserProfileView = ({ handleEditQuestion, handleEditComment, returnToProfile }: UserProfileProps) => {
   const { likedQuestions, loadingLikedQuestions} = useUserProfileLikedQuestions();
 

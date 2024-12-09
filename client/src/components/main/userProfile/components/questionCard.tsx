@@ -2,6 +2,9 @@ import { useAuth } from "../../../../tool/AuthContext";
 import { Question } from "../../../../types/entityTypes";
 import "../userProfileView.css";
 
+/**
+ * A props type for the question card component
+ */
 interface QuestionCardProps {
   question: Question;
   handleDelete: (qid: string, userId: string) => Promise<void>;
@@ -9,6 +12,11 @@ interface QuestionCardProps {
   returnToProfile: () => void;
 }
 
+/**
+ * A component that displays a question on the user profile
+ * @param param0 A props obejct containing the question, and rerouting functions for the edit question page, profile page, and a delete handler function.
+ * @returns 
+ */
 const QuestionCard = ({ question, handleDelete, handleEditQuestion, returnToProfile }: QuestionCardProps) => {
   const { user } = useAuth();
   return (

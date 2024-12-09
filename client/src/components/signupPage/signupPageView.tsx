@@ -1,10 +1,18 @@
 import { useSignupUser } from "../../hooks/useSignupUser";
 import "bootstrap/dist/css/bootstrap.min.css";
 
+/**
+ * A props type for the signup page
+ */
 interface SignupPageViewProps {
   handleSuccessfulSignup: () => void;
 }
 
+/**
+ * A form view component for signing up a new user
+ * @param props A props object containing a function to reroute the user after a successful signup
+ * @returns void
+ */
 const SignupPageView: React.FC<SignupPageViewProps> = (props: SignupPageViewProps) => {
   const {
     username,

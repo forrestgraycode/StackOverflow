@@ -27,10 +27,8 @@ export const useUserProfileComments = () => {
             const response = await getUserProfileComments(user._id as string);
             if (response && response.data) {
                 const commentsData = response.data;
-                console.log(commentsData);
                 setComments(commentsData.comments);
                 setLoading(false);
-                console.log(comments);
             }
             } catch {
                 console.error("Error feetching comments");

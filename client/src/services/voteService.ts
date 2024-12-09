@@ -13,7 +13,12 @@ const getQuestionUserVote = async(qid: string): Promise<'up' | 'down' | null> =>
     return response.data;
 }
 
-// Function to update the total number of votes based on the user's vote type
+/**
+ * Function to update the total number of votes on a question
+ * @param qid The question id
+ * @param vote_type The type of vote i.e. up/down
+ * @returns The updated question if successful
+ */
 const updateQuestionTotalVotes = async(qid: string, vote_type: 'up' | 'down' | null): Promise<  QuestionResponseType> => {
     try {
         // Checks user session 
@@ -27,7 +32,6 @@ const updateQuestionTotalVotes = async(qid: string, vote_type: 'up' | 'down' | n
         if (res.status !== 200) {
         throw new Error("Error when fetching or filtering questions");
         }
-        console.log("caught data");
         return res.data;
     } catch (error){
         console.error(`Error updating votes for a quesiton ${qid}:`, error);

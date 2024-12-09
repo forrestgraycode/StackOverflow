@@ -1,12 +1,19 @@
 import "./commentView.css";
 
+/**
+ * A props type for the comment component
+ */
 interface CommentProps {
   text: string;
   commenter: string;
   meta: string;
 }
 
-// Comment for the Comment Page
+/**
+ * A component that displays a comment on the answer page
+ * @param param0 A props object containing the text, commenter, and metadata
+ * @returns 
+ */
 const Comment = ({ text, commenter, meta }: CommentProps) => {
   return (
     <div className="card mb-3 shadow-sm">

@@ -18,6 +18,11 @@ export const useSignupUser = () => {
   const [passwordOneErr, setPasswordOneErr] = useState<string>("");
   const [passwordTwoErr, setPasswordTwoErr] = useState<string>("");
 
+  /**
+   * A function to handle sending a new user to the backend for persistence into the db
+   * @param setPage A function that reroutes the user if the function is successful
+   * @returns void
+   */
   const handleSignup = async (setPage: () => void) => {
     let isValid = true;
 

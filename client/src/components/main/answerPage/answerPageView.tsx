@@ -8,6 +8,9 @@ import QuestionBody from "./questionBody/questionBodyView";
 import { VoidFunctionType } from "../../../types/functionTypes";
 import { useAnswerPage } from "../../../hooks/useAnswerPage";
 
+/**
+ * A props type for the new answer page
+ */
 interface AnswerPageProps {
   qid: string;
   handleNewQuestion: VoidFunctionType;
@@ -15,7 +18,11 @@ interface AnswerPageProps {
   handleNewComment: VoidFunctionType;
 }
 
-// Component for the Answers page
+/**
+ * A component that handles the answer page that displays a question and its answers/comments/likes
+ * @param param0 A props object containing the questions qid, and rerouting functions for adding a new question, answer, and comment
+ * @returns void 
+ */
 const AnswerPage = ({
   qid,
   handleNewQuestion,

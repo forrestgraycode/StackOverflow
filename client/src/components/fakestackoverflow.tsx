@@ -114,7 +114,7 @@ const FakeStackOverflow = () => {
   /**
    * Handler function to set the page instance to the AnswerPageClass
    * that renders the answers of a question
-   * @param qid
+   * @param qid A question's qid
    */
   const handleAnswer = (qid: string) => {
     setQid(qid);
@@ -141,7 +141,7 @@ const FakeStackOverflow = () => {
   /**
    * Handler function to set the page instance to the CommentPageClass
    * that renders the comments of a question
-   * @param qid
+   * @param qid A question's qid
    */
   const handleComment = (qid: string) => {
     setQid(qid);
@@ -168,7 +168,7 @@ const FakeStackOverflow = () => {
   /**
    * Handler function to set the page instance to the HomePageClass
    * that renders all questions with a specific tag
-   * @param tname
+   * @param tname a tag name
    */
   const clickTag = (tname: string) => {
     setQuestionPage("[" + tname + "]", tname);
@@ -222,8 +222,6 @@ const FakeStackOverflow = () => {
    * that renders the form to add a new answer
    */
   const handleNewAnswer = () => {
-    console.log("handleNewAnswer");
-    console.log(qid);
     setPageInstance(
       new NewAnswerPageClass({
         search,
@@ -249,8 +247,6 @@ const FakeStackOverflow = () => {
    * that renders the form to add a new comment
    */
   const handleNewComment = () => {
-    console.log("handleNewComment");
-    console.log(qid);
     setPageInstance(
       new NewCommentPageClass({
         search,
@@ -271,6 +267,9 @@ const FakeStackOverflow = () => {
     );
   };
 
+  /**
+   * A function that redirects the user to the login page input
+   */
   const handleLoginUser = () => {
     setPageInstance(
       new LoginPageClass({
@@ -293,6 +292,11 @@ const FakeStackOverflow = () => {
     );
   };
 
+  /**
+   * A function that redirects the user to the edit question form
+   * @param question The question to edit
+   * @param returnToProfile A rerouting function
+   */
   const handleEditQuestion = (question: Question, returnToProfile: () => void) => {
     setPageInstance(
       new EditQuestionPageClass({
@@ -317,6 +321,11 @@ const FakeStackOverflow = () => {
     )
   }
 
+  /**
+   * A function that redirects the user to the edit comment form
+   * @param comment The comment to edit
+   * @param returnToProfile A rerouting function
+   */
   const handleEditComment = (comment: Comment, returnToProfile: () => void) => {
     setPageInstance(
       new EditCommentPageClass({
@@ -341,6 +350,9 @@ const FakeStackOverflow = () => {
     )
   }
 
+  /**
+   * A function that redirects the user to their user profile
+   */
   const handleUserProfile = () => {
     setPageInstance(
       new UserProfilePageClass({

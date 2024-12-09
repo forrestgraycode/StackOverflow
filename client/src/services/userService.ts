@@ -59,7 +59,6 @@ const signUpUser = async (
   const user = { username, email, password };
   try {
     const response = await api.post(`${USER_API_URL}/signup`, user);
-    console.log("Sign up response: ", response);
     if (response.status >= 200 && response.status < 300) {
       return { newUser: response.data.newUser };
     } else {
@@ -67,10 +66,8 @@ const signUpUser = async (
       return { message: "Signup failed." };
     }
   } catch {
-    console.error(
-      "Error registering user"
-    );
-    return { message: "Error registering user"};
+    console.error("Error registering user");
+    return { message: "Error registering user" };
   }
 };
 
@@ -87,7 +84,7 @@ const checkForUserSession = async () => {
       console.error("Error checking for user session: ", response.status);
       return null;
     }
-  } catch  {
+  } catch {
     console.error("Caught error checking for user ");
     return null;
   }
@@ -121,7 +118,6 @@ const getUserProfileComments = async (
 ): Promise<AxiosResponse<{ comments: Comment[] }>> => {
   try {
     const response = await api.get(`${USER_API_URL}/getComments/${id}`);
-    console.log("look what i've caught: ", response);
     return response;
   } catch {
     return Promise.reject("Caught error fetching user profile comments");
@@ -143,7 +139,7 @@ const deleteUserQuestion = async (userId: string, qid: string) => {
       return response.data;
     }
   } catch {
-    return { error: "Caught error deleting question"};
+    return { error: "Caught error deleting question" };
   }
 };
 
@@ -166,6 +162,14 @@ const deleteUserComment = async (commentId: string, uid: string) => {
   }
 };
 
+/**
+ * A function to edit an existing user question
+ * @param title The title text
+ * @param text The body text
+ * @param qid The id of the question
+ * @param userId The uid for backend validation
+ * @returns The newly edited question if successful
+ */
 const editUserQuestion = async (
   title: string,
   text: string,
@@ -186,6 +190,13 @@ const editUserQuestion = async (
   }
 };
 
+/**
+ * Edits an existing user comment
+ * @param text The text of the comment
+ * @param commentId the id of the comment
+ * @param uid the uid for backend validation
+ * @returns The new comment if successful
+ */
 const editUserComment = async (
   text: string,
   commentId: string,
@@ -215,7 +226,6 @@ const getUserProfileLikedQuestions = async (
 ): Promise<AxiosResponse<{ likedQuestions: Question[] }>> => {
   try {
     const response = await api.get(`${USER_API_URL}/getLikedQuestions/${id}`);
-    console.log("this is what was returned ", response.data);
     return response;
   } catch {
     console.error("Error fetching user profile liked questions");

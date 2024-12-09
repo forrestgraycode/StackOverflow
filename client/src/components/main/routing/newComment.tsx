@@ -43,10 +43,18 @@ export default class NewCommentPageClass extends PageClass {
         this.handleComment = props.handleComment;
     }
 
+    /**
+     * A method that returns the new comment page view
+     * @returns React.ReactNode
+     */
     getContent(): React.ReactNode {
         return <NewComment qid={this.qid} handleComment={this.handleComment} />;
     }
 
+    /**
+     * A method that returns the selected item on the page
+     * @returns string
+     */
     getSelected(): string {
         return "";
     }

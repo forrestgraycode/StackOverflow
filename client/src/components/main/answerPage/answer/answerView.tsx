@@ -1,12 +1,19 @@
 import "./answerView.css";
 
+/**
+ * A props type for the answer component
+ */
 interface AnswerProps {
   text: string;
   ansBy: string;
   meta: string;
 }
 
-// Component for the Answer Page
+/**
+ * A component that renders an answer on the answer page
+ * @param param0 A props object containing text, ansBy, and metadata
+ * @returns 
+ */
 const Answer = ({ text, ansBy, meta }: AnswerProps) => {
   return (
     <div className="card mb-3 shadow-sm">

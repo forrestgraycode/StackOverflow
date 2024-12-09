@@ -3,11 +3,14 @@ import { getTagsWithQuestionNumber } from "../services/tagService";
 import { TagResponseType } from "../types/entityTypes";
 
 /**
- * a hook to fetch tags with the number of questions associated with them
+ * A hook to fetch tags with the number of questions associated with them
  */
 export const useTagPage = () => {
   const [tlist, setTlist] = useState<TagResponseType[]>([]);
 
+  /**
+   * Fetches for tags when the hook is instantiated
+   */
   useEffect(() => {
     const fetchData = async () => {
       try {
