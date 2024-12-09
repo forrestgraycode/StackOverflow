@@ -1,0 +1,88 @@
+[{
+  "_id": {
+    "$oid": "67564e8e52b43d5b0539515c"
+  },
+  "text": "React Router is mostly a wrapper around the history library. history handles interaction with the browser's window.history for you with its browser and hash histories. It also provides a memory history which is useful for environments that don't have a global history. This is particularly useful in mobile app development (react-native) and unit testing with Node.",
+  "ans_by": "hamkalo",
+  "ans_date_time": {
+    "$date": "2023-11-20T08:24:42.000Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "67564e8e52b43d5b0539515e"
+  },
+  "text": "On my end, I like to have a single history object that I can carry even outside components. I like to have a single history.js file that I import on demand, and just manipulate it. You just have to change BrowserRouter to Router, and specify the history prop. This doesn't change anything for you, except that you have your own history object that you can manipulate as you want. You need to install history, the library used by react-router.",
+  "ans_by": "azad",
+  "ans_date_time": {
+    "$date": "2023-11-23T13:24:00.000Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "67564e8e52b43d5b05395160"
+  },
+  "text": "Consider using apply() instead; commit writes its data to persistent storage immediately, whereas apply will handle it in the background.",
+  "ans_by": "abaya",
+  "ans_date_time": {
+    "$date": "2023-11-18T14:24:00.000Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "67564e8e52b43d5b05395162"
+  },
+  "text": "YourPreference yourPrefrence = YourPreference.getInstance(context); yourPreference.saveData(YOUR_KEY,YOUR_VALUE);",
+  "ans_by": "alia",
+  "ans_date_time": {
+    "$date": "2023-11-12T08:30:00.000Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "67564e8e52b43d5b05395164"
+  },
+  "text": "I just found all the above examples just too confusing, so I wrote my own.",
+  "ans_by": "sana",
+  "ans_date_time": {
+    "$date": "2023-11-01T19:24:19.000Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "67564e8e52b43d5b05395166"
+  },
+  "text": "Storing content as BLOBs in databases.",
+  "ans_by": "abhi3241",
+  "ans_date_time": {
+    "$date": "2023-02-19T23:20:59.000Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "67564e8e52b43d5b05395168"
+  },
+  "text": "Using GridFS to chunk and store content.",
+  "ans_by": "mackson3332",
+  "ans_date_time": {
+    "$date": "2023-02-22T22:19:00.000Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "67564e8e52b43d5b0539516a"
+  },
+  "text": "Store data in a SQLLite database.",
+  "ans_by": "ihba001",
+  "ans_date_time": {
+    "$date": "2023-03-23T01:17:53.000Z"
+  },
+  "__v": 0
+}]

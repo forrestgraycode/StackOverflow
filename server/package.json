@@ -31,11 +31,11 @@
     "typescript-eslint": "^8.1.0"
   },
   "scripts": {
-    "start": "ts-node server.ts",
-    "test2": "jest",
+    "build": "tsc",
+    "start": "node dist/server.js",
+    "start:dev": "ts-node server.ts",
     "populate_db": "ts-node populate_db.ts",
     "remove_db": "ts-node remove_db.ts",
-    "test": "npx jest tests/",
     "insert-sample-data": "npx ts-node populate_db.ts",
     "remove-sample-data": "npx ts-node remove_db.ts"
   }
