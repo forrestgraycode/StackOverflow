@@ -9,7 +9,7 @@ import { Server } from 'http'; // Import the Server type from Node.js
 const MONGO_URL: string = "mongodb+srv://User1:CountryRoads123@fakeso.ycuyt.mongodb.net/?retryWrites=true&w=majority&appName=FakeSO";
 
 // const CLIENT_URL: string = process.env.CLIENT_URL || 'http://localhost:3000';
-const CLIENT_URL: string = "final-project-caroline-forrest-client.onrender.com";
+const CLIENT_URL: string = "https://final-project-caroline-forrest-client.onrender.com";
 
 // const port: number = parseInt(process.env.PORT || '8000', 10);
 const port: number = 8000;

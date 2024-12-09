@@ -515,7 +515,8 @@ const loginUser = async (
     }
 
     return { message: "Error retrieving user with input credentials" };
-  } catch {
+  } catch (e:unknown){
+    console.log(e);
     throw new Error(`Error logging in:`);
   }
 };
@@ -555,7 +556,8 @@ const registerUser = async (
     }
 
     return { message: "Error saving new user into the database" };
-  } catch {
+  } catch (e:unknown){
+    console.log(e);
     console.error(`Error registering new user: `);
     return { message: `Error registering new user:` };
   }
@@ -574,7 +576,8 @@ const getUserProfileQuestions = async (username: string) => {
       throw new Error("No questions found with input parameters");
     }
     return questions;
-  } catch  {
+  } catch (e:unknown){
+    console.log(e);
     console.error("Error fetching questions for user profile: ");
     return { message: `Error fetching questions for profile:` };
   }
@@ -591,7 +594,8 @@ const deleteUserQuestion = async (qid: string) => {
       return { message: "Question not found" };
     }
     return { message: "Question deleted successfully", data: result };
-  } catch {
+  } catch (e:unknown){
+    console.log(e);
     console.error("Error deleting question: ");
     return { message: "Error deleting question:"};
   }
@@ -621,7 +625,8 @@ const editUserQuestion = async (title: string, text: string, id: string) => {
       message: "Question updated successfully",
       data: updatedQuestion,
     };
-  } catch {
+  } catch (e:unknown){
+    console.log(e);
     console.error("Error updating question: ");
     return { message: "Error updating question" };
   }
@@ -643,7 +648,8 @@ const getUserProfileComments = async (username: string) => {
       throw new Error("No comments found with input parameters");
     }
     return comments;
-  } catch {
+  } catch (e:unknown){
+    console.log(e);
     console.log("Error fetching comments");
     return { error: `Error fetching comments for profile` };
   }
@@ -673,7 +679,8 @@ const getUserProfileLikedQuestions = async (userId: string) => {
     console.log("These are the liked questions: ", likedQuestions);
 
     return likedQuestions;
-  } catch {
+  } catch (e:unknown){
+    console.log(e);
     console.log("Error fetching liked questions");
     return { error: `Error fetching liked questions for profile` };
   }
@@ -702,7 +709,8 @@ const editUserComment = async (text: string, commentId: string) => {
       data: updatedComment,
     };
 
-  } catch {
+  } catch (e:unknown){
+    console.log(e);
     console.error("Error updating comment: ");
     return { message: "Error updating comment:" };
   }
@@ -725,7 +733,8 @@ const deleteUserComment = async (commentId: string) => {
       message: "Comment deleted successfully",
       data: result,
     };
-  } catch {
+  } catch (e:unknown){
+    console.log(e);
     console.error("Error deleting comment: ");
     return { message: "Error deleting comment: " };
   }
