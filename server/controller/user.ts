@@ -47,6 +47,9 @@ router.post("/login", async (req, res) => {
   }
 });
 
+/**
+ * POST request for logging out an existing user
+ */
 router.post("/logout", async (req, res) => {
   if (!req.session) {
     return res.status(400).json({ message: "No user session found" });
@@ -96,7 +99,6 @@ router.post("/signup", async (req, res) => {
  * @param res the GET request's response
  * @returns the session user, or an error if session retrieval fails
  */
-
 router.get("/session", async (req, res) => {
   if (req.session.user) {
     return res.status(200).json({ user: req.session.user });

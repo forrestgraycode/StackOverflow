@@ -15,6 +15,9 @@ interface UseQuestionPageProps {
 export const useQuestionPage = ({ order, search }: UseQuestionPageProps) => {
   const [qlist, setQlist] = useState<QuestionResponseType[]>([]);
 
+  /**
+   * Fetches for questions to provide the question page
+   */
   useEffect(() => {
     const fetchData = async () => {
       try {

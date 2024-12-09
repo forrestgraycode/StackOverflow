@@ -18,6 +18,7 @@ const port: number = parseInt(process.env.PORT || '8000', 10);
 const secure = process.env.NODE_ENV !== undefined;
 // const secure = "prod"
 
+// Used for controller to know what the request should look like. Preventing use of any
 declare module 'express-session' {
   interface SessionData {
     user?: { _id?: string, username: string};

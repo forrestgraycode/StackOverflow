@@ -17,6 +17,10 @@ export const useNewComment = (
   const [text, setText] = useState<string>("");
   const [textErr, setTextErr] = useState<string>("");
 
+  /**
+   * Handles executing the new comment request
+   * @returns void
+   */
   const postComment = async () => {
     let isValid = true;
     isValid =

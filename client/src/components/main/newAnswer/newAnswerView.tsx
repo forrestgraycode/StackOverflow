@@ -4,6 +4,9 @@ import Textarea from "../baseComponents/textarea/textAreaView";
 import { useNewAnswer } from "../../../hooks/useNewAnswer";
 import { QuestionIdFunctionType } from "../../../types/functionTypes";
 
+/**
+ * A props type for the new answer page
+ */
 interface NewAnswerProps {
   qid: string;
   handleAnswer: QuestionIdFunctionType;
@@ -12,7 +15,7 @@ interface NewAnswerProps {
 /**
  * Component to render the form for a new answer
  * @param props - qid, handleAnswer 
- * @returns 
+ * @returns void
  */
 const NewAnswer = ({ qid, handleAnswer }: NewAnswerProps) => {
   const { text, setText, textErr, postAnswer } =

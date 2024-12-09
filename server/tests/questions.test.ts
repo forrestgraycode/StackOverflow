@@ -7,6 +7,11 @@ import { Request, Response, NextFunction } from 'express';
 import session, { SessionData } from 'express-session';
 import express from 'express';
 
+/**
+ * @file question.test.ts
+ * @description This file tests user requests. 
+ * But it also takes care of GET all questions and other request methods. It's intentionally modularized in a different file
+ */
 
 jest.mock('../models/application', () => ({
   getQuestionsByOrder: jest.fn(),
@@ -101,6 +106,9 @@ const mockQuestions = [
   }
 ];
 
+/**
+ * Tests for GET questions belong here. Namely testing for filtering and order for questions
+ */
 describe('GET /getQuestion', () => {
 
   beforeEach(() => {

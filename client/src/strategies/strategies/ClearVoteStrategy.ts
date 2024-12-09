@@ -1,7 +1,9 @@
 import { updateQuestionTotalVotes } from '../../services/voteService';
 import { VoteStrategy } from '../VoteStrategy';
 
-//This is how we'll set the strategy back to clear
+/**
+ * A strategy sublcass that provides logic for clearing a vote
+ */
 export class ClearVoteStrategy implements VoteStrategy {
     private qid: string;
 
@@ -9,9 +11,12 @@ export class ClearVoteStrategy implements VoteStrategy {
         this.qid = qid;
     }
 
+    /**
+     * A method that executes the clear-vote strategy
+     * @returns The result of the vote clearing operation
+     */
     async execute() {
         const result = await updateQuestionTotalVotes(this.qid, null); // Call API to clear the vote
-        console.log("updating vote to clear, this is the result", result);
 
         return result; // Call API to clear the vote
     }

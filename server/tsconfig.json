@@ -10,8 +10,7 @@
     "inlineSourceMap": true,
   },
   "include": [
-    "./**/*.ts",
-    "types.d.ts" // Add this line if the file is at the root
+    "./**/*.ts"
   ],
   "exclude": [
     "node_modules"

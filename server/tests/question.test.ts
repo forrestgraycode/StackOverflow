@@ -7,6 +7,12 @@ import { Request, Response, NextFunction } from 'express';
 import session, { SessionData } from 'express-session';
 import express from 'express';
 
+/**
+ * @file question.test.ts
+ * @description This file tests user requests. It intentionally calls POST in newQuestion
+ * But it also takes care of GET by ID and other request methods. It's intentionally modularized in a different file
+ */
+
 jest.mock('../models/application', () => ({
   fetchAndIncrementQuestionViewsById: jest.fn()
 }));
@@ -100,6 +106,9 @@ const mockQuestions = [
   }
 ];
 
+/**
+ * Tests for getting the questions by ID start here
+ */
 describe('GET /getQuestionById/:qid', () => {
 
   beforeEach(() => {

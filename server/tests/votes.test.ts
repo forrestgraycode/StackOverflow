@@ -7,6 +7,12 @@ import router from '../controller/question';
 import { Request, Response, NextFunction } from 'express';
 import session, { SessionData } from 'express-session';
 
+/**
+ * @file votes.test.ts
+ * @description This file tests vote requests. It intentionally calls POST in newVote
+ * But it also takes care of GET votes and other request methods. It's intentionally modularized in a different file
+ */
+
 // Mock application methods
 jest.mock('../models/application', () => ({
     fetchQuestionUserVote: jest.fn(),
@@ -64,6 +70,9 @@ const mockQuestion = {
     votes: 0,
 };
 
+/**
+ * Tests for get votes start here
+ */
 describe('GET /vote/:qid', () => {
     beforeAll(() => {
         server = app.listen(0); // Start the test server

@@ -10,6 +10,9 @@ import { QuestionResponseType } from "../types/entityTypes";
 export const useAnswerPage = (qid: string) => {
   const [question, setQuestion] = useState<QuestionResponseType | null>(null);
 
+  /**
+   * Fetches for a question to provide the answer page
+   */
   useEffect(() => {
     const fetchData = async () => {
       try {

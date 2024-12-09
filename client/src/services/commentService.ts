@@ -3,7 +3,13 @@ import { CommentType, CommentResponseType } from "../types/entityTypes";
 import { checkForUserSession } from "./userService";
 const COMMENT_API_URL = `${REACT_APP_API_URL}/comment`;
 
-// Function to send a post request to the service to add a new comment
+/**
+ * Function to add a new comment to a question
+ * @param uid The user's uid
+ * @param qid The qid of the question
+ * @param comment The comment to be added
+ * @returns A promise containing a comment response
+ */
 const addComment = async (
     uid: string,
     qid: string,

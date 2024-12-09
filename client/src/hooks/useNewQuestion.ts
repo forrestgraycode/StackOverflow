@@ -17,6 +17,10 @@ export const useNewQuestion = (handleQuestions: VoidFunctionType) => {
   const [textErr, setTextErr] = useState<string>("");
   const [tagErr, setTagErr] = useState<string>("");
 
+  /**
+   * Handles executing the post request for a new question
+   * @returns void 
+   */
   const postQuestion = async () => {
     let isValid = true;
 

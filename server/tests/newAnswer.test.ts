@@ -5,6 +5,12 @@ import { Server } from 'http';
 import express from 'express';
 import router from '../controller/answer';
 
+
+/**
+ * @file newAnswer.test.ts
+ * @description This file tests for making a new answer. 
+ */
+
 // Mock application methods
 jest.mock('../models/application', () => ({
   saveAnswer: jest.fn(),
@@ -25,10 +31,13 @@ app.use(express.json());
 app.use('/answer', router);
 
 
+/**
+ * Testing the endpoint for POST answer starts here
+ */
 describe("POST /addAnswer", () => {
 
   beforeEach(() => {
-    // server = require("../server"); //TODO: for some reason this was hanging forever
+    // server = require("../server"); //WARNING: for some reason this was hanging forever
     server = app.listen(0); // Start the server
 
   });

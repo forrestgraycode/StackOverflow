@@ -1,6 +1,9 @@
 import "./inputView.css";
 import { StringFunctionType } from "../../../../types/functionTypes";
 
+/**
+ * A props type for the input component
+ */
 interface InputProps {
   title: string;
   hint?: string;
@@ -13,8 +16,8 @@ interface InputProps {
 
 /**
  * Component to render an input field
- * @param props 
- * @returns 
+ * @param props A props object containing the title, hint, id, required indicator, val, setter function, and err text
+ * @returns void
  */
 const Input = ({
   title,

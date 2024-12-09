@@ -34,6 +34,7 @@
     "build": "tsc",
     "start": "node dist/server.js",
     "start:dev": "ts-node server.ts",
+    "test": "npx jest tests/",
     "populate_db": "ts-node populate_db.ts",
     "remove_db": "ts-node remove_db.ts",
     "insert-sample-data": "npx ts-node populate_db.ts",

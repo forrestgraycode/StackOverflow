@@ -3,10 +3,16 @@ import PageClass, { PageClassProps } from ".";
 import HomePageClass from "./home";
 import SignupPageView from "../../signupPage/signupPageView";
 
+/**
+ * A type definition for the sign up page class' constructor parameters
+ */
 interface SignupPageProps extends PageClassProps {
   setPageInstance: Dispatch<SetStateAction<PageClass>>;
 }
 
+/**
+ * A class that renders the sign up page component
+ */
 export default class SignupPageClass extends PageClass {
   setPageInstance: Dispatch<SetStateAction<PageClass>>;
   constructor(props: SignupPageProps) {
@@ -29,6 +35,9 @@ export default class SignupPageClass extends PageClass {
     this.setPageInstance = props.setPageInstance;
   }
 
+  /**
+   * A method that reroutes the user to the home page after signing up
+   */
   handleSuccessfulSignup = () => {
     this.setPageInstance(
       new HomePageClass({
@@ -50,6 +59,10 @@ export default class SignupPageClass extends PageClass {
     );
   };
 
+  /**
+   * A method that returns the sign up page view component
+   * @returns React.ReactNode
+   */
   getContent(): React.ReactNode {
     return < SignupPageView handleSuccessfulSignup={this.handleSuccessfulSignup} />
   }

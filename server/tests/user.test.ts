@@ -6,6 +6,11 @@ import router from '../controller/user';
 import { Request, Response, NextFunction } from 'express';
 import session, { SessionData } from 'express-session';
 
+/**
+ * @file user.test.ts
+ * @description This file tests user requests. 
+ */
+
 // Mock application methods
 jest.mock('../models/application', () => ({
     registerUser: jest.fn(),
@@ -40,6 +45,9 @@ app.use((req: Request, res: Response, next: NextFunction) => {
 
 app.use('/user', router);
 
+/**
+ * Tests for the user start here
+ */
 describe('User API Tests', () => {
     beforeEach(() => {
         server = app.listen(0); // Start the server

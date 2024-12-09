@@ -1,6 +1,9 @@
 import "../input/inputView.css";
 import { StringFunctionType } from "../../../../types/functionTypes";
 
+/**
+ * A props type for the textarea component
+ */
 interface TextareaProps {
   title: string;
   mandatory?: boolean;
@@ -13,7 +16,7 @@ interface TextareaProps {
 
 /**
  * Component to render a textarea field
- * @param props 
+ * @param props A props object that contains the title, required indicator, hint, id, val, setter function, and err text
  */
 const Textarea = ({
   title,

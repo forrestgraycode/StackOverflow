@@ -3,15 +3,25 @@ import { Question } from "../../../types/entityTypes";
 import PageClass, { PageClassProps } from ".";
 import EditQuestionView from "../../editQuestion/editQuestionView";
 
+/**
+ * A type definition for the edit question page class constructor parameters
+ */
 interface EditQuestionPageProps extends PageClassProps {
   setPageInstance: Dispatch<SetStateAction<PageClass>>;
   question: Question;
   returnToProfile: () => void
 }
 
+/**
+ * A class that returns the edit question page
+ */
 export default class EditQuestionPageClass extends PageClass {
   setPageInstance: Dispatch<SetStateAction<PageClass>>;
   question: Question;
+  
+  /**
+   * A method that reroutes the user to the profile page
+   */
   returnToProfile: () => void;
   constructor(props: EditQuestionPageProps) {
     super({
@@ -35,6 +45,10 @@ export default class EditQuestionPageClass extends PageClass {
     this.returnToProfile = props.returnToProfile
   }
 
+  /**
+   * A function that returns the edit question view component
+   * @returns React.ReactNode
+   */
   getContent(): React.ReactNode {
     return <EditQuestionView question={this.question} returnToProfile={this.returnToProfile} />
   }

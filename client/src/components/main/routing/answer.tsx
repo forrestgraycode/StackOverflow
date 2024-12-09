@@ -46,6 +46,10 @@ export default class AnswerPageClass extends PageClass {
     this.handleNewAnswer = props.handleNewAnswer;
   }
 
+  /**
+   * A method that returns the answer page component
+   * @returns React.ReactNode
+   */
   getContent(): React.ReactNode {
     return (
       <AnswerPage
@@ -57,6 +61,10 @@ export default class AnswerPageClass extends PageClass {
     );
   }
 
+  /**
+   * A method that returns the selected item on the page
+   * @returns string
+   */
   getSelected(): string {
     return "";
   }

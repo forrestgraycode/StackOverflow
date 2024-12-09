@@ -5,6 +5,9 @@ import Textarea from "../baseComponents/textarea/textAreaView";
 import { useNewQuestion } from "../../../hooks/useNewQuestion";
 import { VoidFunctionType } from "../../../types/functionTypes";
 
+/**
+ * A props type for the new question page
+ */
 interface NewQuestionProps {
   handleQuestions: VoidFunctionType;
 }

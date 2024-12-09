@@ -3,12 +3,18 @@ import { Question, Comment } from "../../../types/entityTypes";
 import PageClass, { PageClassProps } from ".";
 import UserProfileView from "../userProfile/userProfileView";
 
+/**
+ * A type definition for the user profile class' constructor input parameters
+ */
 interface UserProfileProps extends PageClassProps {
     setPageInstance: Dispatch<SetStateAction<PageClass>>;
     handleEditQuestion: (question: Question, returnToProfile: () => void) => void;
     handleEditComment: (comment: Comment, returnToProfile: () => void) => void;
   }
 
+  /**
+   * A class that renders the user profile page
+   */
 export default class UserProfilePageClass extends PageClass {
   setPageInstance: Dispatch<SetStateAction<PageClass>>;
   handleEditQuestion: (question: Question, returnToProfile: () => void) => void;
@@ -35,6 +41,9 @@ export default class UserProfilePageClass extends PageClass {
     this.handleEditComment = props.handleEditComment;
   }
 
+  /**
+   * A method that reroutes the user to their user profile
+   */
   returnToProfile = (): void => {
     this.setPageInstance(new UserProfilePageClass(
         {
@@ -59,6 +68,10 @@ export default class UserProfilePageClass extends PageClass {
     ))
   }
 
+  /**
+   * A method that returns the user profile view component
+   * @returns React.ReactNode
+   */
   getContent(): React.ReactNode {
     return <UserProfileView handleEditQuestion={this.handleEditQuestion} handleEditComment={this.handleEditComment} returnToProfile={this.returnToProfile} />
   }

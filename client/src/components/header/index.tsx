@@ -4,6 +4,9 @@ import { useState, ChangeEvent, KeyboardEvent } from "react";
 import { QuestionsPageQueryFuntionType } from "../../types/functionTypes";
 import { useAuth } from "../../tool/AuthContext";
 
+/**
+ * A props type for the page header component
+ */
 interface HeaderProps {
   search: string;
   setQuestionPage: QuestionsPageQueryFuntionType;
@@ -11,6 +14,11 @@ interface HeaderProps {
   handleUserProfile: () => void;
 }
 
+/**
+ * A header component for the application page
+ * @param param0 A props obejct containing the search value state, rerouting function, and handler functions for the login and profile buttons
+ * @returns void
+ */
 const Header = ({
   search,
   setQuestionPage,
@@ -20,10 +28,18 @@ const Header = ({
   const [val, setVal] = useState<string>(search);
   const { user, handleLogoutUser } = useAuth();
 
+  /**
+   * A setter function for the search input state
+   * @param e A change event
+   */
   const handleInputChange = (e: ChangeEvent<HTMLInputElement>) => {
     setVal(e.target.value);
   };
 
+  /**
+   * Listens for a keypress event to execute the search functionality
+   * @param e A change event
+   */
   const handleKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
     if (e.key === "Enter") {
       e.preventDefault();

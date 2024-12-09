@@ -3,7 +3,12 @@ import { QuestionType, QuestionResponseType } from "../types/entityTypes";
 
 const QUESTION_API_URL = `${REACT_APP_API_URL}/question`;
 
-// Function to send a get request to the service to get questions by order and search query
+/**
+ * Function to retrieve questions based on an input filtering criteria
+ * @param order The ordering for the questions
+ * @param search Search parameters to use for matching
+ * @returns A list of questions that match the criteria
+ */
 const getQuestionsByFilter = async (
   order = "newest",
   search = ""
@@ -15,8 +20,6 @@ const getQuestionsByFilter = async (
     if (res.status !== 200) {
       throw new Error("Error when fetching or filtering questions");
     }
-    console.log("caught data");
-    console.log(res.data);
     return res.data;
   } catch (error) {
     console.error("Error fetching questions:", error);
@@ -24,7 +27,11 @@ const getQuestionsByFilter = async (
   }
 };
 
-// Function to get question by id
+/**
+ * A function to fetch a question using its id
+ * @param qid The id of the question
+ * @returns A promise containing a question response
+ */
 const getQuestionById = async (qid: string): Promise<QuestionResponseType> => {
   try {
     const res = await api.get(`${QUESTION_API_URL}/getQuestionById/${qid}`);
@@ -38,7 +45,12 @@ const getQuestionById = async (qid: string): Promise<QuestionResponseType> => {
   }
 };
 
-// Function to add a question
+/**
+ * A function to add a new question into the system
+ * @param q The new question to add into the system
+ * @param id The uid to validate the request
+ * @returns A promise with an question response
+ */
 const addQuestion = async (q: QuestionType, id: string): Promise<QuestionResponseType> => {
   try {
     const res = await api.post(`${QUESTION_API_URL}/addQuestion/${id}`, q);

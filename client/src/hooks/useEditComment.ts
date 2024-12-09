@@ -16,6 +16,10 @@ export const useEditComment = (
     const [text, setText] = useState<string>(comment.text);
     const [textErr, setTextErr] = useState<string>("");
 
+    /**
+     * Handles the edit request for a comment on the backend
+     * @returns void 
+     */
     const handleEditComment = async () => {
         let isValid = true;
 

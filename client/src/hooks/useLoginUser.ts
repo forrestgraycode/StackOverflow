@@ -14,6 +14,11 @@ export const useLoginUser = () => {
   const [passwordErr, setPasswordErr] = useState<string>("");
   const { handleLoginUser } = useAuth();
 
+  /**
+   * Handles the backend request for logging in a user and setting them into application state
+   * @param setPage A function that reroutes the user on successful login
+   * @returns void
+   */
   const handleLogin = async (setPage: () => void) => {
     let isValid = true;
 
@@ -46,10 +51,18 @@ export const useLoginUser = () => {
     }
   };
 
+  /**
+   * Handles the setter logic for the form field input
+   * @param e An event value
+   */
   const handleSetUsername = (e: ChangeEvent<HTMLInputElement>) => {
     setUsername(e.target.value);
   };
 
+  /**
+   * Handles the setter logic for the form field input
+   * @param e An event value
+   */
   const handleSetPassword = (e: ChangeEvent<HTMLInputElement>) => {
     setPassword(e.target.value);
   };

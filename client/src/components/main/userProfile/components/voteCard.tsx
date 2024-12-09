@@ -1,10 +1,18 @@
 import { Question } from "../../../../types/entityTypes";
 import "../userProfileView.css";
 
+/**
+ * A props type for the vote card component
+ */
 interface VoteCardProps {
     likedQuestion: Question;
 }
 
+/**
+ * A component that renders a vote card on the user profile page
+ * @param param0 A props object that contains a question
+ * @returns 
+ */
 const VoteCard = ({ likedQuestion }:VoteCardProps) => {
     return (
         <div className="col-12 mb-3 qCard">

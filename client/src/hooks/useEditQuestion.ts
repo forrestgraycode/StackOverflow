@@ -18,6 +18,10 @@ export const useEditQuestion = (
   const [titleErr, setTitleErr] = useState<string>("");
   const [textErr, setTextErr] = useState<string>("");
 
+  /**
+   * Handles the edit request for a question
+   * @returns void
+   */
   const handleEditQuestion = async () => {
     let isValid = true;
 

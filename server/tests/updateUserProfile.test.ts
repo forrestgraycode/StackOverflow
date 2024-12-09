@@ -7,6 +7,12 @@ import { Server } from 'http';
 import { Request, Response, NextFunction } from 'express';
 import session, { SessionData } from 'express-session';
 
+/**
+ * @file updateUserProfile.test.ts
+ * @description This file tests PUT and DELETE user profile requests. 
+ * Any tests for changes to user profile, aka to comments, likedQuestions, posts go here.
+ */
+
 // Mock application methods
 jest.mock('../models/application', () => ({
     deleteUserQuestion: jest.fn(),
@@ -48,6 +54,9 @@ app.use((req: Request, res: Response, next: NextFunction) => {
 });
 app.use('/user', router);
 
+/**
+ * Tests for DELETE and PUT for any questions, likedQuestions, and questions start here
+ */
 describe('User Actions API Tests', () => {
     beforeAll(() => {
         server = app.listen(0); // Start the test server

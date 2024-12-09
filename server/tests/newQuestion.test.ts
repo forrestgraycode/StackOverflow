@@ -5,6 +5,11 @@ import { getTagIds, saveQuestion } from '../models/application';
 import { Server } from 'http';
 import router from '../controller/question';
 
+/**
+ * @file newQuestion.test.ts
+ * @description This file tests for making a new question. 
+ */
+
 // Mock application methods
 jest.mock('../models/application', () => ({
   getTagIds: jest.fn(),
@@ -34,7 +39,9 @@ const tag2 = {
   name: 'tag2'
 };
 
-
+/**
+ * Testing the endpoint for POST question starts here
+ */
 describe('POST /addQuestion', () => {
   beforeEach(() => {
       // server = require("../server"); //TODO: for reason this was hanging forever

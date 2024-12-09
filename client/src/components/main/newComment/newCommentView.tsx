@@ -4,6 +4,9 @@ import Textarea from "../baseComponents/textarea/textAreaView";
 import { useNewComment } from "../../../hooks/useNewComment";
 import { QuestionIdFunctionType } from "../../../types/functionTypes";
 
+/**
+ * A props type for the new comment page
+ */
 interface NewCommentProps {
   qid: string;
   handleComment: QuestionIdFunctionType;
@@ -12,7 +15,7 @@ interface NewCommentProps {
 /**
  * Component to render the form for a new comment
  * @param props - qid, handleComment 
- * @returns 
+ * @returns void
  */
 const NewComment = ({ qid, handleComment }: NewCommentProps) => {
   const { text, setText, textErr, postComment } =

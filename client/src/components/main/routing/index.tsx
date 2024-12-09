@@ -62,10 +62,18 @@ class PageClass {
     this.handleNewComment = props.handleNewComment;
   }
 
+  /**
+   * Function definition for subclasses to return their page content
+   * @returns void
+   */
   getContent(): React.ReactNode {
     return null;
   }
 
+  /**
+   * Function definition for subclasses to return selected items
+   * @returns void
+   */
   getSelected(): string {
     return "";
   }

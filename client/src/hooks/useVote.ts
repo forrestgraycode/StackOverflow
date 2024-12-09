@@ -20,7 +20,6 @@ export const useVote = (qid: string, initialVotes: number) => {
                 const response = await getQuestionUserVote(qid);
                 const vote_type = response;
                 setUserVote(vote_type); //sets the user's vote type
-                console.log("this is the user vote: " ,response);
             } catch (error){
                 console.log("Error fetching user votes: ", error);
             }
@@ -29,20 +28,24 @@ export const useVote = (qid: string, initialVotes: number) => {
     }, [qid]);
     
 
-
+    /**
+     * Executes an upvote or downvote on a question
+     * @param strategy The strategy to use based on the voting type selected
+     */
     const executeVote = async (strategy: UpvoteStrategy | DownvoteStrategy | ClearVoteStrategy) => {
         voteContext.setStrategy(strategy);
 
         try {
             const updatedVotes = await voteContext.executeStrategy(); //testing with this first
-            console.log("this is the returned question: ", updatedVotes);
-            console.log("this is the returned question: ", updatedVotes);
             setVotes(updatedVotes.votes); // Update total votes based on strategy result
         } catch (error) {
             console.error("Error executing vote strategy:", error);
         }
     };
 
+    /**
+     * Handles the upvote operation on a question
+     */
     const upvote = async () => {
         const strategy =
         userVote === 'up' ? new ClearVoteStrategy(qid) : new UpvoteStrategy(qid);
@@ -51,6 +54,9 @@ export const useVote = (qid: string, initialVotes: number) => {
         await executeVote(strategy); 
     };
 
+    /**
+     * Handles the downvote operation on a question
+     */
     const downvote = async () => {
         const strategy =
         userVote === 'down' ? new ClearVoteStrategy(qid) : new DownvoteStrategy(qid);

@@ -5,10 +5,19 @@ import Input from "../main/baseComponents/input/inputView";
 import Textarea from "../main/baseComponents/textarea/textAreaView";
 import "./editQuestionView.css";
 
+/**
+ * A props type for the edit question component
+ */
 interface EditQuestionViewProps {
   question: Question;
   returnToProfile: () => void;
 }
+
+/**
+ * A component form that allows the user to edit a question
+ * @param param0 A props object containing a question and rerouting function
+ * @returns void
+ */
 const EditQuestionView = ({ question, returnToProfile }: EditQuestionViewProps) => {
   const {
     title,
@@ -19,7 +28,6 @@ const EditQuestionView = ({ question, returnToProfile }: EditQuestionViewProps) 
     textErr,
     handleEditQuestion,
   } = useEditQuestion(question, returnToProfile);
-  console.log("Edit question: ", question);
   return (
     <Form>
       <Input

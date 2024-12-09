@@ -8,6 +8,11 @@ import { Request, Response, NextFunction } from 'express';
 import session, { SessionData } from 'express-session';
 
 
+/**
+ * @file newUser.test.ts
+ * @description This file tests for new Answer
+ */
+
 // Mock application methods
 jest.mock('../models/application', () => ({
     registerUser: jest.fn(),
@@ -42,6 +47,10 @@ app.use((req: Request, res: Response, next: NextFunction) => {
 
 app.use('/user', router);
 
+
+/**
+ * Testing the endpoint for POST user starts here
+ */
 describe('User API Tests', () => {
     beforeAll(() => {
         server = app.listen(0); // Start the test server

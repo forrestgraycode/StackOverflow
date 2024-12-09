@@ -40,6 +40,11 @@ const getMetaData = (date: Date): string => {
   }
 };
 
+/**
+ * A helper function that helps parse date metadata
+ * @param date The date to parse
+ * @returns The reformatted day value of the date
+ */
 const getDateHelper = (date: Date): string => {
   const day = date.getDate();
   if (day < 10) {

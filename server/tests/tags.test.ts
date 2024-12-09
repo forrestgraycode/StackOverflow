@@ -7,6 +7,11 @@ import router from '../controller/tag';
 import { Request, Response, NextFunction } from 'express';
 import session, { SessionData } from 'express-session';
 
+/**
+ * @file tags.test.ts
+ * @description This file tests for tag requests, namely for the tag count map
+ */
+
 jest.mock('../models/application', () => ({
     getTagCountMap: jest.fn(),
 }));
@@ -29,8 +34,10 @@ app.use((req: Request, res: Response, next: NextFunction) => {
 });
 app.use('/tag', router);
 
+/**
+ * Tests for getting the tag count map belong here
+ */
 describe('GET /getTagsWithQuestionNumber', () => {
-
     beforeEach(() => {
         // server = require("../server")
         server = app.listen(0); // Start the server

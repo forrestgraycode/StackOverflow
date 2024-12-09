@@ -2,6 +2,9 @@ import { useAuth } from "../../../../tool/AuthContext";
 import { Comment } from "../../../../types/entityTypes";
 import "../userProfileView.css";
 
+/**
+ * A props type for the comment card component
+ */
 interface CommentCardProps {
     comment: Comment;
     handleDelete: (id: string, userId: string) => Promise<void>;
@@ -9,6 +12,11 @@ interface CommentCardProps {
     returnToProfile: () => void;
 }
 
+/**
+ * A component that renders a comment card on the user profile
+ * @param param0 A props object that has a comment, rerouting functions for the edit comment form and profile, and a delete handler function
+ * @returns 
+ */
 const CommentCard = ({ comment, handleDelete, handleEditComment, returnToProfile }: CommentCardProps) => {
     const { user } = useAuth();
     return (
