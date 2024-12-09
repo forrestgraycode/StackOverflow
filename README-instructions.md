@@ -3,7 +3,8 @@
     - https://github.com/CSE-316-Software-Development/final-project-caroline-forrest/ 
 
 2. Render URL
-    -
+    - https://final-project-caroline-forrest-client.onrender.com/ (Frontend; start here)
+    - https://final-project-caroline-forrest-server.onrender.com/ (Backend)
 
 3. Testing
     - Cypress
@@ -16,7 +17,7 @@
         - From a separate temrinal tab, navigate to the server directory and run ```npx jest run /tests/``` to run the entire jest suite of tests.
         - Alternatively, running the ```npx jest run /tests/ --coverage``` command will run the suite with coverage
         - Why JEST tests dont have 100% coverage:
-            - <reasoning>
+            - We generated the coverage report and thought it'd be better to focus on higher priority items in the assignment. Given that the coverage was 10% of 60 points out of 200 points (total of 6 points). It'd take us hours to cover every possible edge case. We could have also possibly found more tests/edge cases or needed to change some while developing the project, which is why we saved code test coverage to the end of the project.
     - codeQL
         - Navigate to the project directory and run this command in the terminal to create the codeql database ```../<path-to-local-codeql> database create ./semmle/project-db```
         - Once the database is created run this command to generate the codeql report ```../<path-to-local-codeql> database analyze ./semmle/project-db --format="sarif-latest" --output ./report.sarif```
