@@ -5,9 +5,9 @@ import session from "express-session";
 import rateLimit from 'express-rate-limit';
 import { Server } from 'http'; // Import the Server type from Node.js
 
-const MONGO_URL: string = 'mongodb://127.0.0.1:27017/fake_so';
-const CLIENT_URL: string = 'http://localhost:3000';
-const port: number = 8000;
+const MONGO_URL: string = process.env.MONGO_DB_URL || 'mongodb://127.0.0.1:27017/fake_so';
+const CLIENT_URL: string = process.env.CLIENT_URL || 'http://localhost:3000';
+const port: number = parseInt(process.env.PORT || '8000', 10);;
 
 declare module 'express-session' {
   interface SessionData {
