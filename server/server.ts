@@ -41,6 +41,25 @@ mongoose.connect(MONGO_URL);
 
 const app: Express = express();
 
+/**
+ * Middleware to allow cross-origin requests
+ * from the client-side
+ */
+const corsOptions = {
+  origin: [CLIENT_URL], // Frontend URL
+  credentials: true,    // Allow cookies to be sent
+  methods: ['GET', 'POST', 'PUT', 'DELETE'], // Allowed HTTP methods
+  allowedHeaders: ['Content-Type', 'X-CSRF-Token'], // Headers allowed for CSRF
+};
+
+app.use(cors(corsOptions));
+// app.use(
+//   cors({
+//     credentials: true,
+//     origin: [CLIENT_URL],
+//   })
+// );
+
 // Trust proxies if running in Render
 app.set('trust proxy', 1); // Add this line here, immediately after initializing the app
 
@@ -62,24 +81,6 @@ app.use(
   })
 )
 
-/**
- * Middleware to allow cross-origin requests
- * from the client-side
- */
-const corsOptions = {
-  origin: [CLIENT_URL], // Frontend URL
-  credentials: true,    // Allow cookies to be sent
-  methods: ['GET', 'POST', 'PUT', 'DELETE'], // Allowed HTTP methods
-  allowedHeaders: ['Content-Type', 'X-CSRF-Token'], // Headers allowed for CSRF
-};
-
-app.use(cors(corsOptions));
-// app.use(
-//   cors({
-//     credentials: true,
-//     origin: [CLIENT_URL],
-//   })
-// );
 
 /**
  * Middleware to parse incoming requests
