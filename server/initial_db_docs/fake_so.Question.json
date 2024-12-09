@@ -1,0 +1,140 @@
+[{
+  "_id": {
+    "$oid": "67564e8e52b43d5b05395172"
+  },
+  "title": "Programmatically navigate using React router",
+  "text": "the alert shows the proper index for the li clicked, and when I alert the variable within the last function Im calling, moveToNextImage(stepClicked), the same value shows but the animation isnt happening. This works many other ways, but Im trying to pass the index value of the list item clicked to use for the math to calculate.",
+  "asked_by": "Joji John",
+  "ask_date_time": {
+    "$date": "2022-01-20T08:00:00.000Z"
+  },
+  "views": 10,
+  "votes": -1,
+  "answers": [
+    {
+      "$oid": "67564e8e52b43d5b0539515c"
+    },
+    {
+      "$oid": "67564e8e52b43d5b0539515e"
+    }
+  ],
+  "comments": [],
+  "tags": [
+    {
+      "$oid": "67564e8e52b43d5b05395150"
+    },
+    {
+      "$oid": "67564e8e52b43d5b05395152"
+    }
+  ],
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "67564e8e52b43d5b05395174"
+  },
+  "title": "android studio save string shared preference, start activity and load the saved string",
+  "text": "I am using bottom navigation view but am using custom navigation, so my fragments are not recreated every time i switch to a different view. I just hide/show my fragments depending on the icon selected. The problem i am facing is that whenever a config change happens (dark/light theme), my app crashes. I have 2 fragments in this activity and the below code is what i am using to refrain them from being recreated.",
+  "asked_by": "saltyPeter",
+  "ask_date_time": {
+    "$date": "2023-01-10T16:24:30.000Z"
+  },
+  "views": 121,
+  "votes": 0,
+  "answers": [
+    {
+      "$oid": "67564e8e52b43d5b05395160"
+    },
+    {
+      "$oid": "67564e8e52b43d5b05395162"
+    },
+    {
+      "$oid": "67564e8e52b43d5b05395164"
+    }
+  ],
+  "comments": [],
+  "tags": [
+    {
+      "$oid": "67564e8e52b43d5b05395154"
+    },
+    {
+      "$oid": "67564e8e52b43d5b05395156"
+    },
+    {
+      "$oid": "67564e8e52b43d5b05395152"
+    }
+  ],
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "67564e8e52b43d5b05395176"
+  },
+  "title": "Object storage for a web application",
+  "text": "I am currently working on a website where, roughly 40 million documents and images should be served to its users. I need suggestions on which method is the most suitable for storing content with subject to these requirements.",
+  "asked_by": "monkeyABC",
+  "ask_date_time": {
+    "$date": "2023-02-18T06:02:15.000Z"
+  },
+  "views": 200,
+  "votes": 3,
+  "answers": [
+    {
+      "$oid": "67564e8e52b43d5b05395166"
+    },
+    {
+      "$oid": "67564e8e52b43d5b05395168"
+    }
+  ],
+  "comments": [],
+  "tags": [
+    {
+      "$oid": "67564e8e52b43d5b05395158"
+    },
+    {
+      "$oid": "67564e8e52b43d5b0539515a"
+    }
+  ],
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "67564e8e52b43d5b05395178"
+  },
+  "title": "Quick question about storage on android",
+  "text": "I would like to know the best way to go about storing an array on an android phone so that even when the app/activity ended the data remains",
+  "asked_by": "elephantCDE",
+  "ask_date_time": {
+    "$date": "2023-03-10T19:28:01.000Z"
+  },
+  "views": 103,
+  "votes": 0,
+  "answers": [
+    {
+      "$oid": "67564e8e52b43d5b0539516a"
+    }
+  ],
+  "comments": [
+    {
+      "$oid": "67564e8e52b43d5b0539516c"
+    },
+    {
+      "$oid": "67564e8e52b43d5b0539516e"
+    },
+    {
+      "$oid": "67564e8e52b43d5b05395170"
+    }
+  ],
+  "tags": [
+    {
+      "$oid": "67564e8e52b43d5b05395154"
+    },
+    {
+      "$oid": "67564e8e52b43d5b05395156"
+    },
+    {
+      "$oid": "67564e8e52b43d5b05395158"
+    }
+  ],
+  "__v": 0
+}]
