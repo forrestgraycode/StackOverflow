@@ -1,0 +1,24 @@
+[{
+  "_id": {
+    "$oid": "67564e8e52b43d5b0539514b"
+  },
+  "username": "User1",
+  "email": "User1@gmail.com",
+  "password": "1@2@3@4",
+  "questions": [],
+  "liked_questions": [],
+  "comments": [],
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "67564e8e52b43d5b0539514e"
+  },
+  "username": "User2",
+  "email": "User2@gmail.com",
+  "password": "123456",
+  "questions": [],
+  "liked_questions": [],
+  "comments": [],
+  "__v": 0
+}]
