@@ -49,7 +49,6 @@ app.use(
     cookie: {
       httpOnly: true,
       maxAge: 1000 * 60 * 60 * 24,
-
       secure: secure,       // Set based on environment
       sameSite: sameSite,   // Adjusted based on environment
     },
@@ -60,12 +59,20 @@ app.use(
  * Middleware to allow cross-origin requests
  * from the client-side
  */
-app.use(
-  cors({
-    credentials: true,
-    origin: [CLIENT_URL],
-  })
-);
+const corsOptions = {
+  origin: [CLIENT_URL], // Frontend URL
+  credentials: true,    // Allow cookies to be sent
+  methods: ['GET', 'POST', 'PUT', 'DELETE'], // Allowed HTTP methods
+  allowedHeaders: ['Content-Type', 'X-CSRF-Token'], // Headers allowed for CSRF
+};
+
+app.use(cors(corsOptions));
+// app.use(
+//   cors({
+//     credentials: true,
+//     origin: [CLIENT_URL],
+//   })
+// );
 
 /**
  * Middleware to parse incoming requests
