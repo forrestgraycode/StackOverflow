@@ -24,13 +24,6 @@ const port: number = 8000;
 //   : "lax"; // Default to "lax" if undefined or invalid
 const sameSite = "none";
 
-declare module 'express-session' {
-  interface SessionData {
-    user?: { _id?: string, username: string};
-    sensitive?: string;
-  }
-}
-
 const limiter = rateLimit({
   windowMs: 5 * 1000, // 1 hour time window
   max: 100,
