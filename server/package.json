@@ -33,7 +33,8 @@
   
   "scripts": {
     "build": "tsc",
-    "start": "ts-node server.ts",
+    "start": "node dist/server.js",
+    "start:dev": "ts-node server.ts",
     "populate_db": "ts-node populate_db.ts",
     "remove_db": "ts-node remove_db.ts",
     "test": "npx jest tests/",
