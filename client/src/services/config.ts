@@ -5,7 +5,7 @@ import axios, {
 } from "axios";
 
 // const REACT_APP_API_URL = process.env.REACT_APP_API_URL || "http://localhost:8000";
-const REACT_APP_API_URL = "https://final-project-caroline-forrest-server.onrender.com";
+const REACT_APP_API_URL = "final-project-caroline-forrest-server.onrender.com";
 
 const handleRes = (res: AxiosResponse): AxiosResponse => {
   return res;
