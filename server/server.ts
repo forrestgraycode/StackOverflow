@@ -18,11 +18,19 @@ const port: number = 8000;
 // const secure = process.env.NODE_ENV !== undefined;
 // const secure = "prod"
 
+declare module 'express-session' {
+  interface SessionData {
+    user?: { _id?: string, username: string};
+    sensitive?: string;
+  }
+}
+ 
 // // Safely handle process.env.SAME_SITE with a default fallback
 // const sameSite = (["lax", "strict", "none"] as const).includes(process.env.SAME_SITE?.toLowerCase() as "lax" | "strict" | "none")
 //   ? (process.env.SAME_SITE!.toLowerCase() as "lax" | "strict" | "none") // Use non-null assertion after validation
 //   : "lax"; // Default to "lax" if undefined or invalid
 const sameSite = "none";
+
 
 const limiter = rateLimit({
   windowMs: 5 * 1000, // 1 hour time window
