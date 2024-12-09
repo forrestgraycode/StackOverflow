@@ -25,6 +25,10 @@ const limiter = rateLimit({
 mongoose.connect(MONGO_URL);
 
 const app: Express = express();
+
+// Trust proxies if running in Render
+app.set('trust proxy', 1); // Add this line here, immediately after initializing the app
+
 const secret: string = process.argv[2];
 
 app.use(limiter);
