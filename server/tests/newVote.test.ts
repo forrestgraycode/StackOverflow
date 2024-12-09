@@ -7,6 +7,11 @@ import router from '../controller/question';
 import { Request, Response, NextFunction } from 'express';
 import session, { SessionData } from 'express-session';
 
+/**
+ * @file newVote.test.ts
+ * @description This file tests for new Vote or changing a vote
+ */
+
 // Mock application methods
 jest.mock('../models/application', () => ({
     fetchAndChangeQuestionVotes: jest.fn(),
@@ -57,6 +62,9 @@ const mockUser = {
     comments: [],
 }
 
+/**
+ * Tests for adding a new vote or changing a vote start here
+ */
 describe('PUT /vote/:qid', () => {
     beforeAll(() => {
         server = app.listen(0); // Start the test server

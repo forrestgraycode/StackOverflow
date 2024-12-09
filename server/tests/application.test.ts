@@ -5,6 +5,11 @@ import Questions from '../models/questions';
 import Tags from '../models/tags';
 
 
+/**
+ * @file application.test.ts
+ * @description This file tests for the application.ts logic, where all the business logic takes place.
+ */
+
 Questions.schema.path('answers', Array);
 Questions.schema.path('tags', Array);
 
@@ -120,11 +125,13 @@ const _questions: IQuestion[] = [
   },
 ];
 
-describe('application module', () => {
 
+/**
+ * Testing the application module starts here
+ */
+describe('application module', () => {
   beforeEach(() => {
     mockingoose.resetAll();
-
   });
 
   // addTag

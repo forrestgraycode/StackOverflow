@@ -13,7 +13,6 @@ import Tag from "../models/tags";
 import User from "./users";
 import Comments from "../models/comments";
 import UserVote from "./userVotes";
-// const comments = require("../models/comments");
 
 /**
  * @file application.ts
@@ -282,6 +281,12 @@ const fetchAndChangeQuestionVotes = async (
   }
 };
 
+/**
+ * Fetches the questions for the user to vote
+ * @param qid the id of the question
+ * @param userId user id to grab the question for that specific user
+ * @returns 
+ */
 const fetchQuestionUserVote = async (
   qid: string,
   userId: string

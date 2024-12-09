@@ -5,6 +5,11 @@ import { Server } from 'http';
 import express from 'express';
 import router from '../controller/comment';
 
+/**
+ * @file newComment.test.ts
+ * @description This file tests for making a new comment. 
+ */
+
 // Mock application methods
 jest.mock('../models/application', () => ({
     saveComment: jest.fn(),
@@ -25,10 +30,13 @@ app.use(express.json());
 app.use('/comment', router);
 
 
+/**
+ * Testing the endpoint for POST comment starts here
+ */
 describe("POST /addComment", () => {
 
     beforeEach(() => {
-        // server = require("../server"); //TODO: for some reason this was hanging forever
+        // server = require("../server"); //WARNING: for some reason this was hanging forever
         server = app.listen(0); // Start the server
 
     });

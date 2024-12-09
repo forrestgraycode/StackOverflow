@@ -5,6 +5,11 @@ import { Server } from 'http';
 import express from 'express';
 import router from '../controller/answer';
 
+/**
+ * @file newAnswerSetup.test.ts
+ * @description This file is the initial set up for newAnswer
+ * Keeping this here for learning purposes to show how to mock
+ */
 
 // Mock application methods
 jest.mock('../models/application', () => ({
@@ -25,6 +30,10 @@ const app = express();
 app.use(express.json());
 app.use('/answer', router);
 
+/**
+ * Testing the endpoint for POST answer starts here
+ * This just does posting for add answer 
+ */
 describe("POST /addAnswer", () => {
     beforeEach(() => {
         server = app.listen(0); // Use a dynamic port

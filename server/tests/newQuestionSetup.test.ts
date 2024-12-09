@@ -5,6 +5,12 @@ import mongoose from 'mongoose';
 import supertest from 'supertest';
 import { getTagIds, saveQuestion } from '../models/application';
 
+/**
+ * @file newQuestion.test.ts
+ * @description This file is the initial set up for new Question
+ * Keeping this here for learning purposes to show how to mock
+ */
+
 // Mock application methods
 jest.mock('../models/application', () => ({
     getTagIds: jest.fn(),
@@ -37,6 +43,10 @@ const tag2 = {
 };
 
 
+/**
+ * Testing the endpoint for POST question starts here
+ * This just does posting for add question setup
+ */
 describe('POST /addQuestion', () => {
     beforeEach(() => {
         // server = require("../server");

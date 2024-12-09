@@ -7,6 +7,11 @@ import { Server } from 'http';
 import { Request, Response, NextFunction } from 'express';
 import session, { SessionData } from 'express-session';
 
+/**
+ * @file userProfile.test.ts
+ * @description This file tests user profile requests.
+ */
+
 // Mock the application methods
 jest.mock('../models/application', () => ({
     getUserProfileQuestions: jest.fn(),
@@ -41,6 +46,9 @@ app.use((req: Request, res: Response, next: NextFunction) => {
 });
 app.use('/user', router);
 
+/**
+ * Tests for different GETs of the user's comments, likedQuestions, questions start here
+ */
 describe('User Profile API Tests', () => {
     beforeAll(() => {
         server = app.listen(0); // Start the test server

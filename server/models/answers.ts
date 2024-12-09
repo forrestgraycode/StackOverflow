@@ -12,5 +12,4 @@ import AnswerSchema from './schema/answer'
  * The Mongoose model for the Answer collection.
  * @type {mongoose.Model<IAnswer>}
  */const Answer = mongoose.model<IAnswer>('Answer', AnswerSchema)
-console.log(Answer);
 export default Answer

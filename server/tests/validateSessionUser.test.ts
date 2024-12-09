@@ -2,6 +2,12 @@ import express, { Request, Response } from 'express';
 import supertest from 'supertest';
 import { validateSessionUser } from '../utils/validateSessionUser';
 
+
+/**
+ * @file validateSessionUser.test.ts
+ * @description This file tests for validation of session users and tests the middleware
+ */
+
 // Function to create a new app instance for each test
 const createApp = () => {
     const app = express();
@@ -15,6 +21,9 @@ const createApp = () => {
     return app;
 };
 
+/**
+ * Tests for validating the middleware start here
+ */
 describe('validateSessionUser Middleware', () => {
     it('should return 401 Unauthorized if session or user is missing', async () => {
         const app = createApp(); // Create a fresh app instance

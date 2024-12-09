@@ -8,7 +8,13 @@ import { getTagCountMap } from '../models/application'
 
 const router: express.Router = express.Router()
 
-//Helper function to send error response
+/**
+ * Helper function to send error response
+ * @param res 
+ * @param status 
+ * @param message 
+ * @returns 
+ */
 const sendErrorResponse = (res: express.Response, status: number, message: string) => {
     return res.status(status).json({ success: false, message });
 };

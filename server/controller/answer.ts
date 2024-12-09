@@ -14,7 +14,11 @@ import { validateSessionUser } from "../utils/validateSessionUser";
 
 const router = express.Router();
 
-// Helper function for validating the request body
+/**
+ * Helper function for validating the request body
+ * @param body 
+ * @returns 
+ */
 const validateRequestBody = (
   body: AddAnswerRequest["body"]
 ): { isValid: boolean; message?: string } => {
@@ -31,7 +35,13 @@ const validateRequestBody = (
   return { isValid: true };
 };
 
-// Helper function to send error response
+/**
+ * Helper function to send error response
+ * @param res 
+ * @param status 
+ * @param message 
+ * @returns 
+ */
 const sendErrorResponse = (
   res: express.Response,
   status: number,
@@ -40,7 +50,11 @@ const sendErrorResponse = (
   return res.status(status).json({ success: false, message });
 };
 
-// Function to handle saving the answer
+/**
+ * Function to handle saving the answer
+ * @param ans 
+ * @returns 
+ */
 const handleSaveAnswer = async (ans: IAnswer) => {
   const savedAnswer = await saveAnswer(ans);
   if ("error" in savedAnswer) {
@@ -49,7 +63,12 @@ const handleSaveAnswer = async (ans: IAnswer) => {
   return savedAnswer;
 };
 
-// Function to handle adding answer to question
+/**
+ * Function to handle adding answer to question
+ * @param qid 
+ * @param answer 
+ * @returns 
+ */
 const handleAddAnswerToQuestion = async (qid: string, answer: IAnswer) => {
   const questionUpdated = await addAnswerToQuestion(qid, answer);
   if ("error" in questionUpdated) {
@@ -91,7 +110,9 @@ const addAnswer = async (req: AddAnswerRequest, res: AddAnswerResponse) => {
   }
 };
 
-// Router to add a new answer
+/**
+ * Router to add a new answer
+ */
 router.post(
   "/addAnswer/:id",
   validateSessionUser,

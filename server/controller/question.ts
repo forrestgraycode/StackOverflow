@@ -4,7 +4,6 @@ import {
   filterQuestionsBySearch,
   fetchAndIncrementQuestionViewsById,
   fetchQuestionUserVote,
-  // fetchAndChangeVote,
   fetchAndChangeQuestionVotes,
   saveQuestion,
   SortOrder,
@@ -17,7 +16,6 @@ import {
   QuestionAPIResponse,
   VoteTypeResponse,
   UpdateQuestionVoteRequest,
-  // UpdateQuestionVoteRequest,
 } from "../models/types/types";
 import { validateSessionUser } from "../utils/validateSessionUser";
 
@@ -28,7 +26,14 @@ import { validateSessionUser } from "../utils/validateSessionUser";
 
 const router = express.Router();
 // =================== ALL FUNCTIONS USE THIS ===================
-// Helper function to send error
+
+/**
+ * Helper function to send error
+ * @param res 
+ * @param status 
+ * @param message 
+ * @returns 
+ */
 const sendErrorResponse = (
   res: express.Response,
   status: number,
@@ -38,7 +43,11 @@ const sendErrorResponse = (
 };
 
 //=================== VALIDATE REQUEST PARAMS AND BODY ===================
-// Helper function for validating the request body
+/**
+ * Helper function for validating the request body
+ * @param body 
+ * @returns 
+ */
 const validateRequestBody = (
   body: AddQuestionRequest["body"]
 ): { isValid: boolean; message?: string } => {
@@ -56,7 +65,11 @@ const validateRequestBody = (
   return { isValid: true };
 };
 
-// Helper function for validating the GET request to retrieve question
+/**
+ * Helper function for validating the GET request to retrieve question
+ * @param params 
+ * @returns 
+ */
 const validateGetByIdRequest = (
   params: GetQuestionByIdRequest["params"]
 ): { isValid: boolean; message?: string } => {
@@ -66,7 +79,12 @@ const validateGetByIdRequest = (
   return { isValid: true };
 };
 
-// Helper function for validating the votes body request
+/**
+ * Helper function for validating the votes body request
+ * @param params 
+ * @param body 
+ * @returns 
+ */
 const validateVoteRequestParamsBody = (
   params: UpdateQuestionVoteRequest["params"],
   body: UpdateQuestionVoteRequest["body"]
@@ -78,7 +96,11 @@ const validateVoteRequestParamsBody = (
 };
 
 //=================== HANDLE WITH APPLICATION / BUSINESS LOGIC ===================
-// Function to handle adding a question
+/**
+ * Function to handle adding a question
+ * @param question 
+ * @returns 
+ */
 const handleAddQuestion = async (question: IQuestion) => {
   const savedQuestion = await saveQuestion(question);
 
@@ -88,7 +110,11 @@ const handleAddQuestion = async (question: IQuestion) => {
   return savedQuestion;
 };
 
-// Function to getting one specific question and increment the view
+/**
+ * Function to getting one specific question and increment the view
+ * @param qid 
+ * @returns 
+ */
 const handleGetQuestion = async (qid: string) => {
   const question = await fetchAndIncrementQuestionViewsById(qid);
   if (question == null) {
@@ -100,7 +126,12 @@ const handleGetQuestion = async (qid: string) => {
   return question;
 };
 
-// Function to update the vote count for a question
+/**
+ * Function to update the vote count for a question
+ * @param qid 
+ * @param userId 
+ * @returns 
+ */
 const handleGetQuestionUserVote = async (qid: string, userId: string) => {
   const questionVote = await fetchQuestionUserVote(qid, userId);
   // Handle case where questionVote is null
@@ -114,7 +145,13 @@ const handleGetQuestionUserVote = async (qid: string, userId: string) => {
   return questionVote.vote_type; //should be either up or down here
 };
 
-// Function to update the vote count for a question
+/**
+ * Function to update the vote count for a question
+ * @param qid 
+ * @param userId 
+ * @param vote_type 
+ * @returns 
+ */
 const handleUpdateVote = async (
   qid: string,
   userId: string,
@@ -296,7 +333,9 @@ const getQuestionsByFilter = async (
 
 // =================== ALL THE ENDPOINTS =====================
 
-// Router to add question
+/**
+ * Router to add question
+ */
 router.post(
   "/addQuestion/:id",
   validateSessionUser,
@@ -304,7 +343,10 @@ router.post(
     addQuestion(req as AddQuestionRequest, res as QuestionAPIResponse)
 );
 
-// Router to get question by filter
+
+/**
+ * Router to get question by filter
+ */
 router.get(
   "/getQuestion",
   async (req: express.Request, res: express.Response) =>
@@ -314,19 +356,26 @@ router.get(
     )
 );
 
-// Router to get question by id
+
+/**
+ * Router to get question by id
+ */
 router.get(
   "/getQuestionById/:qid",
   async (req: express.Request, res: express.Response) =>
     getQuestionById(req as GetQuestionByIdRequest, res as QuestionAPIResponse)
 );
 
-// Router to get question by id and user id from session to get the vote type (e.g. up, down or null)
+/**
+ * Router to get question by id and user id from session to get the vote type (e.g. up, down or null)
+ */
 router.get("/vote/:qid", async (req: express.Request, res: express.Response) =>
   getQuestionUserVote(req as GetQuestionByIdRequest, res as VoteTypeResponse)
 );
 
-// Router to get question by id then update its vote count
+/**
+ * Router to get question by id then update its vote count
+ */
 router.put("/vote/:qid", async (req: express.Request, res: express.Response) =>
   updateQuestionVotes(
     req as UpdateQuestionVoteRequest,

@@ -8,13 +8,17 @@ import {
 import { validateSessionUser } from "../utils/validateSessionUser";
 
 /**
- * @file answer.ts
- * @description This file is the controller for the answers. How to route to specific server side functions. The main method used for this routing is JSDOC commented but I found that Helper functions don't need to be JSDOC commented for readability sake.
+ * @file comment.ts
+ * @description This file is the controller for the comments. How to route to specific server side functions. The main method used for this routing is JSDOC commented but I found that Helper functions don't need to be JSDOC commented for readability sake.
  */
 
 const router = express.Router();
 
-// Helper function for validating the request body
+/**
+ * Helper function for validating the request body
+ * @param body 
+ * @returns 
+ */
 const validateRequestBody = (
   body: AddCommentRequest["body"]
 ): { isValid: boolean; message?: string } => {
@@ -31,7 +35,13 @@ const validateRequestBody = (
   return { isValid: true };
 };
 
-// Helper function to send error response
+/**
+ *  Helper function to send error response
+ * @param res 
+ * @param status 
+ * @param message 
+ * @returns 
+ */
 const sendErrorResponse = (
   res: express.Response,
   status: number,
@@ -40,7 +50,11 @@ const sendErrorResponse = (
   return res.status(status).json({ success: false, message });
 };
 
-// Function to handle saving the comment
+/**
+ * Function to handle saving the comment
+ * @param comment 
+ * @returns 
+ */
 const handleSaveComment = async (comment: IComment) => {
   const savedComment = await saveComment(comment);
   if ("error" in savedComment) {
@@ -49,7 +63,12 @@ const handleSaveComment = async (comment: IComment) => {
   return savedComment;
 };
 
-// Function to handle adding comment to question
+/**
+ * Function to handle adding comment to question
+ * @param qid 
+ * @param comment 
+ * @returns 
+ */
 const handleAddCommentToQuestion = async (qid: string, comment: IComment) => {
   const questionUpdated = await addCommentToQuestion(qid, comment);
   if ("error" in questionUpdated) {
@@ -80,10 +99,10 @@ const addComment = async (req: AddCommentRequest, res: AddCommentResponse) => {
 
     // Destructure the required data
     const { qid, comment } = req.body;
-    // Save the answer and handle potential database errors
+    // Save the comment and handle potential database errors
     const savedComment = await handleSaveComment(comment);
 
-    // Add the answer to the question and handle potential database errors
+    // Add the comment to the question and handle potential database errors
     await handleAddCommentToQuestion(qid, savedComment);
 
     return res.status(200).json(savedComment);
@@ -91,12 +110,14 @@ const addComment = async (req: AddCommentRequest, res: AddCommentResponse) => {
     return sendErrorResponse(
       res,
       500,
-      "Server-side error occurred when adding the answer."
+      "Server-side error occurred when adding the comment."
     );
   }
 };
 
-// Router to add a new answer
+/**
+ * Router to add a new comment
+ */
 router.post(
   "/addComment/:id",
   validateSessionUser,

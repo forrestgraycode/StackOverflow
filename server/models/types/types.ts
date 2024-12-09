@@ -192,6 +192,9 @@ export interface QuestionAPIResponse extends Response {
     votes: number;
 }
 
+/**
+ * @typedef HTTP Response for determining the VoteType
+ */
 export interface VoteTypeResponse extends Response {
     vote_type: 'up' | 'down' | null;
 }
@@ -204,11 +207,9 @@ export interface VoteTypeResponse extends Response {
  * @property {string} commenter.required - user name for the commenter
  * @property {string} Date.required - date for the comment when it got posted
  */
-//TODO: change the commenter to IUser once it's been implemented
 export interface IComment {
     _id?: string,
     text: string,
-    // commenter: IUser,
     commenter: string,
     comment_date_time: Date
 }
