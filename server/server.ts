@@ -6,7 +6,8 @@ import rateLimit from 'express-rate-limit';
 import { Server } from 'http'; // Import the Server type from Node.js
 
 // const MONGO_URL: string = process.env.MONGO_DB_URL || 'mongodb://127.0.0.1:27017/fake_so';
-const MONGO_URL: string = "mongodb+srv://User1:CountryRoads123@fakeso.ycuyt.mongodb.net/?retryWrites=true&w=majority&appName=FakeSO";
+// const MONGO_URL: string = "mongodb+srv://User1:CountryRoads123@fakeso.ycuyt.mongodb.net/?retryWrites=true&w=majority&appName=FakeSO";
+const MONGO_URL: string = "mongodb+srv://User1:CountryRoads123@fakeso.ycuyt.mongodb.net/fake_so?retryWrites=true&w=majority&appName=FakeSO";
 
 // const CLIENT_URL: string = process.env.CLIENT_URL || 'http://localhost:3000';
 const CLIENT_URL: string = "https://final-project-caroline-forrest-client.onrender.com";
