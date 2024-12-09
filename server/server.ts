@@ -104,9 +104,11 @@ app.use('/comment', commentControler);
 
 
 // Start the server and assign it to the 'server' variable
-const server: Server = app.listen(port, () => {
-  console.log(`Server starts at http://localhost:${port}`);
-});
+// const server: Server = app.listen(port, () => {
+//   console.log(`Server starts at http://localhost:${port}`);
+// });
+
+const server: Server = app.listen(8000, '0.0.0.0/0');
 
 /**
  * Gracefully close the server and the database connection
