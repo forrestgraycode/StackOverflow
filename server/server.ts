@@ -5,17 +5,17 @@ import session from "express-session";
 import rateLimit from 'express-rate-limit';
 import { Server } from 'http'; // Import the Server type from Node.js
 
-// const MONGO_URL: string = process.env.MONGO_DB_URL || 'mongodb://127.0.0.1:27017/fake_so';
+const MONGO_URL: string = process.env.MONGO_DB_URL || 'mongodb://127.0.0.1:27017/fake_so';
 // const MONGO_URL: string = "mongodb+srv://User1:CountryRoads123@fakeso.ycuyt.mongodb.net/?retryWrites=true&w=majority&appName=FakeSO";
-const MONGO_URL: string = "mongodb+srv://User1:CountryRoads123@fakeso.ycuyt.mongodb.net/fake_so?retryWrites=true&w=majority&appName=FakeSO";
+// const MONGO_URL: string = "mongodb+srv://User1:CountryRoads123@fakeso.ycuyt.mongodb.net/fake_so?retryWrites=true&w=majority&appName=FakeSO";
 
-// const CLIENT_URL: string = process.env.CLIENT_URL || 'http://localhost:3000';
-const CLIENT_URL: string = "https://final-project-caroline-forrest-client.onrender.com";
+const CLIENT_URL: string = process.env.CLIENT_URL || 'http://localhost:3000';
+// const CLIENT_URL: string = "https://final-project-caroline-forrest-client.onrender.com";
 
-// const port: number = parseInt(process.env.PORT || '8000', 10);
-const port: number = 8000;
+const port: number = parseInt(process.env.PORT || '8000', 10);
+// const port: number = 8000;
 
-// const secure = process.env.NODE_ENV !== undefined;
+const secure = process.env.NODE_ENV !== undefined;
 // const secure = "prod"
 
 declare module 'express-session' {
@@ -24,12 +24,12 @@ declare module 'express-session' {
     sensitive?: string;
   }
 }
- 
-// // Safely handle process.env.SAME_SITE with a default fallback
-// const sameSite = (["lax", "strict", "none"] as const).includes(process.env.SAME_SITE?.toLowerCase() as "lax" | "strict" | "none")
-//   ? (process.env.SAME_SITE!.toLowerCase() as "lax" | "strict" | "none") // Use non-null assertion after validation
-//   : "lax"; // Default to "lax" if undefined or invalid
-const sameSite = "none";
+
+// Safely handle process.env.SAME_SITE with a default fallback
+const sameSite = (["lax", "strict", "none"] as const).includes(process.env.SAME_SITE?.toLowerCase() as "lax" | "strict" | "none")
+  ? (process.env.SAME_SITE!.toLowerCase() as "lax" | "strict" | "none") // Use non-null assertion after validation
+  : "lax"; // Default to "lax" if undefined or invalid
+// const sameSite = "none";
 
 
 const limiter = rateLimit({
@@ -38,7 +38,11 @@ const limiter = rateLimit({
   message: "Too many requests from this IP, please try again later",
 })
 
-mongoose.connect(MONGO_URL);
+// mongoose.connect(MONGO_URL);
+mongoose.connect(MONGO_URL).catch((err) => {
+  console.error('Error connecting to MongoDB:', err.message);
+  process.exit(1); // Exit if the connection fails
+});
 
 const app: Express = express();
 
@@ -76,7 +80,7 @@ app.use(
     cookie: {
       httpOnly: true,
       maxAge: 1000 * 60 * 60 * 24,
-      secure: process.env.NODE_ENV === "prod",       // Set based on environment
+      secure: secure,       // Set based on environment
       sameSite: sameSite,   // Adjusted based on environment
     },
   })
@@ -107,11 +111,11 @@ app.use('/comment', commentControler);
 
 
 // Start the server and assign it to the 'server' variable
-// const server: Server = app.listen(port, () => {
-//   console.log(`Server starts at http://localhost:${port}`);
-// });
+const server: Server = app.listen(port, () => {
+  console.log(`Server starts at http://localhost:${port}`);
+});
 
-const server: Server = app.listen(8000, '0.0.0.0');
+// const server: Server = app.listen(port, '0.0.0.0');
 
 /**
  * Gracefully close the server and the database connection
