@@ -7,7 +7,7 @@ import mongoose from 'mongoose';
 import Answer from './models/answers';
 import Question from './models/questions';
 import Tag from './models/tags';
-import { ITag, IAnswer, IQuestion } from './models/types/types';
+import { ITag, IAnswer, IQuestion, IComment } from './models/types/types';
 
 const userArgs = process.argv.slice(2);
 
@@ -76,8 +76,8 @@ function answerCreate(text: string, ans_by: string, ans_date_time: Date): Promis
   return answer.save();
 }
 
-function questionCreate(title: string, text: string, tags: ITag[], answers: IAnswer[], asked_by: string, ask_date_time: Date, views: number): Promise<IQuestion> {
-  const qstnDetail: IQuestion = { title, text, tags, answers, asked_by, ask_date_time, views };
+function questionCreate(title: string, text: string, tags: ITag[], answers: IAnswer[], comments: IComment[], asked_by: string, ask_date_time: Date, views: number, votes: number): Promise<IQuestion> {
+  const qstnDetail: IQuestion = { title, text, tags, answers,comments, asked_by, ask_date_time, views, votes};
   if (ask_date_time) qstnDetail.ask_date_time = ask_date_time;
   if (views) qstnDetail.views = views;
 
@@ -100,8 +100,10 @@ const populate = async () => {
       const questionTags = tags.slice(randomInt(1, 5)).slice(0, randomInt(1, 5)); // Randomly select 1 to 5 tags from the available tags
       const asked_by = usernames[randomInt(0, usernames.length - 1)];
       const views = randomInt(1, 100);
+      const votes = randomInt(1, 100);
 
       const answers: IAnswer[] = [];
+      const comments: IComment[] = [];
       // Add answers to 990 questions
       if (i < 990) {
         for (let j = 0; j < 50; j++) {
@@ -117,7 +119,7 @@ const populate = async () => {
         }
       }
 
-      await questionCreate(title, text, questionTags, answers, asked_by, new Date(questionDate), views);
+      await questionCreate(title, text, questionTags, answers, comments, asked_by, new Date(questionDate), views, votes);
     }
 
     console.log('Database populated with 1000 questions and their respective answers.');
