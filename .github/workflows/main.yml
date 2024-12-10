@@ -10,7 +10,7 @@ on:
       - deploy
 
 jobs:
-  run-jest-tests:
+  run-tests:
     runs-on: self-hosted
     steps:
       - name: Checkout Repository
